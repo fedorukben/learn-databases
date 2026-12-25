@@ -197,7 +197,7 @@ video{display:block;width:100%;aspect-ratio:16/9;background:#23264F;border-radiu
 .time li{margin:6px 0}
 .prac{border-top:1px solid var(--line);padding:14px 0}.prac details,.sch{margin-top:8px}
 summary{cursor:pointer;font-weight:600;font-size:14.5px;padding:8px 0}
-.prac details>div{background:var(--indigo-soft);border-radius:9px;padding:10px 14px;font-size:15px}.prac details p{margin:.5em 0}
+.sa{background:var(--indigo-soft);border-radius:9px;padding:10px 14px;font-size:15px}.sa p{margin:.5em 0}
 .rec{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:14px}.rec div{border:1px solid var(--line);border-radius:6px;padding:4px 7px}.rec small{display:block;color:var(--muted);font-size:13px}.rec code{background:none;padding:0}
 .verdict{text-align:center;font-weight:600;margin:14px 0 0}.verdict.bad{color:var(--bad)}.verdict.good{color:var(--good)}
 .layers{display:grid;gap:8px}.layer{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;border:1.5px solid var(--line);border-radius:10px;padding:9px 13px;background:var(--card);transition:background .3s,color .3s}
@@ -220,6 +220,15 @@ mark{background:var(--ochre-soft);color:#2B2E6E;border-radius:3px;padding:0 2px}
 .btn,.opt{min-height:44px}[hidden]{display:none!important}
 :focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
 @media(max-width:600px){.anim{overflow-x:auto}.section{overflow-x:auto}pre{font-size:12px;padding:12px}pre code{font-size:12px}.tabs a{max-width:62vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ctrl [data-a=reset]{order:5}.ctrl .count{order:6}.ctrl [data-a=play]{flex:1}.ctrl [data-a=next]{flex:1}.anim{padding:12px}.box{padding:16px}.wrap{padding:16px}.lanes{gap:7px}.app{padding:8px;font-size:13px}.topbar{padding:12px 16px}.unit h1{font-size:30px}.terms{grid-template-columns:1fr 1fr}.term{height:172px}.term .f{font-size:15px;padding:8px;overflow-wrap:anywhere}.term .b{font-size:13px;padding:8px 10px;align-items:flex-start}.pcard{flex-direction:column;align-items:flex-start}.how{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.seg button{min-height:44px}}
+.wa{display:block;width:100%;min-height:96px;font:400 16px/1.5 var(--sans);color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:9px;padding:10px 12px;margin:10px 0 4px;resize:vertical}.wa.sq{font-family:var(--mono);line-height:1.6}.wa[readonly]{background:var(--indigo-soft)}
+.mk{margin:8px 0 0!important}.from{font-size:14px;margin-top:8px}.stem2{font-size:16px}
+.lab{font-weight:600;font-size:14.5px;margin:16px 0 8px!important}.tool{max-width:760px;margin:0 auto}.tool .box .ctrl{margin-top:16px}.hh{margin:26px 0 14px;font-size:24px}
+.bar2{height:6px;border-radius:3px;background:var(--line);margin:0 0 18px;overflow:hidden}.bar2 i{display:block;height:100%;background:var(--ochre)}
+.opt.sel{background:var(--indigo-soft);border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.exbar{position:sticky;top:58px;z-index:5;display:flex;justify-content:space-between;gap:12px;background:var(--ink);color:var(--paper);border-radius:10px;padding:10px 16px;margin-bottom:16px;font-weight:600;font-size:15px;font-variant-numeric:tabular-nums}.exbar .low{color:#FFD58A}
+.bl{display:inline-block;min-width:40px;text-align:center;padding:8px 6px}
+.tal>div{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:8px 0;font-size:15px}.tal i{grid-column:1/-1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}.tal u{display:block;height:100%;background:var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -1450,7 +1459,7 @@ db.tool.find({ "specs.volts": 18 },
    PLATFORM SHELL
    ============================================================ */
 const KEY = 'learn:' + SUBJECT.slug;
-let store = {visited:{}, best:{}, parts:{}, drills:{}, draft:{}, watch:{}, quiz:{}, last:'', y:0};
+let store = {visited:{}, best:{}, parts:{}, drills:{}, draft:{}, watch:{}, quiz:{}, last:'', y:0, ans:{}, mark:{}, uq:{}, it:{}, inc:{}, rev:null, revOpt:{n:10,k:['mc','term','wr','sql']}, exam:null, exOpt:{len:'half',units:[1,2,3,4,5,6,7,8,9],timed:1}, exams:[]};
 try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) store = Object.assign(store, s); } catch(e) {}
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(store)); } catch(e) {} }
 const $ = (s, r=document) => r.querySelector(s);
@@ -1459,7 +1468,7 @@ let cleanup = [];
 function runCleanup(){ cleanup.forEach(f => { try{f()}catch(e){} }); cleanup = []; }
 
 function statusOf(i){
-  if (SUBJECT.units[i].parts) { const P = SUBJECT.units[i].parts, d = P.filter((_,k) => partPass(i,k)).length; return d===P.length ? ['done',''] : d || store.visited[i] ? ['seen', `${d} of ${P.length} sections`] : ['new','Not started']; }
+  if (SUBJECT.units[i].parts) { const P = SUBJECT.units[i].parts, d = P.filter((_,k) => partPass(i,k)).length; return d===P.length ? (uqPass(i) ? ['done',''] : ['seen','Unit quiz left']) : d || store.visited[i] ? ['seen', `${d} of ${P.length} sections`] : ['new','Not started']; }
   const b = store.best[i], n = SUBJECT.units[i].quiz.length;
   if (b !== undefined && b >= Math.ceil(n*0.8)) return ['done', `Quiz ${b}/${n}`];
   if (b !== undefined) return ['seen', `Quiz ${b}/${n}`];
@@ -1496,7 +1505,11 @@ function renderHome(){
 function route(){
   runCleanup();
   const m = location.hash.match(/^#unit-(\d+)(?:-(\d+))?/), un = m && SUBJECT.units[m[1]-1];
-  if (un && un.parts) m[2] ? renderPart(+m[1], +m[2]) : renderOverview(+m[1]);
+  const z = location.hash.match(/^#unit-([1-9])-quiz$/);
+  if (location.hash==='#review') renderReview();
+  else if (location.hash==='#exam') renderExam();
+  else if (z) renderUnitQuiz(+z[1]);
+  else if (un && un.parts) m[2] ? renderPart(+m[1], +m[2]) : renderOverview(+m[1]);
  else { renderHome(); homeExtras(); }
   noteplace();
   updateOverall();
@@ -1739,7 +1752,7 @@ function wire(){
 }
 function tabs(n,p){
   const u = SUBJECT.units[n-1];
-  return `<nav class="tabs" aria-label="Sections"><a href="#unit-${n}" class="${p?'':'on'}">Overview</a>${u.parts.map((s,k)=>`<a href="#unit-${n}-${k+1}" class="${p===k+1?'on':''}">${k+1}. ${s.title}${partPass(n-1,k)?' ✓':''}</a>`).join('')}</nav>`;
+  return `<nav class="tabs" aria-label="Sections"><a href="#unit-${n}" class="${p?'':'on'}">Overview</a>${u.parts.map((s,k)=>`<a href="#unit-${n}-${k+1}" class="${p===k+1?'on':''}">${k+1}. ${s.title}${partPass(n-1,k)?' ✓':''}</a>`).join('')}<a href="#unit-${n}-quiz" class="${p==='quiz'?'on':''}">Unit quiz${uqPass(n-1)?' ✓':''}</a></nav>`;
 }
 function renderOverview(n){
   const i = n-1, u = SUBJECT.units[i];
@@ -1751,7 +1764,7 @@ function renderOverview(n){
    <nav class="side"><div class="home"><a href="#">← All units</a></div>${sideNav(i)}</nav>
    <main class="unit"><div class="eyebrow">Unit ${n} of ${SUBJECT.units.length}</div><h1>${u.title}</h1><p class="lede">${u.short}</p>
    ${tabs(n,0)}
-   <div class="plist">${u.parts.map((s,k)=>{const [c,l]=partStatus(i,k); return `<a class="pcard" href="#unit-${n}-${k+1}"><div><h3>${k+1}. ${s.title}</h3><p>${s.goals[0]} ${s.goals[1]||''}</p></div><span class="pill ${c}">${l}</span></a>`;}).join('')}</div>
+   <div class="plist">${u.parts.map((s,k)=>{const [c,l]=partStatus(i,k); return `<a class="pcard" href="#unit-${n}-${k+1}"><div><h3>${k+1}. ${s.title}</h3><p>${s.goals[0]} ${s.goals[1]||''}</p></div><span class="pill ${c}">${l}</span></a>`;}).join('')}<a class="pcard" href="#unit-${n}-quiz"><div><h3>Unit summary quiz</h3><p>Twelve questions across the whole unit. Best taken after the sections.</p></div><span class="pill ${uqStatus(i)[0]}">${uqStatus(i)[1]}</span></a></div>
    ${old!==undefined?`<p class="credit" style="margin-top:0">Your score on this unit's earlier quiz was ${old}/5. The new section quizzes are tracked separately.</p>`:''}
    <div class="box"><h2>Where this unit counts</h2><p style="margin:0">${u.feeds}</p></div>
    <div class="box" id="terms"><h2>All key terms (${terms.length})</h2><p>Say the definition out loud, then tap to check.</p><div class="ctrl" style="margin-bottom:12px"><button class="btn" id="mix">Shuffle</button><button class="btn" id="unflip">Turn all face up</button></div><div id="deck">${flipCards(terms)}</div></div>
@@ -1774,7 +1787,7 @@ function renderPart(n,p){
   }).join('');
   const dr = (s.blocks.find(b=>b.drills)||{}).drills;
   const prev = p>1 ? [`unit-${n}-${p-1}`, u.parts[p-2].title] : [`unit-${n}`, 'Unit overview'];
-  const nx = p<u.parts.length ? [`unit-${n}-${p+1}`, u.parts[p].title] : n<SUBJECT.units.length ? [`unit-${n+1}`, `Unit ${n+1}: ${SUBJECT.units[n].title}`] : ['', 'All units'];
+  const nx = p<u.parts.length ? [`unit-${n}-${p+1}`, u.parts[p].title] : [`unit-${n}-quiz`, 'Unit summary quiz'];
   $('#app').innerHTML = `<div class="layout">
    <nav class="side"><div class="home"><a href="#">← All units</a></div>${sideNav(i)}</nav>
    <main class="unit"><div class="eyebrow">Unit ${n} · Section ${p}</div><h1>${s.title}</h1>
@@ -1783,7 +1796,7 @@ function renderPart(n,p){
    <div class="toc" style="margin-bottom:0">${VIDEOS[partKey(i,p-1)]?'<a href="#" data-jump="lecture">Lecturette</a>':''}${dr?'<a href="#" data-jump="drills">SQL drills</a>':''}<a href="#" data-jump="practice">Practice</a><a href="#" data-jump="terms">Key terms</a><a href="#" data-jump="quiz">Quiz</a></div></div>
    ${VIDEOS[partKey(i,p-1)]?`<div class="box" id="lecture"><h2>Lecturette</h2><p>${VIDEOS[partKey(i,p-1)]} minutes, with captions. Pause when it asks you to try something.</p><video id="vid" controls playsinline preload="metadata" poster="video/${partKey(i,p-1)}.jpg" src="video/${partKey(i,p-1)}.mp4"><track kind="captions" srclang="en" label="English" src="video/${partKey(i,p-1)}.vtt"></video><p class="key" id="vmsg"></p></div>`:''}
    ${body}
-   <div class="box" id="practice"><h2>Practice on paper</h2><p>Write your own answer first. The exam is closed book, so the effort of recalling is what helps.</p>${s.practice.map(([q,a],k)=>`<div class="prac"><div><b>${k+1}.</b> ${q}</div><details><summary>Compare with a sample answer</summary><div>${a}</div></details></div>`).join('')}</div>
+   <div class="box" id="practice"><h2>Written practice</h2><p>Type your own answer first, then compare. The exam is closed book, so the effort of recalling is what helps. Answers are saved as you type.</p>${s.practice.map(()=>'<div class="prac"></div>').join('')}</div>
    <div class="box" id="terms"><h2>Key terms</h2><p>Say the definition out loud, then tap the card to check.</p>${flipCards(s.terms)}</div>
    <div class="box" id="quiz"><h2>Section quiz</h2><p>Score 80% or better to finish this section.</p><div id="quizHost"></div></div>
    <div class="pager"><a href="#${prev[0]}"><small>← Back</small>${prev[1]}</a><a class="next" href="#${nx[0]}"><small>Next →</small>${nx[1]}</a></div>
@@ -1792,8 +1805,9 @@ function renderPart(n,p){
   anims.forEach(([f,id]) => ANIMS[f]($('#'+id)));
   if (dr) initDrills($('#drillHost'), dr);
   partQuiz(i,p-1);
+  practiceBoxes(partKey(i,p-1));
   initVideo(partKey(i,p-1));
-  const on = $('.tabs .on'); if (on) requestAnimationFrame(() => { const t = on.parentNode; t.scrollLeft += on.getBoundingClientRect().left - t.getBoundingClientRect().left - 30; });
+  tabScroll();
   window.scrollTo(0,0);
 }
 /* minutes per lecturette; files are in video/ */
@@ -1813,31 +1827,6 @@ function initVideo(key){
   });
   cleanup.push(() => v.pause());
 }
-function partQuiz(i,k){
-  const quiz = SUBJECT.units[i].parts[k].quiz, host = $('#quizHost'), key = partKey(i,k);
-  /* answers are kept as they are given, so a half-finished quiz is still there next time */
-  let q0 = store.quiz[key];
-  if (!q0 || !q0.ans) q0 = {seed: Math.floor(Math.random()*233280), ans: {}};
-  let answered = 0, right = 0;
-  host.innerHTML = quiz.map(([q,a,w],x) => { const all=[a,...w]; return `<div class="q" data-k="${x}"><div class="stem">${x+1}. ${q}</div>${shuffled(all.length, q0.seed+x*977).map(m=>`<button class="opt" data-m="${m}">${all[m]}</button>`).join('')}<div class="why" aria-live="polite"></div></div>`; }).join('') + '<div class="score" id="score" aria-live="polite"></div>';
-  const mark = (el,m) => {
-    const ok = m === 0;
-    el.querySelectorAll('.opt').forEach(x => { x.disabled = true; if (x.dataset.m==='0') x.classList.add('right'); if (!ok && +x.dataset.m===m) x.classList.add('wrong'); });
-    const w = $('.why',el); w.innerHTML = (ok?'<b>Correct.</b> ':'<b>Not quite.</b> ') + quiz[+el.dataset.k][3]; w.classList.add('show');
-    answered++; if (ok) right++;
-    if (answered < quiz.length) return;
-    if (right > (store.parts[key] ?? -1)) { store.parts[key] = right; save(); }
-    const pass = right >= Math.ceil(quiz.length*0.8);
-    $('#score').innerHTML = `<span>${right} of ${quiz.length}. ${pass?'Section complete ✓':'Reread the parts behind your misses, then try again.'}</span><button class="btn" id="retry">Retry</button>`;
-    $('#retry').onclick = () => { delete store.quiz[key]; save(); partQuiz(i,k); $('#quiz').scrollIntoView({block:'start'}); };
-    updateOverall();
-  };
-  host.querySelectorAll('.q').forEach(el => {
-    el.querySelectorAll('.opt').forEach(b => b.onclick = () => { q0.ans[el.dataset.k] = +b.dataset.m; store.quiz[key] = q0; save(); mark(el, +b.dataset.m); });
-    const was = q0.ans[el.dataset.k]; if (was !== undefined) mark(el, was);
-  });
-}
-
 /* ---------- widgets for Units 1–4 ---------- */
 const tb = (name, cols, rows, o={}) => `<div class="tb"><b>${name}</b><table class="t"><tr>${cols.map(c=>`<th class="${(o.pk||[]).includes(c)?'pk':''}">${(o.fk||[]).includes(c)?`<span class="fk">${c}</span>`:c}</th>`).join('')}</tr>${rows.map((r,y)=>`<tr>${r.map((v,x)=>{ const k=(o.row&&o.row[y])||((o.col||[]).includes(cols[x])?'hl':''); return `<td class="${k}">${v===null?'<i class="nul">null</i>':v}</td>`; }).join('')}</tr>`).join('')}${rows.length?'':`<tr><td colspan="${cols.length}" class="nul">(empty)</td></tr>`}</table></div>`;
 
@@ -2190,9 +2179,10 @@ function initDrills(host, set){
 }
 
 /* ---------- picking up where you left off ---------- */
-function titleOf(h){ const m = String(h).match(/^unit-(\d+)(?:-(\d+))?$/), u = m && SUBJECT.units[m[1]-1]; if (!u) return ''; const p = m[2] && u.parts[m[2]-1]; return p ? `Unit ${m[1]}, Section ${m[2]}: ${p.title}` : `Unit ${m[1]}: ${u.title}`; }
+function titleOf(h){ if (h==='review') return 'Mixed review'; if (h==='exam') return 'Mock exam'; const z = String(h).match(/^unit-([1-9])-quiz$/); if (z) return `Unit ${z[1]} summary quiz`; const m = String(h).match(/^unit-(\d+)(?:-(\d+))?$/), u = m && SUBJECT.units[m[1]-1]; if (!u) return ''; const p = m[2] && u.parts[m[2]-1]; return p ? `Unit ${m[1]}, Section ${m[2]}: ${p.title}` : `Unit ${m[1]}: ${u.title}`; }
 function homeExtras(){
   const t = titleOf(store.last);
+  $('.grid').insertAdjacentHTML('beforebegin', '<h2 class="hh">Study tools</h2>'+toolCards()+'<h2 class="hh">Units</h2>');
   if (t) $('.hero').insertAdjacentHTML('beforeend', `<a class="btn primary cont" href="#${store.last}">Continue: ${t}</a>`);
   $('#app').insertAdjacentHTML('beforeend', `<details class="box" style="margin-top:24px"><summary>Move or back up your progress</summary><p>Progress is kept in this browser only. To use another device, copy this code there and load it.</p><textarea id="bkT" class="bk" aria-label="Progress code" spellcheck="false" autocapitalize="off" autocorrect="off"></textarea><div class="ctrl"><button class="btn" id="bkC">Copy my code</button><button class="btn" id="bkL">Load a pasted code</button></div><p class="key" id="bkM" aria-live="polite"></p></details>`);
   const say = m => { $('#bkM').textContent = m; };
@@ -2200,8 +2190,13 @@ function homeExtras(){
   $('#bkL').onclick = () => { try { const n = JSON.parse(decodeURIComponent(escape(atob($('#bkT').value.trim()))));
       if (!n || typeof n.parts !== 'object') throw 0;
       for (const k in n.parts) store.parts[k] = Math.max(store.parts[k] ?? -1, +n.parts[k] || 0);
+      for (const k in n.uq||{}) store.uq[k] = Math.max(store.uq[k] ?? -1, +n.uq[k] || 0);
       for (const f of ['visited','drills']) Object.assign(store[f], n[f]);
-      for (const f of ['quiz','draft','watch']) store[f] = Object.assign({}, n[f], store[f]);
+      for (const k in n.it||{}) if (!store.it[k] || n.it[k].t > store.it[k].t) store.it[k] = n.it[k];
+      for (const f of ['rev','exam']) if (!store[f]) store[f] = n[f]||null;
+      for (const x of n.exams||[]) if (!store.exams.some(y => y.d===x.d)) store.exams.push(x);
+      store.exams.sort((a,b) => a.d-b.d);
+      for (const f of ['quiz','draft','watch','ans','mark','inc']) store[f] = Object.assign({}, n[f], store[f]);
       if (titleOf(n.last)) store.last = n.last;
       save(); route(); } catch(e) { say('That code could not be read. Copy all of it and try again.'); } };
 }
@@ -2305,6 +2300,404 @@ ANIMS.uDown = host => {
   const draw=()=>{ const h=8760*(100-P[k])/100, v=+$('#dC',host).value; $('#dCv',host).textContent=v.toLocaleString('en-CA'); [...c.children].forEach((b,x)=>b.classList.toggle('on',x===k)); $('#dO',host).innerHTML=`<p class="cap capok"><b>${P[k]}%</b> allows <b>${h>=1?h.toFixed(1)+' hours':(h*60).toFixed(0)+' minutes'}</b> of downtime a year.<br>At that rate, up to <b>$${Math.round(h*v).toLocaleString('en-CA')}</b> a year.</p>`; };
   P.forEach((p,x)=>{ const b=document.createElement('button'); b.textContent=p+'%'; b.onclick=()=>{k=x;draw();}; c.appendChild(b); }); $('#dC',host).oninput=draw; draw();
 };
+
+/* ============================================================
+   UNIT SUMMARY QUESTIONS: [question, right, [wrong ×3], why, section]
+   ============================================================ */
+const UQ = [
+[
+ ['Which list is <i>all</i> metadata?','Field name, type, allowed range',['Priya, Oshawa, 2026-10-03','Total fees for each branch by month','A scanned copy of a member\'s signature'],'Metadata describe the data. The others are data, or information made from data.',1],
+ ['A new column is added to TOOL, and older programs keep running. Why?','They ask for columns by name, not position',['The DBMS rewrites and recompiles their code','They read the stored file directly','New columns stay hidden until year end'],'This is data independence. A file-based program that cut fields by position would break.',2],
+ ['Each department gets its own copy of the member table inside a shiny new DBMS. Which old problem has come back?','Duplicated data that can disagree',['Programs tied to file layouts','No place to store metadata','No way to write a query'],'A DBMS allows sharing, but it can\'t make people share. Planned, controlled redundancy is the goal.',2],
+ ['The rule "days must be at least 1" should hold for every program. Where does it belong?','Stored with the database, enforced by the DBMS',['Copied into each program that adds a loan','In the training notes for the desk staff','In the weekly report that lists the errors'],'One central constraint can\'t be forgotten or coded differently by one program.',2],
+ ['Which job belongs to the DBMS rather than to an application?','Keeping two users\' updates from colliding',['Laying out the monthly invoice for printing','Choosing which menu a clerk sees first','Wording the reminder email for late tools'],'Concurrency, security and recovery are shared services. Applications handle the user\'s task.',2],
+ ['Order the schemas from the user\'s view down to storage.','External, conceptual, internal',['Conceptual, external, internal','Internal, external, conceptual','External, internal, conceptual'],'Views sit on the conceptual schema, which sits on the logical and physical (internal) schemas.',3],
+ ['In which phase do you choose data types and indexes?','Design',['Planning','Analysis','Maintenance'],'Physical design is part of the design phase. Analysis says what is needed, not how it is stored.',3],
+ ['A hospital billing system has fixed, well-known legal requirements and six teams. Which approach fits best?','The full life cycle, with formal checkpoints',['Prototyping with weekly throwaway versions','Coding first and modelling the data later','A spreadsheet that each team can edit'],'Prototyping shines when needs are unclear. Here they are known, and mistakes are costly.',3]
+],[
+ ['Which is a multivalued attribute of VOLUNTEER?','All the languages they speak',['Their age, from the birth date','Their address, in three parts','Their unique badge number'],'Age is derived, the address is composite, and the badge number is the identifier.',1],
+ ['A student may take the same course again in a later term. What identifies ENROLMENT?','Student, course and term',['Student and course','Course and term','The grade that was earned'],'Student and course alone would forbid the second attempt.',1],
+ ['"A loan must include at least one tool." What does this set?','A minimum cardinality of one',['A maximum cardinality of one','A minimum cardinality of zero','A total specialization rule'],'"At least" sets the minimum. The maximum here is many.',1],
+ ['The price of a part depends on the supplier, the part <i>and</i> the project together. Best model?','One ternary relationship with a price',['Three separate binary relationships','A unary relationship on PART','Price as an attribute of SUPPLIER'],'Three binaries can\'t say which supplier charged what for which project.',1],
+ ['What tells you that an entity is weak?','It can\'t be identified without its owner',['It has only two or three attributes','It takes part in just one relationship','Its instances are often deleted'],'Weakness is about identity, not size or importance.',1],
+ ['VEHICLE has disjoint subtypes CAR and TRUCK with partial specialization. A motorcycle arrives. What happens?','It is stored as a VEHICLE only',['It is rejected by the diagram\'s rules','It must be stored as both subtypes','It is stored as a CAR with nulls'],'Partial specialization allows a supertype instance that belongs to no subtype.',2],
+ ['Every subtype of TOOL turns out to have a "colour". Where should it go?','In the supertype',['In each of the subtypes','In a weak entity COLOUR','In the subtype discriminator'],'Shared attributes move up, and subtypes inherit them.',2],
+ ['Subtypes are disjoint. What does the discriminator look like?','One attribute that holds a single code',['A yes/no flag for each of the subtypes','A list of all the subtype identifiers','A separate relationship to each subtype'],'Several yes/no parts are needed only when subtypes can overlap.',2]
+],[
+ ['Two entities are linked by an M:N relationship. How many relations result?','Three',['One','Two','Four'],'One for each entity, and one for the relationship.',1],
+ ['A subtype\'s primary key is also…','a foreign key to the supertype',['a derived attribute','a partial identifier','always nullable'],'The same value identifies the same real thing in both relations.',1],
+ ['In ENROL with key (student_id, course_id), may student_id be null, since it is also a foreign key?','No, because it is part of the primary key',['Yes, because foreign keys may always be null','Yes, as long as course_id has a value','Only until the student has been graded'],'Entity integrity wins: no part of a primary key may be null.',1],
+ ['A table has a cell holding "Drill, Ladder, Saw". Which normal form is it in?','None yet',['First','Second','Third'],'First normal form needs a single value in every cell.',2],
+ ['ORDER_LINE has key (order_id, product_id), plus quantity and product_name. What is the highest normal form?','First',['Second','Third','Boyce-Codd'],'product_name depends on product_id alone, which is a partial dependency.',2],
+ ['EMPLOYEE (emp_id, dept_id, dept_phone). A department\'s phone number changes. Which problem follows?','A modification anomaly',['An insertion anomaly','A deletion anomaly','A referential integrity error'],'The number is stored once per employee, so several rows must change together.',2],
+ ['R has key A, with A → B, A → C and C → D. Which dependency is transitive?','D on A, through C',['C on A, through B','B on A, through D','A on D, through C'],'A determines C, and C determines D. C isn\'t a key, so 3NF moves D out.',2],
+ ['You split a relation to reach 3NF. How do you get the original rows back?','Join the pieces on the shared key',['Restore them from last night\'s backup','Union the pieces row by row','You can\'t, as some facts are lost'],'A good decomposition loses nothing, because the determinant stays behind as a foreign key.',2]
+],[
+ ['A loan is inserted for member 99, who doesn\'t exist. The foreign key is declared. What happens?','The insert is rejected',['Member 99 is created with nulls','The row is saved with a warning','The member_id is changed to null'],'The DBMS enforces referential integrity on every insert and update.',1],
+ ['Emails must differ, but an email may be missing. Which constraint, in most DBMSs?','UNIQUE',['PRIMARY KEY','NOT NULL','DEFAULT'],'A primary key would forbid the nulls. UNIQUE usually allows them.',1],
+ ['Which order is right when you <i>write</i> a query?','WHERE, GROUP BY, HAVING, ORDER BY',['GROUP BY, WHERE, ORDER BY, HAVING','WHERE, HAVING, GROUP BY, ORDER BY','ORDER BY, WHERE, GROUP BY, HAVING'],'WHERE filters rows, GROUP BY forms groups, HAVING filters groups, ORDER BY sorts.',2],
+ ['You want categories with more than three tools that cost over $5. How do you filter?','Fee in WHERE, count in HAVING',['Count in WHERE, fee in HAVING','Both of the conditions in WHERE','Both of them in ORDER BY'],'The fee is about single rows. The count is about a group.',2],
+ ['Priya has three loans. How many rows does she get in <code>member LEFT JOIN loan</code>?','Three',['One','Zero','Four'],'A LEFT JOIN gives one row per match, and one row of nulls only when there is no match.',3],
+ ['What does joining a table to itself always need?','Two different aliases',['A correlated subquery','A view of the table','A composite primary key'],'Without aliases the DBMS can\'t tell which copy a column belongs to.',3],
+ ['Members who have <b>never</b> borrowed a ladder. Which tool fits?','NOT EXISTS with a subquery',['An inner join with &lt;&gt;','GROUP BY with a SUM','A trigger on the loan table'],'"Never" is about missing rows. A join with &lt;&gt; finds members who borrowed something else.',3],
+ ['Each time a tool is deleted, a row should be written to a log, whichever program did it. What do you use?','A trigger',['A view','A stored procedure','An index'],'A trigger fires on the event itself. A procedure runs only if someone calls it.',3]
+],[
+ ['The website and the phone app must both apply "at most five tools per member". Which tier should hold the rule?','The application tier',['The web browser','The phone\'s screen code','The network layer'],'Written once in the middle tier, the rule serves every client. A copy in each client can drift or be bypassed.',1],
+ ['Why must a database password never be sent to the browser?','Users can read whatever the browser receives',['Browsers can\'t store any text that long','It would slow down each page that loads','The DBMS accepts only a single connection'],'Keep the connection on the server. The browser gets only the finished page.',1],
+ ['Someone types <code>\' OR 1=1 --</code> into a login box and gets in. What went wrong?','Input was pasted into the SQL text',['The transaction had no commit','The database ran on a thin client','The table had too many indexes'],'This is SQL injection. Parameters keep input as data, never as code.',1],
+ ['T1 and T2 both hold a shared lock on one row, and both now want to update it. What happens?','A deadlock',['A lost update','A quick commit by both','A checkpoint'],'Each needs an exclusive lock and waits for the other to let go of its shared lock.',2],
+ ['Under two-phase locking, what may a transaction do after releasing its first lock?','Release more, but take no new ones',['Take more locks, but release no others','Take and release locks in any order','Nothing at all until it is rolled back'],'The growing phase is over once shrinking starts.',2],
+ ['With versioning, two users change the same record. What happens to the second one?','It is refused and must try again',['It silently replaces the first','It waits for an exclusive lock','It is saved as a second table'],'Versioning lets everyone work, and checks for conflict at the end.',2],
+ ['A report adds up fees while another transaction is halfway through changing them. What is the risk?','An inconsistent read',['A lost update','A durable write','A cascade delete'],'The report mixes old and new values. It writes nothing, so nothing is lost.',2],
+ ['Two transfers run at once, and the result is as if they had run one after the other. Which property is that?','Isolated',['Atomic','Durable','Consistent'],'Atomic is all-or-nothing, and durable means a commit survives a crash.',2]
+],[
+ ['A table logs sensor readings all day and is queried once a month. What do you advise on indexes?','Keep very few',['Index every column','Index only text columns','Rebuild them hourly'],'Each insert has to update every index, and there are few reads to repay that cost.',1],
+ ['Which data type suits a phone number?','Text, since you never do sums with it',['Integer, since it is made up of digits','Decimal, to keep the area code apart','Date, since it can change over time'],'A number type would drop leading zeros and can\'t hold "+" or an extension.',1],
+ ['You denormalize to speed up a report. What have you taken on?','The risk that copies disagree',['A slower read of that report','The loss of all foreign keys','A larger number of joins'],'Redundancy brings back the update anomalies that normalization removed.',1],
+ ['A customer table has 80 columns, and most queries use the same five. Which change helps?','Partition it vertically',['Partition it horizontally','Store it as a heap file','Drop its primary key'],'Vertical partitioning splits columns. Horizontal partitioning splits rows.',1],
+ ['Interns may see staff names but not salaries. What is the simplest control?','A view without salary, and SELECT on it',['A full copy of the table for each intern','Encrypting all of the staff names','A checkpoint before each intern logs in'],'The view hides the column, and the grant covers only the view.',2],
+ ['The database disk is destroyed. Last night\'s backup and the logs survive. What is the plan?','Restore the backup, then roll forward',['Roll back from the before-images','Restart from the last checkpoint','Rebuild all of the indexes'],'There is nothing left to roll back. After-images replay the committed work since the backup.',2],
+ ['Power fails, and the disk is intact. What must happen to unfinished transactions?','They are rolled back',['They are committed','They are left as they are','They are rolled forward'],'Atomicity: an unfinished transaction must leave no trace.',2],
+ ['Which threat does encrypting the stored data address best?','A stolen disk or backup file',['A clerk typing the wrong fee','Two users updating one row','A query that runs slowly'],'Without the key, the copied file is unreadable. It does nothing about honest mistakes.',2]
+],[
+ ['A dependent data mart gets its data from…','the enterprise data warehouse',['each user\'s own spreadsheet','the operational systems directly','another independent data mart'],'One shared source is why dependent marts agree with one another.',1],
+ ['"Time-variant" means that warehouse data…','carry a date, so history can be studied',['are deleted at the end of each year','change whenever a user edits them','load faster at certain times of day'],'Operational systems mostly keep the current value.',1],
+ ['A clerk wants to correct a loan in the warehouse. What is right?','Fix the source, and let the next load bring it',['Update the fact table directly by hand','Delete the row and leave a note','Turn the warehouse into a data mart'],'Users can\'t update a warehouse. It is refreshed from the operational systems.',1],
+ ['Which order fits a typical ETL run?','Extract, cleanse, transform, load',['Load, extract, transform, cleanse','Transform, extract, load, cleanse','Cleanse, load, extract, transform'],'Take the data, fix them, reshape them, then load and index them.',2],
+ ['The grain is "one row per receipt". Now managers want sales by product. What do you tell them?','That detail was never stored',['A type 1 change will add it','A new date dimension will show it','A snowflake schema will reveal it'],'You can add fine rows up, but you can\'t split a total. Choose the finest grain you may need.',2],
+ ['How do dimension tables differ from the fact table?','Fewer rows, and more descriptive text',['More rows, and only foreign keys','They hold the numbers to be added','They can\'t have a primary key'],'Facts are long and narrow. Dimensions are short and wide.',2],
+ ['A member moves, and old loans must still count for the old city. Which approach?','Type 2: add a new dimension row',['Type 1: overwrite the city','Delete the member\'s old loans','Store the city in the loan date'],'Each fact keeps pointing to the version that was current at the time.',2],
+ ['Why are a star\'s dimensions usually left <i>out</i> of 3NF?','Readers get fewer joins, and nobody edits rows',['Normal forms can\'t be applied to text columns','It makes the fact table a good deal smaller','It prevents duplicate rows in the fact table'],'Anomalies come from updates. A warehouse is read, so speed and simplicity win.',2]
+],[
+ ['Sensors send 50,000 readings a second. Which V of big data is this?','Velocity',['Variety','Veracity','Value'],'Velocity is speed. Variety is about different forms, and veracity about trust.',1],
+ ['"Schema on read" means that structure is…','applied when the data are used',['checked before the data are stored','fixed by the first row that is loaded','kept in a third normal form design'],'Store now, interpret later. Relational databases do the opposite: schema on write.',1],
+ ['A shopping basket is only ever fetched by its session ID. Which store is simplest?','Key-value',['Graph-oriented','Relational','Wide-column'],'One key in, one value out. No other questions are asked of it.',1],
+ ['You count words with MapReduce. What does the map step produce?','Pairs such as (word, 1)',['The final count of each word','One sorted list of all the pages','A table with a primary key'],'Pairs are then grouped by word, and the reduce step adds up the ones.',1],
+ ['You fix the month at October and look at tools by branch. Which OLAP operation is that?','Slicing',['Drilling down','Rolling up','Data mining'],'One dimension is held at a single value, which leaves a flat slice of the cube.',2],
+ ['Where does ROLAP keep its data?','In relational tables, often a star',['In prebuilt multidimensional arrays','In key-value pairs across machines','In a user\'s local spreadsheet'],'The R stands for relational. MOLAP uses the arrays.',2],
+ ['A dashboard shows last month\'s late fees by branch. Which kind of analytics?','Descriptive',['Predictive','Prescriptive','Generative'],'It says what happened. It doesn\'t forecast or recommend.',2],
+ ['A model is 95% right on the data it was built from, and 60% right on new data. What is likely?','It learned chance patterns',['The new data must be faulty','It needs a data warehouse','It is a descriptive model'],'That is why mined patterns are tested on data the model hasn\'t seen.',2]
+],[
+ ['Which job is mainly <i>database</i> administration rather than data administration?','Tuning memory and indexes',['Agreeing what "customer" means','Settling who owns supplier data','Writing the naming standards'],'Data administration is about policy and meaning. Database administration is technical.',1],
+ ['"To restore a backup: 1. Stop the application. 2. …" What is this?','A procedure',['A policy','A standard','A constraint'],'A policy says what must be true, a standard sets a convention, and a procedure gives the steps.',1],
+ ['An open source DBMS has no licence fee. Which cost remains?','People to run and support it',['A fee for each table created','A yearly fee to read its code','A charge for each committed row'],'Staff time, support, hosting and training still cost money.',1],
+ ['A postal code is in the right format but belongs to another street. Which quality has failed?','Accuracy',['Conformance','Uniqueness','Timeliness'],'It conforms to the format and is still wrong. Format checks can\'t catch this.',2],
+ ['Clerks type "x" in a required field to get past the screen. What is the best first step?','Find out why they lack the value then',['Fill it with the most common value','Make the field longer','Delete those rows each night'],'Fix quality where data are captured. The field may be asked for at the wrong moment.',2],
+ ['In which master data approach do all applications use one central golden record?','Persistent',['Identity registry','Integration hub','Data profiling'],'A registry only points to records, and a hub passes changes along.',2],
+ ['About how much downtime a year does 99.9% availability allow?','About 9 hours',['About 88 hours','About 53 minutes','About 5 minutes'],'0.1% of 8,760 hours is 8.76 hours.',2],
+ ['What is data governance, in one line?','Deciding who has a say over data, and holding them to it',['Buying the tools that clean and match the data each night','Giving the DBA control of what every record should mean','Keeping a complete backup of all data away from the office'],'Tools and backups help, but governance is about authority and accountability.',2]
+]];
+
+/* ============================================================
+   STUDY TOOLS: question bank, unit quizzes, mixed review, mock exam
+   Item ids:  m:1-2:0 section quiz   u:1:0 unit quiz   t:1-2:0 key term
+              w:1-2:0 written        s:one:0 SQL drill
+   ============================================================ */
+const SETSEC = {ddl:'4-1', one:'4-2', many:'4-3', phys:'6-1'};
+/* terms too close in meaning to sit in one question */
+const ALIKE = [['Repository','Information repository','Data dictionary','System catalog','Catalog'],['Synonyms','Alias'],['Prototyping','Rapid application development (RAD)'],['Equi-join','Natural join','Join'],['E-R model','E-R diagram'],['Subquery','Correlated subquery','Derived table'],['Entity type','Strong entity type'],['Database security','Authorization rules'],['Partial functional dependency','Functional dependency','Transitive dependency'],['Big data','Data warehouse'],['Generalization','Supertype'],['Specialization','Subtype']];
+const partOf = key => { const [u,p] = key.split('-').map(Number); return SUBJECT.units[u-1].parts[p-1]; };
+const allSecs = () => SUBJECT.units.flatMap((u,i) => u.parts.map((_,k) => partKey(i,k)));
+const secLink = key => `<a href="#unit-${key}">${key.replace('-','.')} ${partOf(key).title}</a>`;
+const hash = s => { let h = 7; for (const c of String(s)) h = (h*31 + c.charCodeAt(0)) % 233280; return h; };
+function item(id){
+  const [t,k,x] = id.split(':');
+  if (t==='m') { const [q,a,w,why] = partOf(k).quiz[x]; return {id, kind:'mc', sec:k, q, all:[a,...w], why}; }
+  if (t==='u') { const [q,a,w,why,s] = UQ[k-1][x]; return {id, kind:'mc', sec:k+'-'+s, q, all:[a,...w], why}; }
+  if (t==='w') { const [q,a] = partOf(k).practice[x]; return {id, kind:'wr', sec:k, q, a}; }
+  if (t==='s') return {id, kind:'sql', sec:SETSEC[k], d:DRILLS[k][x], q:DRILLS[k][x].p, a:`<pre style="margin:0"><code>${esc(DRILLS[k][x].s)}</code></pre>`};
+  const [name,def] = partOf(k).terms[x], u = SUBJECT.units[k.split('-')[0]-1], near = ALIKE.filter(g => g.includes(name)).flat();
+  const others = [...new Set(u.parts.flatMap(s => s.terms.map(y => y[0])))].filter(y => y!==name && !near.includes(y));
+  return {id, kind:'mc', sec:k, q:`Which term means this? <span style="font-weight:400">${def}</span>`, all:[name, ...shuffled(others.length, hash(id)).slice(0,3).map(y => others[y])], why:`<b>${name}:</b> ${def}`};
+}
+/* every id for one section; unit questions join once their section is in */
+const NOSOLO = ['w:4-1:1','w:7-2:1'];  /* these refer to the question before them */
+function secItems(key, kinds){
+  const s = partOf(key), [u,p] = key.split('-'), o = [];
+  if (kinds.includes('mc')) { s.quiz.forEach((_,x) => o.push(`m:${key}:${x}`)); UQ[u-1].forEach((q,x) => { if (q[4]==p) o.push(`u:${u}:${x}`); }); }
+  if (kinds.includes('term')) s.terms.forEach(([n,d],x) => { if (!d.toLowerCase().includes(n.toLowerCase().replace(/ \(.*/,''))) o.push(`t:${key}:${x}`); });
+  if (kinds.includes('wr')) s.practice.forEach((_,x) => { const id = `w:${key}:${x}`; if (!NOSOLO.includes(id)) o.push(id); });
+  if (kinds.includes('sql')) for (const g in SETSEC) if (SETSEC[g]===key) DRILLS[g].forEach((_,x) => o.push(`s:${g}:${x}`));
+  return o;
+}
+/* what happened last time decides what comes back: misses soon, solid answers after 1, 3, 7, 16 days */
+const GAP = [0.01,1,3,7,16];
+function note(id, v){ const r = store.it[id] || {b:0,n:0}; /* re-marking within ten minutes replaces the first mark */ const p = r.t && id[0]==='w' && Date.now()-r.t < 6e5 ? r.p : r.b; r.p = p; r.b = v>=1 ? Math.min(4, p+1) : v>0 ? Math.min(1, p) : 0; r.n++; r.t = Date.now(); r.v = v; store.it[id] = r; }
+const due = id => { const r = store.it[id]; return r ? Math.min(3, (Date.now()-r.t)/864e5/GAP[r.b]) : 1; };
+/* greedy pick: most due first, spread over groups, neighbours from different groups when possible */
+function pick(ids, n, group, spread, used, last){
+  const pool = ids.filter(id => !used.has(id)).map(id => ({id, g:group(id), p:due(id)+Math.random()*0.6})), cnt = {}, out = [];
+  while (out.length < n && pool.length) {
+    const many = pool.some(x => x.g !== last); let best = -1, bp = -1e9;
+    pool.forEach((x,i) => { if (many && x.g===last) return; const v = x.p - spread*(cnt[x.g]||0); if (v>bp) { bp = v; best = i; } });
+    const x = pool.splice(best,1)[0]; cnt[x.g] = (cnt[x.g]||0)+1; last = x.g; used.add(x.id); out.push(x.id);
+  }
+  return out;
+}
+
+/* ---------- a list of multiple-choice questions, answers kept in st.ans ---------- */
+function mcList(host, items, st, o){
+  let answered = 0, right = 0;
+  host.innerHTML = items.map((it,x) => `<div class="q" data-k="${x}"><div class="stem">${x+1}. ${it.q}</div>${shuffled(it.all.length, st.seed+x*977).map(m=>`<button class="opt" data-m="${m}">${it.all[m]}</button>`).join('')}<div class="why" aria-live="polite"></div></div>`).join('') + '<div class="score" id="score" aria-live="polite"></div>';
+  const mark = (el,m) => {
+    const it = items[+el.dataset.k]; showMC(el, it, m, o.links);
+    answered++; if (m===0) right++;
+    if (answered === items.length) o.done(right, items.filter((_,x) => st.ans[x] !== 0));
+  };
+  host.querySelectorAll('.q').forEach(el => {
+    el.querySelectorAll('.opt').forEach(b => b.onclick = () => { const m = +b.dataset.m; st.ans[el.dataset.k] = m; note(items[+el.dataset.k].id, m===0?1:0); o.save(); mark(el, m); });
+    const was = st.ans[el.dataset.k]; if (was !== undefined) mark(el, was);
+  });
+}
+function showMC(el, it, m, link){
+  el.querySelectorAll('.opt').forEach(x => { x.disabled = true; if (x.dataset.m==='0') x.classList.add('right'); if (m!==0 && +x.dataset.m===m) x.classList.add('wrong'); });
+  const w = $('.why',el); w.innerHTML = (m===0?'<b>Correct.</b> ':m===undefined?'<b>Not answered.</b> ':'<b>Not quite.</b> ') + it.why + (link?`<div class="from">From ${secLink(it.sec)}</div>`:''); w.classList.add('show');
+}
+function partQuiz(i,k){
+  const key = partKey(i,k), items = SUBJECT.units[i].parts[k].quiz.map((_,x) => item(`m:${key}:${x}`));
+  let st = store.quiz[key]; if (!st || !st.ans) st = {seed: Math.floor(Math.random()*233280), ans: {}};
+  mcList($('#quizHost'), items, st, {save(){ store.quiz[key] = st; save(); }, done(right){
+    if (right > (store.parts[key] ?? -1)) { store.parts[key] = right; save(); }
+    $('#score').innerHTML = `<span>${right} of ${items.length}. ${right >= Math.ceil(items.length*0.8)?'Section complete ✓':'Reread the parts behind your misses, then try again.'}</span><button class="btn" id="retry">Retry</button>`;
+    $('#retry').onclick = () => { delete store.quiz[key]; save(); partQuiz(i,k); $('#quiz').scrollIntoView({block:'start'}); };
+    updateOverall();
+  }});
+}
+
+/* ---------- written answers ---------- */
+const MARKS = [['Got it',1],['Partly',0.5],['Missed it',0]];
+const asText = h => { const d = document.createElement('div'); d.innerHTML = h.replace(/<\/(p|div|li|tr|pre)>|<br>/g,'$&\n'); return d.textContent.replace(/\n{3,}/g,'\n\n').trim(); };
+function grow(t){ t.style.height = 'auto'; t.style.height = Math.max(96, t.scrollHeight+4)+'px'; }
+/* one written question: box, sample, self-mark. o: {num, get, set, mark, onmark, locked} */
+function written(host, it, o){
+  const map = it.sec.startsWith('3-');
+  host.innerHTML = `<div class="stem2">${o.num?`<b>${o.num}.</b> `:''}${it.q}</div>
+   <textarea class="wa" aria-label="Your answer" placeholder="Type your answer${map?'. For relations: LOAN (*loan_id, loan_date, ~member_id), with * for a primary key and ~ for a foreign key':''}" ${o.locked?'readonly':''}></textarea>
+   <details ${o.locked||o.mark!==undefined&&o.open?'open':''}><summary>Compare with a sample answer</summary><div class="sa">${it.a}</div>
+   <p class="key">How close were you? Wording can differ. Look for the same ideas.</p><div class="chips mk">${MARKS.map(([l,v])=>`<button data-v="${v}">${l}</button>`).join('')}<button class="cp">Copy to ask Claude</button></div><p class="key msg" aria-live="polite"></p></details>`;
+  const ta = $('textarea',host), show = v => host.querySelectorAll('.mk [data-v]').forEach(b => { const on = +b.dataset.v===v; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  ta.value = o.get() || ''; show(o.mark); requestAnimationFrame(() => { if (ta.value) grow(ta); });
+  ta.oninput = () => { grow(ta); o.set(ta.value); };
+  host.querySelectorAll('.mk [data-v]').forEach(b => b.onclick = () => { show(+b.dataset.v); o.onmark(+b.dataset.v); });
+  $('.cp',host).onclick = async () => {
+    const t = `Please mark my answer to this databases question. Say what is right, what is missing or wrong, and how to improve it.\n\nQuestion:\n${asText(it.q)}\n\nMy answer:\n${ta.value||'(blank)'}\n\nSample answer:\n${asText(it.a)}`;
+    try { await navigator.clipboard.writeText(t); $('.msg',host).textContent = 'Copied. Paste it into Claude for feedback.'; }
+    catch(e) { $('.msg',host).textContent = 'Copying is blocked in this browser.'; }
+  };
+}
+function practiceBoxes(key){
+  document.querySelectorAll('#practice .prac').forEach((h,x) => { const id = `w:${key}:${x}`;
+    written(h, item(id), {num:x+1, get:() => store.ans[id], set:v => { store.ans[id] = v; save(); }, mark:store.mark[id], onmark:v => { store.mark[id] = v; note(id,v); save(); }}); });
+}
+
+/* ---------- unit summary quiz ---------- */
+const UQN = 12;
+const uqPass = i => (store.uq[i+1] ?? -1) >= Math.ceil(UQN*0.8);
+const uqStatus = i => uqPass(i) ? ['done',`✓ ${store.uq[i+1]}/${UQN}`] : store.uq[i+1]!==undefined ? ['seen',`Best ${store.uq[i+1]}/${UQN}`] : ['new','Not started'];
+function renderUnitQuiz(n){
+  const i = n-1, u = SUBJECT.units[i], key = n+'-quiz';
+  document.title = `Unit ${n} summary quiz · learn`;
+  $('#app').innerHTML = `<div class="layout"><nav class="side"><div class="home"><a href="#">← All units</a></div>${sideNav(i)}</nav>
+   <main class="unit"><div class="eyebrow">Unit ${n} · Summary quiz</div><h1>${u.title}</h1>${tabs(n,'quiz')}
+   <div class="box" id="quiz"><h2>Bring it together</h2><p>Twelve questions: eight that cover the whole unit, and four that change each time you retry. Get 10 or more right here, and pass each section quiz, to master the unit.</p><div id="quizHost"></div></div>
+   <div class="pager"><a href="#unit-${n}-${u.parts.length}"><small>← Back</small>${u.parts[u.parts.length-1].title}</a>${n<SUBJECT.units.length?`<a class="next" href="#unit-${n+1}"><small>Next →</small>Unit ${n+1}: ${SUBJECT.units[n].title}</a>`:'<a class="next" href="#exam"><small>Next →</small>Mock exam</a>'}</div></main></div>`;
+  const run = () => {
+    let st = store.quiz[key];
+    if (!st) {
+      const used = new Set(), extra = pick(u.parts.flatMap((_,k) => secItems(partKey(i,k),['mc'])).filter(x => x[0]==='m'), UQN-UQ[i].length, x => x.split(':')[1], 0.8, used, '');
+      const ids = [...UQ[i].map((_,x) => `u:${n}:${x}`), ...extra], seed = Math.floor(Math.random()*233280);
+      st = {seed, ans:{}, ids:shuffled(ids.length, seed).map(x => ids[x])};
+    }
+    mcList($('#quizHost'), st.ids.map(item), st, {links:true, save(){ store.quiz[key] = st; save(); }, done(right, missed){
+      if (right > (store.uq[n] ?? -1)) { store.uq[n] = right; save(); }
+      const secs = [...new Set(missed.map(x => x.sec))];
+      $('#score').innerHTML = `<span>${right} of ${UQN}. ${uqPass(i)&&right>=10?'Passed ✓':'Not there yet.'}</span><button class="btn" id="retry">Retry with new questions</button>`;
+      if (secs.length) $('#score').insertAdjacentHTML('afterend', `<p class="read"><b>Look again at:</b> ${secs.map(secLink).join(', ')}.</p>`);
+      $('#retry').onclick = () => { delete store.quiz[key]; save(); run(); $('#quiz').scrollIntoView({block:'start'}); };
+      updateOverall();
+    }});
+  };
+  run(); wire(); tabScroll(); window.scrollTo(0,0);
+}
+function tabScroll(){ const on = $('.tabs .on'); if (on) requestAnimationFrame(() => { const t = on.parentNode; t.scrollLeft += on.getBoundingClientRect().left - t.getBoundingClientRect().left - 30; }); }
+
+/* ---------- SQL answer box ---------- */
+const SCHEMA = () => `<details class="sch"><summary>Show the tables</summary>${R('member','*member_id, name, city, email, joined, ~referred_by')}${R('tool','*tool_id, name, category, daily_fee, replacement_cost')}${R('loan','*loan_id, loan_date, ~member_id')}${R('loan_item','*~loan_id, *~tool_id, days, returned_on')}<p class="key">returned_on is null while a tool is still out. Dates are text such as '2026-10-03'.</p></details>`;
+const SQLBOX = `<textarea class="wa sq" aria-label="Your SQL" placeholder="Type your SQL" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea>`;
+
+/* ---------- mixed review ---------- */
+const inReview = key => { const [u,p] = key.split('-').map(Number); return store.inc[key] ?? partPass(u-1,p-1); };
+const pillRow = (id, list, on) => `<div class="chips" id="${id}">${list.map(([v,l]) => `<button data-v="${v}" class="${on(v)?'on':''}" aria-pressed="${on(v)}">${l}</button>`).join('')}</div>`;
+const toolPage = (eye, h, body) => { $('#app').innerHTML = `<main class="unit tool"><p style="margin:0 0 14px"><a href="#">← All units</a></p><div class="eyebrow">${eye}</div><h1>${h}</h1>${body}</main>`; };
+function renderReview(){
+  document.title = 'Mixed review · learn';
+  if (store.rev) return reviewStep();
+  const opt = store.revOpt, secs = allSecs(), kinds = [['mc','Multiple choice'],['term','Key terms'],['wr','Written'],['sql','SQL']];
+  toolPage('Study tool','Mixed review',`<p class="lede">Questions from the sections you've finished, shuffled together. You won't be told which section a question is from until you've answered, so you practise spotting what kind of problem it is.</p>
+   <div class="box"><h2>Your round</h2><p class="key" id="rvN" aria-live="polite"></p><p class="lab">How many questions</p>${pillRow('rvL',[[10,'10'],[20,'20'],[30,'30']], v => v===opt.n)}<p class="lab">Kinds</p>${pillRow('rvK',kinds, v => opt.k.includes(v))}<div class="ctrl"><button class="btn primary" id="rvGo">Start</button></div></div>
+   <div class="box"><h2>Sections included</h2><p>Sections join by themselves when you pass their quiz. Tap to add one you've studied elsewhere, or to leave one out.</p>${SUBJECT.units.map((u,i) => `<p class="lab">Unit ${i+1}: ${u.title}</p><div class="chips secs">${u.parts.map((s,k) => { const y = partKey(i,k); return `<button data-s="${y}">${s.title}</button>`; }).join('')}</div>`).join('')}</div>`);
+  const pool = () => secs.filter(inReview).flatMap(s => secItems(s, opt.k));
+  const paint = () => {
+    document.querySelectorAll('.secs button').forEach(b => { const on = inReview(b.dataset.s); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+    document.querySelectorAll('#rvL button').forEach(b => { b.classList.toggle('on', +b.dataset.v===opt.n); b.setAttribute('aria-pressed', +b.dataset.v===opt.n); });
+    document.querySelectorAll('#rvK button').forEach(b => { b.classList.toggle('on', opt.k.includes(b.dataset.v)); b.setAttribute('aria-pressed', opt.k.includes(b.dataset.v)); });
+    const ns = secs.filter(inReview).length, p = pool(), d = p.filter(id => store.it[id] && due(id)>=1).length;
+    $('#rvN').textContent = !ns ? 'No sections yet. Pass a section quiz, or tap the sections you know below.' : !p.length ? 'These sections have no questions of that kind.' : `${ns} section${ns>1?'s':''}, ${p.length} questions to draw from${d?`, ${d} due to come back`:''}.${ns===1?' Mixing works best with two or more.':''}`;
+    $('#rvGo').disabled = !p.length;
+  };
+  document.querySelectorAll('.secs button').forEach(b => b.onclick = () => { store.inc[b.dataset.s] = !inReview(b.dataset.s); save(); paint(); });
+  document.querySelectorAll('#rvL button').forEach(b => b.onclick = () => { opt.n = +b.dataset.v; save(); paint(); });
+  document.querySelectorAll('#rvK button').forEach(b => b.onclick = () => { const v = b.dataset.v; opt.k = opt.k.includes(v) ? opt.k.filter(x => x!==v) : [...opt.k, v]; save(); paint(); });
+  $('#rvGo').onclick = () => {
+    const S = secs.filter(inReview), by = {}; opt.k.forEach(k => by[k] = S.flatMap(s => secItems(s,[k])));
+    /* a repeating mix of kinds, skipping any that are off or used up */
+    const beat = ['mc','term','wr','mc','sql','mc','term','mc','wr','term'], used = new Set(), ids = [], cnt = {}; let last = '';
+    for (let x=0; ids.length<opt.n && x<opt.n*12; x++) {
+      const k = beat[x%10]; if (!by[k]) continue;
+      const free = by[k].filter(id => !used.has(id)); if (!free.length) continue;
+      const some = free.filter(id => item(id).sec !== last), from = some.length ? some : free;
+      let best, bp = -1e9; from.forEach(id => { const v = due(id) + Math.random()*0.6 - 0.8*(cnt[item(id).sec]||0); if (v>bp) { bp = v; best = id; } });
+      used.add(best); last = item(best).sec; cnt[last] = (cnt[last]||0)+1; ids.push(best);
+    }
+    store.rev = {ids, seed:Math.floor(Math.random()*233280), pos:0, ans:{}, res:{}}; save(); renderReview();
+  };
+  paint(); window.scrollTo(0,0);
+}
+function reviewStep(){
+  const r = store.rev, n = r.ids.length, x = r.pos;
+  if (x >= n) return reviewEnd();
+  const it = item(r.ids[x]);
+  toolPage(`Mixed review · ${x+1} of ${n}`, 'What does this one need?', `<div class="bar2"><i style="width:${x/n*100}%"></i></div><div class="box" id="card"></div><div class="ctrl"><button class="btn primary" id="nx" hidden>${x+1<n?'Next question':'See results'}</button><button class="btn" id="quit">End round</button></div>`);
+  const card = $('#card'), nx = $('#nx');
+  const settle = v => { if (r.res[x]===undefined || it.kind==='wr') { r.res[x] = v; note(it.id, v); save(); } nx.hidden = false; };
+  const from = () => `<div class="from">From ${secLink(it.sec)}</div>`;
+  nx.onclick = () => { r.pos++; save(); reviewStep(); };
+  $('#quit').onclick = () => { r.ids = r.ids.slice(0, r.res[x]===undefined ? x : x+1); r.pos = r.ids.length; if (!r.ids.length) store.rev = null; save(); renderReview(); };
+  if (it.kind==='mc') {
+    card.innerHTML = `<div class="q"><div class="stem">${it.q}</div>${shuffled(it.all.length, r.seed+x*977).map(m=>`<button class="opt" data-m="${m}">${it.all[m]}</button>`).join('')}<div class="why" aria-live="polite"></div></div>`;
+    const el = $('.q',card); el.querySelectorAll('.opt').forEach(b => b.onclick = () => { r.ans[x] = +b.dataset.m; showMC(el, it, r.ans[x], true); settle(r.ans[x]===0?1:0); });
+    if (r.ans[x]!==undefined) { showMC(el, it, r.ans[x], true); nx.hidden = false; }
+  } else if (it.kind==='wr') {
+    written(card, it, {get:() => r.ans[x], set:v => { r.ans[x] = v; save(); }, mark:r.res[x], open:true, onmark:v => { settle(v); src(); }});
+    const src = () => { if (!$('.from',card)) $('details',card).insertAdjacentHTML('beforeend', from()); }; if (r.res[x]!==undefined) { src(); nx.hidden = false; }
+  } else {
+    card.innerHTML = `<div class="stem">${it.q}</div>${SCHEMA()}${SQLBOX}<div class="ctrl"><button class="btn primary" id="sR">Run and check</button><button class="btn" id="sS">Show solution</button></div><div class="why" aria-live="polite"></div><div class="res"></div>`;
+    const ta = $('textarea',card), w = $('.why',card), out = $('.res',card); let tries = 0;
+    const say = (h,c) => { w.className = 'why show '+c; w.innerHTML = h; };
+    ta.value = r.ans[x]||''; ta.oninput = () => { r.ans[x] = ta.value; save(); };
+    $('#sR').onclick = async () => { if (!ta.value.trim()) return say('Write a statement first.',''); out.innerHTML = ''; say('Checking…','');
+      let S; try { S = await loadSQL(); } catch(e) { return say(esc(e.message)+' You can still compare with the solution.','no'); }
+      if (!card.isConnected) return; const g = checkDrill(S, it.d, ta.value); tries++; if (g.shown) out.innerHTML = gridHTML(g.shown);
+      if (g.err) return say('<b>SQL error.</b> '+esc(g.err),'no'); if (g.bad) return say('<b>Not yet.</b> '+g.bad,'no');
+      say('<b>Correct.</b>'+from(),'yes'); settle(tries===1?1:0.5); };
+    $('#sS').onclick = () => { say('<b>One solution.</b>'+it.a+from(),''); settle(0); };
+    if (r.res[x]!==undefined) { say((r.res[x]?'<b>Solved.</b>':'<b>One solution.</b>'+it.a)+from(),''); nx.hidden = false; }
+  }
+  window.scrollTo(0,0);
+}
+const tally = (rows, name) => `<div class="tal">${rows.map(([k,g,m]) => `<div><span>${name(k)}</span><b>${+g.toFixed(1)}/${m}</b><i><u style="width:${m?g/m*100:0}%"></u></i></div>`).join('')}</div>`;
+function sumBy(list){ const o = {}; list.forEach(([k,g,m]) => { o[k] = o[k]||[k,0,0]; o[k][1]+=g; o[k][2]+=m; }); return Object.values(o); }
+function reviewEnd(){
+  const r = store.rev, rows = sumBy(r.ids.map((id,x) => [item(id).sec, r.res[x]||0, 1])).sort((a,b) => a[1]/a[2]-b[1]/b[2]), got = rows.reduce((a,b) => a+b[1],0);
+  toolPage('Mixed review','Round finished',`<div class="box"><h2>${+got.toFixed(1)} of ${r.ids.length}</h2><p>Misses come back soon. Questions you get right wait longer each time.</p>${tally(rows, secLink)}<div class="ctrl" style="margin-top:16px"><button class="btn primary" id="again">Another round</button></div></div>`);
+  $('#again').onclick = () => { store.rev = null; save(); renderReview(); }; window.scrollTo(0,0);
+}
+
+/* ---------- mock exam ---------- */
+const EXAMS = {full:['Full, 3 hours',180,45,6,3], half:['Half, 90 minutes',90,22,3,2], quick:['Quick, 30 minutes',30,10,1,1]};
+const PTS = {mc:1, wr:5, sql:5};
+let tick = 0;
+function renderExam(){
+  document.title = 'Mock exam · learn';
+  const e = store.exam;
+  if (e && e.done) return examResult();
+  if (e) return examPaper();
+  const o = store.exOpt, all = SUBJECT.units.map((_,i) => i+1);
+  toolPage('Study tool','Mock exam',`<p class="lede">Builds a new closed-book paper each time, favouring questions you haven't seen lately. Nothing is marked until you hand it in.</p>
+   <div class="box"><h2>Build a paper</h2><p class="lab">Length</p>${pillRow('exL',Object.entries(EXAMS).map(([k,v]) => [k,v[0]]), v => v===o.len)}
+   <p class="lab">Units</p>${pillRow('exU',all.map(n => [n,'Unit '+n]), v => o.units.includes(v))}
+   <p class="lab">Clock</p>${pillRow('exT',[[1,'Timed'],[0,'No clock']], v => v===o.timed)}
+   <p class="read" id="exS" aria-live="polite"></p><div class="ctrl"><button class="btn primary" id="exGo">Start the exam</button></div></div>
+   <div class="box"><h2>How it compares with the real one</h2><p style="margin:0">The COMP 378 final is three hours, closed book, multiple choice and written responses, on Units 1–9. It counts for 35% of the grade, and you need at least 50% on it. Athabasca doesn't publish the number of questions or their marks on the evaluation page, so the mix here is an estimate.</p></div>
+   ${store.exams.length?`<div class="box"><h2>Past papers</h2><div class="ov"><table class="t"><tr><th>Date</th><th>Paper</th><th>Score</th></tr>${store.exams.slice().reverse().map(x => `<tr><td>${new Date(x.d).toLocaleDateString('en-CA',{month:'short',day:'numeric'})}</td><td>${EXAMS[x.len][0].split(',')[0]}, ${x.units.length===9?'all units':'Unit'+(x.units.length>1?'s ':' ')+x.units.join(', ')}</td><td>${Math.round(x.g/x.m*100)}%</td></tr>`).join('')}</table></div></div>`:''}`);
+  const secs = () => allSecs().filter(k => o.units.includes(+k.split('-')[0]));
+  const plan = () => { const [, , a, b, c] = EXAMS[o.len], S = secs(), cap = (k,n) => Math.min(n, S.flatMap(s => secItems(s,k)).length), sq = cap(['sql'],c); return [cap(['mc','term'],a), cap(['wr'],b+c-sq), sq]; };
+  const paint = () => {
+    [['exL',v => v===o.len],['exU',v => o.units.includes(+v)],['exT',v => +v===o.timed]].forEach(([id,f]) => document.querySelectorAll(`#${id} button`).forEach(b => { b.classList.toggle('on', f(b.dataset.v)); b.setAttribute('aria-pressed', f(b.dataset.v)); }));
+    const [a,b,c] = plan(); $('#exS').innerHTML = o.units.length ? `<b>${a}</b> multiple choice (1 mark each), <b>${b}</b> written${c?` and <b>${c}</b> SQL`:''} (5 marks each). ${a+5*(b+c)} marks${o.timed?`, ${EXAMS[o.len][1]} minutes`:''}.` : 'Choose at least one unit.';
+    $('#exGo').disabled = !o.units.length;
+  };
+  document.querySelectorAll('#exL button').forEach(b => b.onclick = () => { o.len = b.dataset.v; save(); paint(); });
+  document.querySelectorAll('#exU button').forEach(b => b.onclick = () => { const v = +b.dataset.v; o.units = o.units.includes(v) ? o.units.filter(x => x!==v) : [...o.units,v].sort(); save(); paint(); });
+  document.querySelectorAll('#exT button').forEach(b => b.onclick = () => { o.timed = +b.dataset.v; save(); paint(); });
+  $('#exGo').onclick = () => {
+    const S = secs(), used = new Set(), [a,b,c] = plan(), un = id => item(id).sec.split('-')[0], P = (k,n) => pick(S.flatMap(s => secItems(s,k)), n, un, 10, used, '');
+    /* about one key-term question for every three others */
+    const t = P(['term'], Math.floor(a/4)), m = P(['mc'], a-t.length), more = P(['term'], a-t.length-m.length), mc = [...m,...t,...more], seed = Math.floor(Math.random()*233280);
+    store.exam = {len:o.len, units:o.units.slice(), seed, start:Date.now(), end:o.timed ? Date.now()+EXAMS[o.len][1]*6e4 : 0, ids:[...shuffled(mc.length,seed).map(x => mc[x]), ...P(['wr'],b), ...P(['sql'],c)], ans:{}, mk:{}};
+    save(); renderExam(); window.scrollTo(0,0);
+  };
+  paint(); window.scrollTo(0,0);
+}
+function handIn(){ const e = store.exam; if (!e || e.done) return; clearInterval(tick); e.done = e.end ? Math.min(Date.now(), e.end) : Date.now();
+  e.ids.forEach((id,x) => { const it = item(id); if (it.kind==='mc') { e.mk[x] = e.ans[x]===0 ? 1 : 0; note(id, e.mk[x]); } else if (!String(e.ans[x]||'').trim()) { e.mk[x] = 0; note(id,0); } });
+  save(); if (location.hash==='#exam') { examResult(); window.scrollTo(0,0); } }
+function examPaper(){
+  const e = store.exam, items = e.ids.map(item), n = items.length;
+  if (e.end && Date.now() >= e.end) return handIn();
+  const head = {}; items.forEach((it,x) => { const g = it.kind; if (head[g]===undefined) head[g] = x; });
+  const H = {mc:'Multiple choice', wr:'Written response', sql:'SQL'}, sub = {mc:'1 mark each.', wr:'5 marks each. Aim for a few clear sentences.', sql:'5 marks each. Your SQL isn\'t run until you hand in.'};
+  toolPage('Mock exam', EXAMS[e.len][0].split(',')[0]+' paper', `<div class="exbar"><span id="exC"></span><span id="exA"></span></div><div class="box">${items.map((it,x) => `${head[it.kind]===x?`<h2 ${x?'style="margin-top:28px"':''}>${H[it.kind]}</h2><p>${sub[it.kind]}</p>${it.kind==='sql'?SCHEMA():''}`:''}<div class="q" id="x${x}" data-x="${x}"><div class="stem">${x+1}. ${it.q}</div>${it.kind==='mc'?shuffled(it.all.length, e.seed+x*977).map(m=>`<button class="opt" data-m="${m}" aria-pressed="false">${it.all[m]}</button>`).join(''):it.kind==='sql'?SQLBOX:'<textarea class="wa" aria-label="Your answer" placeholder="Type your answer"></textarea>'}</div>`).join('')}</div>
+   <div class="box" id="fin"><h2>Hand in</h2><p id="exL2" aria-live="polite"></p><div class="ctrl"><button class="btn primary" id="hand">Hand in</button><button class="btn" id="drop">Discard this paper</button></div></div>`);
+  const has = x => items[x].kind==='mc' ? e.ans[x]!==undefined : !!String(e.ans[x]||'').trim();
+  const count = () => { const left = items.map((_,x) => x).filter(x => !has(x)); $('#exA').textContent = `${n-left.length} of ${n} answered`;
+    $('#exL2').innerHTML = left.length ? `Still blank: ${left.map(x => `<a href="#exam" data-go="${x}" class="bl">${x+1}</a>`).join(' ')}` : 'Every question has an answer.';
+    document.querySelectorAll('[data-go]').forEach(a => a.onclick = v => { v.preventDefault(); $('#x'+a.dataset.go).scrollIntoView({block:'center'}); }); };
+  document.querySelectorAll('.q').forEach(el => { const x = +el.dataset.x, ta = $('textarea',el);
+    if (ta) { ta.value = e.ans[x]||''; if (ta.value) requestAnimationFrame(() => grow(ta)); ta.oninput = () => { grow(ta); e.ans[x] = ta.value; save(); count(); }; return; }
+    const paint = () => el.querySelectorAll('.opt').forEach(b => { const on = +b.dataset.m===e.ans[x]; b.classList.toggle('sel', on); b.setAttribute('aria-pressed', on); });
+    el.querySelectorAll('.opt').forEach(b => b.onclick = () => { e.ans[x] = +b.dataset.m; save(); paint(); count(); }); paint(); });
+  /* second tap confirms, since neither can be undone */
+  const sure = (b, t, f) => { const was = b.textContent; b.onclick = () => { if (b.dataset.y) return f(); b.dataset.y = 1; b.textContent = t; setTimeout(() => { delete b.dataset.y; b.textContent = was; }, 4000); }; };
+  sure($('#hand'), 'Tap again to hand in', handIn); sure($('#drop'), 'Tap again to discard', () => { store.exam = null; save(); renderExam(); });
+  const clock = () => { const s = Math.round((e.end ? e.end-Date.now() : Date.now()-e.start)/1000); if (e.end && s<=0) return handIn();
+    const h = Math.floor(s/3600), m = Math.floor(s/60)%60; $('#exC').textContent = (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s%60).padStart(2,'0')+(e.end?' left':' so far'); $('#exC').classList.toggle('low', !!e.end && s<300); };
+  count(); clearInterval(tick); clock(); if (!e.done) { tick = setInterval(clock, 1000); cleanup.push(() => clearInterval(tick)); }
+}
+async function examResult(){
+  const e = store.exam, items = e.ids.map(item);
+  toolPage('Mock exam','Results',`<div class="box" id="exR" aria-live="polite"></div><div id="exM"></div><div class="box"><h2>Your paper</h2><div id="exP"></div></div><div class="ctrl"><button class="btn primary" id="newEx">Build another paper</button></div>`);
+  $('#newEx').onclick = () => { store.exam = null; save(); renderExam(); };
+  const total = () => {
+    const rows = items.map((it,x) => [it.sec, (e.mk[x]??0)*PTS[it.kind], PTS[it.kind], e.mk[x]]), g = rows.reduce((a,r) => a+r[1],0), m = rows.reduce((a,r) => a+r[2],0), left = rows.filter(r => r[3]===undefined).length, pc = Math.round(g/m*100);
+    if (!left && !e.kept) { e.kept = 1; store.exams.push({d:e.done, len:e.len, units:e.units, g, m}); store.exams = store.exams.slice(-20); } else if (e.kept) { const h = store.exams.find(h => h.d===e.done); if (h) h.g = g; }
+    save();
+    const mins = Math.max(1, Math.round((e.done-e.start)/6e4)), weak = sumBy(rows).filter(r => r[1]/r[2] < 0.7).sort((a,b) => (b[2]-b[1])-(a[2]-a[1])).slice(0,5);
+    $('#exR').innerHTML = `<h2>${left?`${+g.toFixed(1)} marks so far`:`${pc}%`}</h2><p>${left?`${left} written answer${left>1?'s':''} still to mark. Compare each with its sample below and choose how close you were.`:`${+g.toFixed(1)} of ${m} marks, in ${mins} minute${mins>1?'s':''}. ${pc>=80?'Strong.':pc>=50?'Above the 50% you need on the final.':'Below the 50% you need on the final.'}`}</p>
+     ${tally(sumBy(rows.map(r => [r[0].split('-')[0], r[1], r[2]])).sort((a,b) => a[0]-b[0]), k => `Unit ${k}`)}${!left&&weak.length?`<p class="read" style="margin-bottom:0"><b>Most marks to gain:</b> ${weak.map(r => secLink(r[0])).join(', ')}.</p>`:''}`;
+  };
+  $('#exP').innerHTML = items.map((it,x) => `<div class="q" data-x="${x}"></div>`).join('');
+  const order = [...items.keys()];
+  order.forEach(x => { const it = items[x], el = $(`#exP [data-x="${x}"]`);
+    if (it.kind==='mc') { el.innerHTML = `<div class="stem">${x+1}. ${it.q}</div>${shuffled(it.all.length, e.seed+x*977).map(m=>`<button class="opt" data-m="${m}">${it.all[m]}</button>`).join('')}<div class="why"></div>`; showMC(el, it, e.ans[x], true); return; }
+    written(el, it, {num:x+1, get:() => e.ans[x], set(){}, locked:true, mark:e.mk[x], onmark:v => { e.mk[x] = v; note(it.id,v); total(); }});
+    $('details',el).insertAdjacentHTML('beforeend', `<div class="from">From ${secLink(it.sec)}</div>`); });
+  total();
+  /* SQL is run against the real tables; if that can't load, it is marked by hand like the rest */
+  const sq = order.filter(x => items[x].kind==='sql' && e.mk[x]===undefined);
+  if (sq.length) try { const S = await loadSQL(); if (!$('#exP')) return;
+    sq.forEach(x => { if (e.mk[x]!==undefined) return; const r = checkDrill(S, items[x].d, e.ans[x]), el = $(`#exP [data-x="${x}"]`); 
+      if (!r.err && !r.bad) { e.mk[x] = 1; note(items[x].id,1); el.querySelectorAll('.mk [data-v]').forEach(b => b.classList.toggle('on', b.dataset.v==='1')); }
+      $('.msg',el).innerHTML = r.err ? '<b>It didn\'t run:</b> '+esc(r.err)+' Mark it yourself: a small slip is worth Partly.' : r.bad ? '<b>It ran, but isn\'t right:</b> '+r.bad+' Mark it yourself.' : '<b>Checked: correct.</b>'; });
+    total(); } catch(err) {}
+}
+
+/* ---------- home page cards ---------- */
+function toolCards(){
+  const ns = allSecs().filter(inReview), d = ns.flatMap(s => secItems(s,['mc','term','wr','sql'])).filter(id => store.it[id] && due(id)>=1).length, e = store.exam, last = store.exams[store.exams.length-1];
+  return `<div class="plist tools"><a class="pcard" href="#review"><div><h3>Mixed review</h3><p>Shuffled questions from the sections you've finished. Misses come back sooner.</p></div><span class="pill ${ns.length?'seen':'new'}">${store.rev?'Round in progress':ns.length?`${ns.length} section${ns.length>1?'s':''}${d?`, ${d} due`:''}`:'Nothing finished yet'}</span></a>
+   <a class="pcard" href="#exam"><div><h3>Mock exam</h3><p>A new paper each time: pick the length and the units, then mark it.</p></div><span class="pill ${e||last?'seen':'new'}">${e?(e.done?'Results ready':'In progress'):last?`Last: ${Math.round(last.g/last.m*100)}%`:'Not tried yet'}</span></a></div>`;
+}
 
 route();
 </script>
