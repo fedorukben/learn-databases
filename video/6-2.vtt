@@ -1,0 +1,529 @@
+WEBVTT
+
+00:00:00.800 --> 00:00:02.642
+Let me describe a bad morning.
+
+00:00:02.642 --> 00:00:06.326
+You come in, and the disk that held the database has failed.
+
+00:00:06.326 --> 00:00:07.861
+Everything on it is gone.
+
+00:00:08.761 --> 00:00:10.940
+Is that the end of the tool library?
+
+00:00:10.940 --> 00:00:14.329
+It depends completely on what somebody did before today.
+
+00:00:15.229 --> 00:00:18.626
+In this video, we'll go through what that person should have done.
+
+00:00:18.626 --> 00:00:22.845
+We'll start with who's allowed in, and then get to what happens when things break.
+
+00:00:25.245 --> 00:00:28.110
+Every database keeps notes about itself.
+
+00:00:28.110 --> 00:00:29.686
+What tables are there?
+
+00:00:29.686 --> 00:00:33.410
+What columns, what types, what indexes, which users?
+
+00:00:33.410 --> 00:00:35.344
+That's the data dictionary.
+
+00:00:35.344 --> 00:00:39.283
+The part that the DBMS maintains is the system catalog.
+
+00:00:40.183 --> 00:00:41.833
+And it's made of tables.
+
+00:00:41.833 --> 00:00:44.515
+So you can query it, with ordinary SQL.
+
+00:00:44.515 --> 00:00:47.816
+A database administrator does that all the time.
+
+00:00:47.816 --> 00:00:49.673
+Which tables have no index?
+
+00:00:49.673 --> 00:00:51.255
+Which ones are biggest?
+
+00:00:52.155 --> 00:00:55.329
+An information repository is wider than that.
+
+00:00:55.329 --> 00:01:01.115
+It covers business definitions, programs and reports, for the entire organization.
+
+00:01:03.515 --> 00:01:04.461
+On to security.
+
+00:01:04.461 --> 00:01:07.173
+You've met views already, as a convenience.
+
+00:01:07.173 --> 00:01:09.317
+They're also a way to hide things.
+
+00:01:10.217 --> 00:01:11.469
+The desk needs names.
+
+00:01:11.469 --> 00:01:13.972
+It doesn't need everybody's email address.
+
+00:01:13.972 --> 00:01:17.428
+So give the desk this view, and don't give them the table.
+
+00:01:18.328 --> 00:01:20.312
+What they can't see, they can't leak.
+
+00:01:22.712 --> 00:01:24.815
+But a view does nothing by itself.
+
+00:01:24.815 --> 00:01:27.598
+You also need to say who may use it, and how.
+
+00:01:27.598 --> 00:01:29.453
+Those are authorization rules.
+
+00:01:30.353 --> 00:01:32.050
+Each rule has four parts.
+
+00:01:32.050 --> 00:01:33.814
+Who, which is the subject.
+
+00:01:33.814 --> 00:01:35.375
+What thing, the object.
+
+00:01:35.375 --> 00:01:36.258
+Which action.
+
+00:01:36.258 --> 00:01:39.719
+And any constraint, like only during opening hours.
+
+00:01:40.619 --> 00:01:42.924
+Here's the desk trying to change a fee.
+
+00:01:42.924 --> 00:01:45.584
+There's no rule allowing it, so it's refused.
+
+00:01:45.584 --> 00:01:47.121
+That's how it should work.
+
+00:01:47.121 --> 00:01:49.131
+Anything not allowed is forbidden.
+
+00:01:50.031 --> 00:01:53.131
+In SQL, you write these with GRANT and REVOKE.
+
+00:01:53.131 --> 00:01:55.961
+Notice you can go down to a single column.
+
+00:01:56.861 --> 00:02:00.101
+And give people the least they need to do their job.
+
+00:02:00.101 --> 00:02:01.846
+It's called least privilege.
+
+00:02:01.846 --> 00:02:03.341
+It isn't about distrust.
+
+00:02:03.341 --> 00:02:07.827
+It limits the damage when somebody makes a mistake, or loses a password.
+
+00:02:10.227 --> 00:02:11.180
+Two more tools.
+
+00:02:11.180 --> 00:02:13.087
+Encryption scrambles the data.
+
+00:02:13.087 --> 00:02:16.520
+If somebody steals the disk, all they've got is noise.
+
+00:02:17.420 --> 00:02:20.051
+And authentication is proving that you're you.
+
+00:02:20.051 --> 00:02:21.881
+There are three ways to do that.
+
+00:02:21.881 --> 00:02:23.939
+Something you know, like a password.
+
+00:02:23.939 --> 00:02:25.998
+Something you have, like your phone.
+
+00:02:25.998 --> 00:02:28.343
+Or something you are, like a fingerprint.
+
+00:02:29.243 --> 00:02:30.355
+Here's a question.
+
+00:02:30.355 --> 00:02:31.653
+A password and a PIN.
+
+00:02:31.653 --> 00:02:32.827
+Is that two-factor?
+
+00:02:43.727 --> 00:02:44.247
+It isn't.
+
+00:02:44.247 --> 00:02:45.924
+They're both things you know.
+
+00:02:45.924 --> 00:02:49.915
+If somebody can trick you out of one, they can trick you out of both.
+
+00:02:49.915 --> 00:02:51.592
+You need two different kinds.
+
+00:02:51.592 --> 00:02:53.732
+A password, and a code on your phone.
+
+00:02:56.132 --> 00:02:57.128
+Three situations.
+
+00:02:57.128 --> 00:02:59.119
+What would you recommend for each?
+
+00:03:22.019 --> 00:03:25.645
+For the first, a view without that column, and a grant on the view.
+
+00:03:26.545 --> 00:03:28.039
+For the second, encryption.
+
+00:03:28.039 --> 00:03:31.025
+You can't stop the theft, but you can make it useless.
+
+00:03:31.925 --> 00:03:34.487
+And the third needs better authentication.
+
+00:03:34.487 --> 00:03:37.963
+Separate accounts, for a start, and then a second factor.
+
+00:03:38.863 --> 00:03:44.290
+When you answer these, name the control, and then say how it solves this particular problem.
+
+00:03:44.290 --> 00:03:46.649
+One without the other is half an answer.
+
+00:03:49.049 --> 00:03:50.199
+Now, the bad morning.
+
+00:03:50.199 --> 00:03:51.951
+There are four things that help.
+
+00:03:52.851 --> 00:03:56.330
+Backups are copies of the database, taken regularly.
+
+00:03:56.330 --> 00:04:00.211
+Often a full one each week, and only the changes each day.
+
+00:04:01.111 --> 00:04:03.185
+But a backup is always a little old.
+
+00:04:03.185 --> 00:04:06.181
+If you took it last night, today's work isn't in it.
+
+00:04:06.181 --> 00:04:07.852
+So you need the second thing.
+
+00:04:08.752 --> 00:04:09.463
+The journal.
+
+00:04:09.463 --> 00:04:12.604
+The database writes down every change, as it happens.
+
+00:04:12.604 --> 00:04:18.352
+For each record, it can keep a before-image, how it looked, and an after-image, how it looks now.
+
+00:04:19.252 --> 00:04:20.398
+Third, checkpoints.
+
+00:04:20.398 --> 00:04:26.855
+Every so often, the database pauses for a moment, and makes sure that everything's agreed and written down.
+
+00:04:26.855 --> 00:04:31.561
+Then, if you have to recover, you don't need to go back any further than that.
+
+00:04:32.461 --> 00:04:37.688
+And the recovery manager is the part of the DBMS that uses all of those.
+
+00:04:38.588 --> 00:04:41.174
+Oh, and keep the journal on a different disk.
+
+00:04:41.174 --> 00:04:45.543
+If one failure takes both, you've lost the thing that was going to save you.
+
+00:04:47.943 --> 00:04:49.706
+Let's go through that morning.
+
+00:04:49.706 --> 00:04:52.881
+There was a backup on Sunday, when X was five hundred.
+
+00:04:52.881 --> 00:04:54.762
+Then two transactions committed.
+
+00:04:54.762 --> 00:04:58.289
+And a third had changed something, but hadn't committed yet.
+
+00:04:59.189 --> 00:05:00.384
+And the disk dies.
+
+00:05:01.284 --> 00:05:02.229
+What do we have?
+
+00:05:02.229 --> 00:05:03.941
+Sunday's backup, and the log.
+
+00:05:03.941 --> 00:05:05.359
+What would you do first?
+
+00:05:18.259 --> 00:05:19.292
+Restore the backup.
+
+00:05:19.292 --> 00:05:20.598
+So we're back at Sunday.
+
+00:05:20.598 --> 00:05:22.611
+That's correct, but it's out of date.
+
+00:05:23.511 --> 00:05:29.952
+Then go through the log, and apply the after-images, one at a time, for the transactions that committed.
+
+00:05:29.952 --> 00:05:32.492
+Six hundred, then five hundred and fifty.
+
+00:05:33.392 --> 00:05:34.461
+And the third one?
+
+00:05:34.461 --> 00:05:35.589
+It never committed.
+
+00:05:35.589 --> 00:05:36.420
+So we skip it.
+
+00:05:36.420 --> 00:05:37.429
+That's atomicity.
+
+00:05:37.429 --> 00:05:39.685
+It didn't finish, so it didn't happen.
+
+00:05:40.585 --> 00:05:42.212
+This is called rollforward.
+
+00:05:42.212 --> 00:05:43.416
+Or forward recovery.
+
+00:05:43.416 --> 00:05:45.705
+You start in the past, and move ahead.
+
+00:05:48.105 --> 00:05:49.604
+The opposite is rollback.
+
+00:05:49.604 --> 00:05:53.261
+The database is fine, but something in it shouldn't be there.
+
+00:05:53.261 --> 00:05:56.319
+So you take the before-images, and put things back.
+
+00:05:57.219 --> 00:05:59.145
+Here's how to keep them straight.
+
+00:05:59.145 --> 00:06:00.779
+Before-images take you back.
+
+00:06:00.779 --> 00:06:02.531
+After-images take you forward.
+
+00:06:03.431 --> 00:06:05.740
+And think about which one you'd need.
+
+00:06:05.740 --> 00:06:09.984
+If the database is damaged, you have to rebuild it, so roll forward.
+
+00:06:09.984 --> 00:06:13.479
+If it's intact, and a transaction went wrong, roll back.
+
+00:06:15.879 --> 00:06:17.227
+Here's a nastier one.
+
+00:06:17.227 --> 00:06:17.805
+No crash.
+
+00:06:17.805 --> 00:06:20.629
+Someone typed ninety, where they meant nine.
+
+00:06:20.629 --> 00:06:22.876
+And nobody noticed for three weeks.
+
+00:06:23.776 --> 00:06:26.144
+Why not just roll back to before it happened?
+
+00:06:41.044 --> 00:06:43.948
+Because you'd lose three weeks of perfectly good work.
+
+00:06:43.948 --> 00:06:46.207
+Other things have been built on top of it.
+
+00:06:47.107 --> 00:06:48.393
+So you don't undo it.
+
+00:06:48.393 --> 00:06:51.025
+You add a new transaction that corrects it.
+
+00:06:51.025 --> 00:06:53.107
+That's a compensating transaction.
+
+00:06:53.107 --> 00:06:56.842
+The mistake stays in the history, and so does the correction.
+
+00:06:56.842 --> 00:06:59.843
+Accountants have done it like that for centuries.
+
+00:07:02.243 --> 00:07:03.352
+Try these three.
+
+00:07:24.252 --> 00:07:26.658
+The first is an aborted transaction.
+
+00:07:26.658 --> 00:07:27.260
+Rollback.
+
+00:07:28.160 --> 00:07:29.832
+The second is rollforward.
+
+00:07:29.832 --> 00:07:32.469
+Restore, and then apply the after-images.
+
+00:07:33.369 --> 00:07:35.671
+And in the third, you've got a mirror.
+
+00:07:35.671 --> 00:07:38.155
+A second disk that's been kept identical.
+
+00:07:38.155 --> 00:07:39.973
+So switch to it, and carry on.
+
+00:07:39.973 --> 00:07:42.820
+It's by far the fastest, and it costs the most.
+
+00:07:43.720 --> 00:07:45.646
+There's also restore and rerun.
+
+00:07:45.646 --> 00:07:50.430
+You restore the backup, and then process everything again from the beginning.
+
+00:07:50.430 --> 00:07:52.729
+It's simple, and it needs no journal.
+
+00:07:52.729 --> 00:07:53.598
+But it's slow.
+
+00:07:53.598 --> 00:07:57.885
+And the second time around, things may not come out exactly the same.
+
+00:08:00.285 --> 00:08:03.081
+Let's say it out loud once, as a full answer.
+
+00:08:03.081 --> 00:08:05.069
+The backup finished at midnight.
+
+00:08:05.069 --> 00:08:07.305
+At eleven forty-one, the disk fails.
+
+00:08:07.305 --> 00:08:09.666
+There are two transactions still open.
+
+00:08:09.666 --> 00:08:11.592
+What does the administrator do?
+
+00:08:36.492 --> 00:08:38.975
+Replace the disk, or move to another one.
+
+00:08:38.975 --> 00:08:40.672
+Restore the midnight backup.
+
+00:08:40.672 --> 00:08:43.276
+Take the log, which was on a separate disk.
+
+00:08:43.276 --> 00:08:49.455
+Apply the after-images for each transaction that committed between midnight and the failure, in order.
+
+00:08:49.455 --> 00:08:51.877
+Leave out the two that hadn't committed.
+
+00:08:51.877 --> 00:08:54.967
+And tell those two users to enter their work again.
+
+00:08:55.867 --> 00:08:58.619
+Then check it, before you let everybody back in.
+
+00:08:59.519 --> 00:09:01.926
+That's six steps, and each one has a reason.
+
+00:09:01.926 --> 00:09:05.044
+If you can give the reason as well, you've understood it.
+
+00:09:07.444 --> 00:09:10.315
+And finally, you may not run any of this yourself.
+
+00:09:10.315 --> 00:09:11.348
+You could rent it.
+
+00:09:12.248 --> 00:09:15.013
+The names tell you how much the provider does.
+
+00:09:15.013 --> 00:09:19.701
+With infrastructure as a service, you get machines, and the rest is up to you.
+
+00:09:19.701 --> 00:09:23.127
+With a platform, they look after the system software too.
+
+00:09:23.127 --> 00:09:27.454
+With a database as a service, they install it, patch it, and back it up.
+
+00:09:27.454 --> 00:09:31.000
+And with software as a service, you just log in and use it.
+
+00:09:31.900 --> 00:09:33.869
+What doesn't move to the provider?
+
+00:09:33.869 --> 00:09:34.507
+The design.
+
+00:09:34.507 --> 00:09:35.433
+Who gets access.
+
+00:09:35.433 --> 00:09:38.387
+And making sure the backups really can be restored.
+
+00:09:38.387 --> 00:09:41.457
+You can hand over the work, but it's still your data.
+
+00:09:43.857 --> 00:09:46.266
+So was it the end of the tool library?
+
+00:09:46.266 --> 00:09:46.457
+No.
+
+00:09:46.457 --> 00:09:50.577
+Because somebody took a backup, and kept the log on another disk.
+
+00:09:51.477 --> 00:09:53.328
+And one last piece of advice.
+
+00:09:53.328 --> 00:09:56.262
+A backup you've never restored is only a hope.
+
+00:09:56.262 --> 00:09:58.304
+Practise it, before you need it.
+
+00:09:59.204 --> 00:10:01.221
+Try the matching exercise below.
+
+00:10:01.221 --> 00:10:04.437
+Then explain rollforward out loud, start to finish.
+
+00:10:04.437 --> 00:10:09.039
+If you can do that in under a minute, you're ready for the exam question.

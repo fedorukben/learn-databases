@@ -1,0 +1,565 @@
+WEBVTT
+
+00:00:00.800 --> 00:00:03.295
+The tool library has decided to do it.
+
+00:00:03.295 --> 00:00:05.003
+They want a real database.
+
+00:00:05.753 --> 00:00:07.038
+So where do you start?
+
+00:00:07.038 --> 00:00:09.960
+You could open a laptop and begin creating tables.
+
+00:00:09.960 --> 00:00:11.128
+Plenty of people do.
+
+00:00:11.128 --> 00:00:14.926
+And a few months later, they find out they built the wrong thing.
+
+00:00:15.676 --> 00:00:18.358
+This video is about the order you do things in.
+
+00:00:18.358 --> 00:00:22.695
+There's a fair amount of vocabulary, so I'll keep tying it back to the shop.
+
+00:00:24.945 --> 00:00:30.386
+The traditional approach is the systems development life cycle, or SDLC.
+
+00:00:30.386 --> 00:00:31.293
+Five phases.
+
+00:00:31.293 --> 00:00:35.526
+Planning, analysis, design, implementation, maintenance.
+
+00:00:36.276 --> 00:00:40.167
+You'll see versions with six or seven names, depending on the book.
+
+00:00:40.167 --> 00:00:41.503
+The ideas are the same.
+
+00:00:42.253 --> 00:00:49.311
+What makes it an SDLC is that each phase finishes with something you can look at and approve, before the next one starts.
+
+00:00:49.311 --> 00:00:50.594
+Let's walk through it.
+
+00:00:52.844 --> 00:00:53.392
+Planning.
+
+00:00:53.392 --> 00:00:55.765
+Is this worth doing, and how big is it?
+
+00:00:55.765 --> 00:00:59.841
+We sketch the main entities, and we draw a line around the project.
+
+00:01:00.591 --> 00:01:03.522
+For the shop, members, tools and loans are in.
+
+00:01:03.522 --> 00:01:04.478
+Payroll is out.
+
+00:01:04.478 --> 00:01:10.213
+That sounds trivial, but deciding what's out is what keeps a project from growing forever.
+
+00:01:10.963 --> 00:01:11.501
+Analysis.
+
+00:01:11.501 --> 00:01:12.818
+Now we go into detail.
+
+00:01:12.818 --> 00:01:15.152
+What does the shop really need to know?
+
+00:01:15.152 --> 00:01:19.581
+We talk to the volunteers, look at the paper slips, and collect the rules.
+
+00:01:20.331 --> 00:01:23.451
+And what comes out is the conceptual data model.
+
+00:01:23.451 --> 00:01:26.701
+Every entity, every attribute, every relationship.
+
+00:01:26.701 --> 00:01:27.741
+No software yet.
+
+00:01:27.741 --> 00:01:30.081
+Just what's true about the business.
+
+00:01:30.831 --> 00:01:31.326
+Design.
+
+00:01:31.326 --> 00:01:35.292
+This one has two halves, and it's worth separating them.
+
+00:01:35.292 --> 00:01:40.532
+Logical design turns the model into relations, which are tables, on paper.
+
+00:01:40.532 --> 00:01:44.001
+Physical design decides how those will be stored.
+
+00:01:44.001 --> 00:01:45.913
+Data types, indexes, files.
+
+00:01:46.663 --> 00:01:47.625
+Implementation.
+
+00:01:47.625 --> 00:01:50.896
+Now, finally, we write the CREATE TABLE statements.
+
+00:01:50.896 --> 00:01:56.541
+We load the four hundred members, write the programs, test everything, and train people.
+
+00:01:57.291 --> 00:01:58.323
+And maintenance.
+
+00:01:58.323 --> 00:02:01.938
+Fix what's broken, tune what's slow, add what's missing.
+
+00:02:01.938 --> 00:02:07.488
+This is usually the longest phase of all, because it lasts as long as the system does.
+
+00:02:09.738 --> 00:02:11.191
+Let's see if that stuck.
+
+00:02:11.191 --> 00:02:11.858
+Four tasks.
+
+00:02:11.858 --> 00:02:13.493
+Which phase is each one in?
+
+00:02:32.243 --> 00:02:35.050
+Asking the desk about late returns is analysis.
+
+00:02:35.050 --> 00:02:37.021
+You're finding out what's needed.
+
+00:02:37.771 --> 00:02:39.435
+The second one is a trick.
+
+00:02:39.435 --> 00:02:42.059
+Choosing indexes is design work, usually.
+
+00:02:42.059 --> 00:02:45.643
+But a year later, on a running system, it's maintenance.
+
+00:02:46.393 --> 00:02:48.350
+Leaving payroll out is planning.
+
+00:02:48.350 --> 00:02:49.145
+That's scope.
+
+00:02:49.895 --> 00:02:53.291
+And turning the model into relations is design.
+
+00:02:53.291 --> 00:02:55.314
+Logical design, to be exact.
+
+00:02:57.564 --> 00:02:58.998
+So the SDLC is careful.
+
+00:02:58.998 --> 00:03:00.245
+That's its strength.
+
+00:03:00.245 --> 00:03:07.164
+If you're building something where mistakes are dangerous, or the requirements are fixed by law, you want that.
+
+00:03:07.914 --> 00:03:11.011
+But look at when the users first see something working.
+
+00:03:11.011 --> 00:03:12.024
+Nearly at the end.
+
+00:03:12.024 --> 00:03:15.402
+And that's often when they say, oh, that's not what I meant.
+
+00:03:16.152 --> 00:03:17.257
+It isn't their fault.
+
+00:03:17.257 --> 00:03:20.995
+It's really hard to describe what you want before you've seen anything.
+
+00:03:23.245 --> 00:03:26.259
+So the other approach is to show them something early.
+
+00:03:26.259 --> 00:03:27.319
+That's prototyping.
+
+00:03:28.069 --> 00:03:32.565
+You take a quick guess at the requirements, and build a rough working version.
+
+00:03:32.565 --> 00:03:33.372
+People try it.
+
+00:03:33.372 --> 00:03:34.929
+They tell you what's wrong.
+
+00:03:34.929 --> 00:03:36.773
+You fix it, and go around again.
+
+00:03:37.523 --> 00:03:41.193
+Each time around, you learn something you couldn't have got from an interview.
+
+00:03:41.943 --> 00:03:47.538
+Prototyping belongs to a family called rapid application development, or RAD.
+
+00:03:47.538 --> 00:03:55.895
+The common idea is to go through analysis, design and implementation quickly, and repeat, rather than once, slowly.
+
+00:03:56.645 --> 00:03:57.636
+But one warning.
+
+00:03:57.636 --> 00:04:00.548
+Going quickly doesn't mean skipping the design.
+
+00:04:00.548 --> 00:04:05.195
+You still need a conceptual model, then a logical one, then a physical one.
+
+00:04:05.195 --> 00:04:07.674
+You just go through them in small loops.
+
+00:04:09.924 --> 00:04:11.705
+Here they are next to each other.
+
+00:04:11.705 --> 00:04:17.156
+If you're asked to compare them, pick points like these and say something about both sides each time.
+
+00:04:17.906 --> 00:04:24.040
+The common mistake is to describe one, and then describe the other, and never actually compare.
+
+00:04:24.040 --> 00:04:25.138
+So go row by row.
+
+00:04:25.888 --> 00:04:27.841
+So which would you use for these?
+
+00:04:27.841 --> 00:04:30.741
+A booking app for a one-day event in three weeks.
+
+00:04:30.741 --> 00:04:33.227
+And software that controls a medical pump.
+
+00:04:44.477 --> 00:04:46.013
+Prototype the event app.
+
+00:04:46.013 --> 00:04:50.429
+Nobody knows exactly what they want, and a mistake costs very little.
+
+00:04:51.179 --> 00:04:53.327
+For the pump, you want the careful one.
+
+00:04:53.327 --> 00:04:56.576
+Requirements are strict, and you can't just try it and see.
+
+00:04:58.826 --> 00:05:03.776
+Now for an idea that looks abstract, but it's one of the most useful in the unit.
+
+00:05:03.776 --> 00:05:05.610
+The three-schema architecture.
+
+00:05:06.360 --> 00:05:09.236
+The question is, what does the database look like?
+
+00:05:09.236 --> 00:05:11.480
+And the answer depends on who's asking.
+
+00:05:12.230 --> 00:05:14.258
+The desk sees names and due dates.
+
+00:05:14.258 --> 00:05:15.809
+That's an external schema.
+
+00:05:15.809 --> 00:05:19.924
+The treasurer sees something else, so that's another external schema.
+
+00:05:19.924 --> 00:05:20.998
+You can have many.
+
+00:05:21.748 --> 00:05:24.220
+The analyst sees the entire business.
+
+00:05:24.220 --> 00:05:27.760
+Members, tools, loans, and the rules connecting them.
+
+00:05:27.760 --> 00:05:31.167
+That's the conceptual schema, and there's only one.
+
+00:05:31.167 --> 00:05:33.439
+It doesn't mention any technology.
+
+00:05:34.189 --> 00:05:37.361
+And the internal schema is how it's really built.
+
+00:05:37.361 --> 00:05:38.850
+That one splits in two.
+
+00:05:38.850 --> 00:05:42.022
+The logical schema, which is the tables and keys.
+
+00:05:42.022 --> 00:05:45.389
+And the physical schema, which is files and indexes.
+
+00:05:47.639 --> 00:05:48.800
+Here's the payoff.
+
+00:05:48.800 --> 00:05:51.447
+Say the desk is slow, so we add an index.
+
+00:05:51.447 --> 00:05:52.737
+Which layer changes?
+
+00:05:53.487 --> 00:05:54.876
+Only the physical one.
+
+00:05:54.876 --> 00:06:00.054
+The tables are the same, the meaning is the same, and what people see is the same.
+
+00:06:00.054 --> 00:06:01.317
+It just runs faster.
+
+00:06:02.067 --> 00:06:04.308
+Now the treasurer wants a new report.
+
+00:06:04.308 --> 00:06:05.155
+We add a view.
+
+00:06:05.155 --> 00:06:09.213
+That's one new external schema, and nothing underneath has to move.
+
+00:06:09.963 --> 00:06:12.711
+And what if the shop starts running workshops?
+
+00:06:12.711 --> 00:06:14.563
+Now that's a new kind of thing.
+
+00:06:14.563 --> 00:06:20.118
+It changes the conceptual schema, and that change flows down into the tables and the storage.
+
+00:06:20.868 --> 00:06:23.449
+But the desk's view doesn't mention workshops.
+
+00:06:23.449 --> 00:06:24.964
+So the desk doesn't notice.
+
+00:06:25.714 --> 00:06:27.728
+Do you see what the layers are doing?
+
+00:06:27.728 --> 00:06:31.104
+They're protecting people from changes that aren't about them.
+
+00:06:31.104 --> 00:06:34.098
+That's data independence again, from a different angle.
+
+00:06:36.348 --> 00:06:36.944
+Try these.
+
+00:06:36.944 --> 00:06:38.673
+Where does each change begin?
+
+00:06:54.423 --> 00:06:55.304
+A is physical.
+
+00:06:55.304 --> 00:06:56.813
+It's only about storage.
+
+00:06:57.563 --> 00:06:58.617
+B is conceptual.
+
+00:06:58.617 --> 00:07:01.320
+You've changed a rule about the business.
+
+00:07:01.320 --> 00:07:05.605
+One email has become many, so the tables will have to change too.
+
+00:07:06.355 --> 00:07:07.420
+And C is external.
+
+00:07:07.420 --> 00:07:09.432
+The phone numbers are still there.
+
+00:07:09.432 --> 00:07:11.326
+Some people just don't see them.
+
+00:07:13.576 --> 00:07:15.539
+You'll also be asked about people.
+
+00:07:15.539 --> 00:07:17.387
+I wouldn't memorize a long list.
+
+00:07:17.387 --> 00:07:21.256
+Think about what the project needs, and the roles fall out of that.
+
+00:07:22.006 --> 00:07:25.208
+Somebody has to find out what the business needs.
+
+00:07:25.208 --> 00:07:26.384
+That's an analyst.
+
+00:07:26.384 --> 00:07:28.083
+Somebody designs the data.
+
+00:07:28.083 --> 00:07:31.089
+That's the data modeller, or database analyst.
+
+00:07:31.089 --> 00:07:33.377
+Programmers write the applications.
+
+00:07:34.127 --> 00:07:36.027
+Then two that sound the same.
+
+00:07:36.027 --> 00:07:38.910
+A data administrator is mostly about policy.
+
+00:07:38.910 --> 00:07:42.842
+What does this field mean, who owns it, what's the standard?
+
+00:07:42.842 --> 00:07:45.332
+A database administrator is technical.
+
+00:07:45.332 --> 00:07:47.823
+They keep the actual database healthy.
+
+00:07:48.573 --> 00:07:54.561
+Add a project manager to hold it together, technical experts for things like networks, and the users.
+
+00:07:54.561 --> 00:07:56.102
+Don't leave out the users.
+
+00:07:56.102 --> 00:07:58.770
+They're the ones who know whether it's right.
+
+00:08:01.020 --> 00:08:04.924
+A little history, because it explains why things look the way they do.
+
+00:08:05.674 --> 00:08:09.941
+In the nineteen sixties, it was mostly files, and you know how that went.
+
+00:08:10.691 --> 00:08:16.118
+In the seventies, we got real DBMSs, called hierarchical and network systems.
+
+00:08:16.118 --> 00:08:18.515
+They stored links between records.
+
+00:08:18.515 --> 00:08:24.365
+But to find anything, a programmer had to follow those links by hand, step by step.
+
+00:08:25.115 --> 00:08:27.066
+Then came the relational model.
+
+00:08:27.066 --> 00:08:31.847
+Codd proposed it in nineteen seventy, and by the eighties it had taken over.
+
+00:08:31.847 --> 00:08:33.609
+And the big change was this.
+
+00:08:33.609 --> 00:08:37.510
+You say what you want, and the system works out how to get it.
+
+00:08:38.260 --> 00:08:41.709
+That's why the data independence idea finally worked well.
+
+00:08:41.709 --> 00:08:44.980
+It's also why we're spending most of this course there.
+
+00:08:45.730 --> 00:08:50.516
+After that came objects, client server systems, and data warehouses.
+
+00:08:50.516 --> 00:08:58.679
+And since about two thousand, the web, NoSQL, and the cloud, for data too big or too varied to fit nicely in tables.
+
+00:08:59.429 --> 00:09:02.140
+But the relational database didn't go away.
+
+00:09:02.140 --> 00:09:04.976
+It's still what most business systems run on.
+
+00:09:07.226 --> 00:09:09.128
+And last, the range of uses.
+
+00:09:09.128 --> 00:09:12.389
+At the small end, one person, or one department.
+
+00:09:13.139 --> 00:09:16.293
+At the big end, there are three worth knowing.
+
+00:09:16.293 --> 00:09:24.523
+An ERP system, for enterprise resource planning, ties together finance, inventory, people and so on, around shared data.
+
+00:09:24.523 --> 00:09:26.237
+It runs today's business.
+
+00:09:26.987 --> 00:09:29.099
+A data warehouse looks backwards.
+
+00:09:29.099 --> 00:09:35.307
+It collects history from many systems, cleans it, and organizes it so you can ask good questions.
+
+00:09:36.057 --> 00:09:37.624
+And a data lake is looser.
+
+00:09:37.624 --> 00:09:40.877
+You pour everything in, raw, in whatever form it came.
+
+00:09:40.877 --> 00:09:43.588
+You decide on the structure when you read it.
+
+00:09:44.338 --> 00:09:45.927
+So warehouse against lake?
+
+00:09:45.927 --> 00:09:49.470
+In a warehouse, the tidying happens before the data go in.
+
+00:09:49.470 --> 00:09:51.975
+In a lake, it happens when they come out.
+
+00:09:54.225 --> 00:09:56.504
+Why not use one system for everything?
+
+00:09:56.504 --> 00:09:59.082
+Think about the desk on a Saturday morning.
+
+00:09:59.082 --> 00:10:01.180
+They need today's loans, instantly.
+
+00:10:01.930 --> 00:10:06.793
+Now somebody runs a report over five years of history, on the same machine.
+
+00:10:06.793 --> 00:10:08.479
+The desk slows to a crawl.
+
+00:10:09.229 --> 00:10:11.884
+So the two jobs are usually kept apart.
+
+00:10:11.884 --> 00:10:18.556
+One database runs the shop, and a separate copy, cleaned and organized, answers the big questions.
+
+00:10:18.556 --> 00:10:23.117
+That's the reason warehouses exist, and it's where Unit 7 picks up.
+
+00:10:25.367 --> 00:10:26.356
+That's Unit 1.
+
+00:10:26.356 --> 00:10:29.250
+The SDLC gives you five phases, in order.
+
+00:10:29.250 --> 00:10:35.181
+Prototyping goes around in quick loops, and suits a project where nobody's sure yet.
+
+00:10:35.931 --> 00:10:36.976
+And three schemas.
+
+00:10:36.976 --> 00:10:40.112
+What users see, what it all means, and how it's built.
+
+00:10:40.862 --> 00:10:46.834
+Try drawing the three layers from memory, and put one example from the tool library next to each.
+
+00:10:46.834 --> 00:10:47.881
+Then do the quiz.
+
+00:10:48.631 --> 00:10:53.242
+After this, we stop talking about databases, and start designing one.
+
+00:10:53.242 --> 00:10:54.177
+That's Unit 2.

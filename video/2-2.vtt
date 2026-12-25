@@ -1,0 +1,586 @@
+WEBVTT
+
+00:00:00.800 --> 00:00:03.569
+Here's a small problem at the tool library.
+
+00:00:03.569 --> 00:00:07.561
+They've started recording extra facts about their power tools.
+
+00:00:07.561 --> 00:00:08.334
+The voltage.
+
+00:00:08.334 --> 00:00:11.360
+And the date of the last electrical inspection.
+
+00:00:12.110 --> 00:00:14.037
+A hammer doesn't have a voltage.
+
+00:00:14.037 --> 00:00:15.843
+Nobody inspects a wheelbarrow.
+
+00:00:16.593 --> 00:00:18.162
+So where do those facts go?
+
+00:00:18.162 --> 00:00:21.647
+With the diagrams we have so far, there isn't a good answer.
+
+00:00:21.647 --> 00:00:24.145
+Let me show you why, and then we'll fix it.
+
+00:00:26.395 --> 00:00:27.072
+Option one.
+
+00:00:27.072 --> 00:00:28.485
+Put everything in tool.
+
+00:00:28.485 --> 00:00:31.067
+It works, but look at all the empty cells.
+
+00:00:31.817 --> 00:00:33.229
+And empty is ambiguous.
+
+00:00:33.229 --> 00:00:37.709
+Does the wheelbarrow have no inspection date because it doesn't need one?
+
+00:00:37.709 --> 00:00:39.366
+Or because somebody forgot?
+
+00:00:39.366 --> 00:00:40.287
+You can't tell.
+
+00:00:41.037 --> 00:00:41.768
+Option two.
+
+00:00:41.768 --> 00:00:45.289
+Make two separate entities, power tool and hand tool.
+
+00:00:45.289 --> 00:00:46.485
+Now the facts fit.
+
+00:00:46.485 --> 00:00:49.275
+But you've written ID, name and fee twice.
+
+00:00:49.275 --> 00:00:52.066
+And a loan has to connect to both of them.
+
+00:00:52.816 --> 00:00:56.465
+So one option leaves holes, and the other repeats everything.
+
+00:00:56.465 --> 00:00:58.320
+We'd like something in between.
+
+00:01:00.570 --> 00:01:03.247
+The answer is to have both levels at once.
+
+00:01:03.247 --> 00:01:05.797
+That's what the enhanced E-R model adds.
+
+00:01:06.547 --> 00:01:10.295
+Tool sits on top, with everything the tools have in common.
+
+00:01:10.295 --> 00:01:11.629
+That's the supertype.
+
+00:01:11.629 --> 00:01:16.710
+Underneath are power tool and hand tool, holding only what's special about each.
+
+00:01:16.710 --> 00:01:17.917
+Those are subtypes.
+
+00:01:18.667 --> 00:01:22.513
+And the subtypes get everything from above, automatically.
+
+00:01:22.513 --> 00:01:27.155
+Power tool has an ID, a name and a fee, without us writing them again.
+
+00:01:27.155 --> 00:01:29.078
+That's attribute inheritance.
+
+00:01:29.828 --> 00:01:31.757
+They inherit relationships too.
+
+00:01:31.757 --> 00:01:35.055
+If a tool can be on a loan, then so can a power tool.
+
+00:01:37.305 --> 00:01:40.601
+There's something here that's easy to picture wrongly.
+
+00:01:40.601 --> 00:01:48.291
+When I say the drill is a power tool, I'm not saying there are two objects, one in the tool box and one in the power tool box.
+
+00:01:49.041 --> 00:01:49.942
+It's one drill.
+
+00:01:49.942 --> 00:01:52.583
+We're describing it at two levels of detail.
+
+00:01:53.333 --> 00:01:56.367
+That's why the subtype has the same identifier.
+
+00:01:56.367 --> 00:01:58.755
+It's tool number one, on both levels.
+
+00:01:58.755 --> 00:02:00.821
+There's nothing new to identify.
+
+00:02:03.071 --> 00:02:04.265
+When should you do this?
+
+00:02:04.265 --> 00:02:05.609
+There are two good reasons.
+
+00:02:06.359 --> 00:02:09.897
+One, some attributes only make sense for some instances.
+
+00:02:09.897 --> 00:02:11.223
+Voltage is like that.
+
+00:02:11.973 --> 00:02:15.944
+Two, some relationships only make sense for some instances.
+
+00:02:15.944 --> 00:02:19.242
+Say only power tools go to a certified inspector.
+
+00:02:19.242 --> 00:02:23.752
+Then the line to inspector should start at power tool, not at tool.
+
+00:02:23.752 --> 00:02:26.309
+The diagram is now telling you a rule.
+
+00:02:27.059 --> 00:02:29.502
+If neither one is true, don't bother.
+
+00:02:29.502 --> 00:02:30.096
+Try this.
+
+00:02:30.096 --> 00:02:34.783
+Somebody suggests splitting tools into cheap tools and expensive tools.
+
+00:02:34.783 --> 00:02:36.170
+No other differences.
+
+00:02:36.170 --> 00:02:36.830
+Good idea?
+
+00:02:48.080 --> 00:02:48.273
+No.
+
+00:02:48.273 --> 00:02:50.593
+They'd store exactly the same facts.
+
+00:02:50.593 --> 00:02:54.395
+A fee tells you that already, or at most, a type attribute.
+
+00:02:55.145 --> 00:02:58.066
+Subtypes should make a difference to what you store.
+
+00:02:58.066 --> 00:03:00.819
+If they don't, they only make the diagram bigger.
+
+00:03:03.069 --> 00:03:04.755
+There are two ways to end up here.
+
+00:03:05.505 --> 00:03:07.437
+You might start at the bottom.
+
+00:03:07.437 --> 00:03:13.877
+You've drawn kayak, bike, and tent, and you notice that each one has an ID, a name and a daily rate.
+
+00:03:13.877 --> 00:03:16.259
+So you create rental item above them.
+
+00:03:16.259 --> 00:03:17.676
+That's generalization.
+
+00:03:17.676 --> 00:03:19.286
+You found what's general.
+
+00:03:20.036 --> 00:03:21.469
+Or you start at the top.
+
+00:03:21.469 --> 00:03:25.051
+You have tool, and you notice some of them need inspections.
+
+00:03:25.051 --> 00:03:26.723
+So you split off power tool.
+
+00:03:26.723 --> 00:03:28.036
+That's specialization.
+
+00:03:28.786 --> 00:03:30.882
+You'd often do both in one project.
+
+00:03:30.882 --> 00:03:35.314
+And looking at the finished diagram, nobody could tell which way you went.
+
+00:03:37.564 --> 00:03:41.008
+Once you have subtypes, there are two questions to ask.
+
+00:03:41.008 --> 00:03:42.073
+Let's use people.
+
+00:03:42.073 --> 00:03:46.268
+Person is the supertype, and the subtypes are member and volunteer.
+
+00:03:47.018 --> 00:03:47.845
+First question.
+
+00:03:47.845 --> 00:03:50.602
+Does everybody have to be in at least one of them?
+
+00:03:51.352 --> 00:03:53.016
+Ana is on the mailing list.
+
+00:03:53.016 --> 00:03:56.406
+She doesn't borrow anything, and she doesn't volunteer.
+
+00:03:56.406 --> 00:03:57.453
+Do we allow that?
+
+00:03:58.203 --> 00:03:59.157
+Right now, yes.
+
+00:03:59.157 --> 00:04:03.419
+It's a single line under person, and that's partial specialization.
+
+00:04:03.419 --> 00:04:05.137
+Some people may be neither.
+
+00:04:05.887 --> 00:04:07.693
+And now it's a double line.
+
+00:04:07.693 --> 00:04:09.565
+That's total specialization.
+
+00:04:09.565 --> 00:04:11.906
+Everyone has to be in some subtype.
+
+00:04:11.906 --> 00:04:13.311
+So Ana isn't allowed.
+
+00:04:14.061 --> 00:04:17.310
+A double line usually means must, in these diagrams.
+
+00:04:17.310 --> 00:04:19.373
+That's a nice way to remember it.
+
+00:04:21.623 --> 00:04:22.631
+Second question.
+
+00:04:22.631 --> 00:04:25.719
+Can somebody be in two subtypes at the same time?
+
+00:04:26.469 --> 00:04:30.468
+Tomas borrows tools, and he also volunteers on Saturdays.
+
+00:04:30.468 --> 00:04:33.485
+With a d in the circle, that's not allowed.
+
+00:04:33.485 --> 00:04:34.748
+D is for disjoint.
+
+00:04:34.748 --> 00:04:35.941
+One or the other.
+
+00:04:36.691 --> 00:04:39.912
+Change it to an o, for overlap, and Tomas is fine.
+
+00:04:40.662 --> 00:04:44.427
+So the line answers one question, and the letter answers another.
+
+00:04:44.427 --> 00:04:46.281
+They don't depend on each other.
+
+00:04:46.281 --> 00:04:48.193
+That gives you four combinations.
+
+00:04:50.443 --> 00:04:51.472
+Let's practise.
+
+00:04:51.472 --> 00:04:55.931
+For each of these, say total or partial, and disjoint or overlap.
+
+00:04:55.931 --> 00:04:57.440
+This is worth a pause.
+
+00:05:17.690 --> 00:05:20.505
+A is total, because every loan is one of them.
+
+00:05:20.505 --> 00:05:22.831
+And disjoint, because it's never both.
+
+00:05:23.581 --> 00:05:25.724
+B is partial, since many are neither.
+
+00:05:25.724 --> 00:05:27.635
+And overlap, since some are both.
+
+00:05:28.385 --> 00:05:29.242
+C is partial.
+
+00:05:29.242 --> 00:05:32.343
+Something else means there's no subtype for it.
+
+00:05:32.343 --> 00:05:35.510
+And disjoint, because no pet is a dog and a cat.
+
+00:05:36.260 --> 00:05:41.035
+If you got stuck, go back to the two questions, and ask them one at a time.
+
+00:05:41.035 --> 00:05:42.755
+Must everyone be somewhere?
+
+00:05:42.755 --> 00:05:44.537
+Can anyone be in two places?
+
+00:05:46.787 --> 00:05:50.469
+Now, how does the database know which subtype something is in?
+
+00:05:50.469 --> 00:05:53.617
+You add an attribute to the supertype that tells you.
+
+00:05:53.617 --> 00:05:55.577
+That's the subtype discriminator.
+
+00:05:56.327 --> 00:05:58.705
+For a disjoint rule, it's simple.
+
+00:05:58.705 --> 00:06:00.579
+Tool type is P, or it's H.
+
+00:06:00.579 --> 00:06:02.236
+One value, one subtype.
+
+00:06:02.986 --> 00:06:05.462
+But for overlap, one value isn't enough.
+
+00:06:05.462 --> 00:06:07.380
+What would you write for Tomas?
+
+00:06:07.380 --> 00:06:07.999
+He's both.
+
+00:06:08.749 --> 00:06:10.397
+So you use a composite.
+
+00:06:10.397 --> 00:06:11.472
+Is he a member?
+
+00:06:11.472 --> 00:06:11.758
+Yes.
+
+00:06:11.758 --> 00:06:13.048
+Is he a volunteer?
+
+00:06:13.048 --> 00:06:13.334
+Yes.
+
+00:06:13.334 --> 00:06:15.555
+One yes or no for each subtype.
+
+00:06:15.555 --> 00:06:19.352
+And that covers every combination, including neither.
+
+00:06:20.102 --> 00:06:24.526
+If a question asks for the discriminator, check the letter in the circle first.
+
+00:06:24.526 --> 00:06:26.374
+It tells you which kind you need.
+
+00:06:28.624 --> 00:06:30.184
+You can stack these, too.
+
+00:06:30.184 --> 00:06:34.427
+Tool, then power tool, then battery tool and corded tool below that.
+
+00:06:35.177 --> 00:06:37.002
+So where does each attribute go?
+
+00:06:37.002 --> 00:06:40.937
+As high as it can, as long as it's true for everything at that level.
+
+00:06:41.687 --> 00:06:43.717
+Battery size goes at the bottom.
+
+00:06:43.717 --> 00:06:47.142
+Voltage goes in the middle, since both kinds have one.
+
+00:06:47.142 --> 00:06:48.919
+And the fee goes at the top.
+
+00:06:49.669 --> 00:06:54.027
+If you find the same attribute in all of the subtypes, that's a sign.
+
+00:06:54.027 --> 00:06:56.111
+It probably belongs one level up.
+
+00:06:58.361 --> 00:06:59.878
+Real diagrams get big.
+
+00:06:59.878 --> 00:07:04.292
+A hundred boxes is ordinary, and nobody can read that on a page.
+
+00:07:05.042 --> 00:07:07.073
+So you make a simplified version.
+
+00:07:07.073 --> 00:07:10.949
+You take a group of related entities, and draw them as one box.
+
+00:07:10.949 --> 00:07:12.487
+That's an entity cluster.
+
+00:07:13.237 --> 00:07:18.844
+For us, loan, loan item, and returns could all collapse into one box called lending.
+
+00:07:18.844 --> 00:07:22.181
+A new volunteer coordinator can read that version.
+
+00:07:22.181 --> 00:07:25.184
+And when you need the detail, you open it up.
+
+00:07:25.934 --> 00:07:27.788
+What should you group together?
+
+00:07:27.788 --> 00:07:29.582
+A supertype with its subtypes.
+
+00:07:29.582 --> 00:07:31.854
+Or a strong entity with its weak ones.
+
+00:07:31.854 --> 00:07:34.126
+Things that naturally belong together.
+
+00:07:34.876 --> 00:07:36.229
+Nothing's been deleted.
+
+00:07:36.229 --> 00:07:38.524
+It's the same model, with less showing.
+
+00:07:40.774 --> 00:07:43.749
+And you don't always have to start from an empty page.
+
+00:07:43.749 --> 00:07:45.126
+You can buy a data model.
+
+00:07:45.876 --> 00:07:48.755
+A lot of organizations need the same things.
+
+00:07:48.755 --> 00:07:51.045
+People, orders, products, payments.
+
+00:07:51.045 --> 00:07:55.952
+A packaged data model gives you a design that's been worked over for years.
+
+00:07:55.952 --> 00:07:59.551
+Some are universal, and some are made for one industry.
+
+00:08:00.301 --> 00:08:01.638
+The benefit is obvious.
+
+00:08:01.638 --> 00:08:05.826
+You get further, faster, and it reminds you of things you'd have missed.
+
+00:08:06.576 --> 00:08:08.421
+The catch is that it's general.
+
+00:08:08.421 --> 00:08:11.576
+It has parts you don't need, and names you don't use.
+
+00:08:11.576 --> 00:08:14.313
+So your job changes from drawing, to adapting.
+
+00:08:14.313 --> 00:08:20.741
+You still need to understand your own business, and you still need to be able to read one of these diagrams.
+
+00:08:21.491 --> 00:08:23.989
+They use supertypes everywhere, by the way.
+
+00:08:23.989 --> 00:08:26.313
+That's how they manage to be so general.
+
+00:08:28.563 --> 00:08:30.695
+Let's do one from beginning to end.
+
+00:08:30.695 --> 00:08:32.705
+Read this through, and sketch it.
+
+00:08:32.705 --> 00:08:36.177
+Supertype, subtypes, both constraints, the discriminator.
+
+00:08:36.177 --> 00:08:38.248
+And be careful with the last line.
+
+00:09:01.498 --> 00:09:05.850
+Event is the supertype, with an event ID, a title and a date.
+
+00:09:05.850 --> 00:09:08.489
+Concert is a subtype, with performer.
+
+00:09:08.489 --> 00:09:12.698
+Workshop is a subtype, with maximum size and materials fee.
+
+00:09:13.448 --> 00:09:15.991
+Some events are neither, so it's partial.
+
+00:09:15.991 --> 00:09:16.859
+A single line.
+
+00:09:16.859 --> 00:09:19.464
+None are both, so it's disjoint, with a d.
+
+00:09:20.214 --> 00:09:24.403
+Since it's disjoint, the discriminator is one simple attribute.
+
+00:09:24.403 --> 00:09:25.134
+Event type.
+
+00:09:25.134 --> 00:09:29.323
+C for concert, W for workshop, and something else for the rest.
+
+00:09:30.073 --> 00:09:31.237
+And the last line.
+
+00:09:31.237 --> 00:09:33.435
+Only workshops have an instructor.
+
+00:09:33.435 --> 00:09:38.025
+So the relationship to instructor starts from workshop, not from event.
+
+00:09:38.025 --> 00:09:42.873
+If you drew it from event, you've said that open days have instructors too.
+
+00:09:43.623 --> 00:09:46.662
+Notice that we needed both reasons for subtypes there.
+
+00:09:46.662 --> 00:09:49.533
+Different attributes, and a different relationship.
+
+00:09:51.783 --> 00:09:53.655
+So that's the enhanced model.
+
+00:09:53.655 --> 00:09:56.625
+Shared facts go up, and special facts go down.
+
+00:09:57.375 --> 00:09:58.501
+Then two questions.
+
+00:09:58.501 --> 00:10:00.752
+Does everyone have to be in a subtype?
+
+00:10:00.752 --> 00:10:01.700
+That's the line.
+
+00:10:01.700 --> 00:10:02.944
+Can anyone be in two?
+
+00:10:02.944 --> 00:10:04.010
+That's the letter.
+
+00:10:04.760 --> 00:10:06.557
+And that's the end of Unit 2.
+
+00:10:06.557 --> 00:10:10.400
+You can now draw nearly anything a business will throw at you.
+
+00:10:10.400 --> 00:10:15.853
+In Unit 3, we turn these pictures into tables, and it turns out there's a recipe for it.

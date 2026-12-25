@@ -1,0 +1,559 @@
+WEBVTT
+
+00:00:00.800 --> 00:00:03.363
+So far, it's been you and the database.
+
+00:00:03.363 --> 00:00:05.728
+You type a query, you get rows back.
+
+00:00:06.628 --> 00:00:10.260
+But the volunteers at the tool library don't type SQL.
+
+00:00:10.260 --> 00:00:11.471
+They tap a screen.
+
+00:00:11.471 --> 00:00:15.439
+So something has to sit between that screen and the tables.
+
+00:00:16.339 --> 00:00:22.419
+In this video, we'll look at what that something is, where it runs, and one very famous way to get it wrong.
+
+00:00:24.819 --> 00:00:25.840
+Start with this.
+
+00:00:25.840 --> 00:00:28.584
+Every database application does three jobs.
+
+00:00:28.584 --> 00:00:32.349
+It doesn't matter if it's a phone app, or a till in a shop.
+
+00:00:33.249 --> 00:00:36.219
+It shows things to people, and takes their input.
+
+00:00:36.219 --> 00:00:37.431
+That's presentation.
+
+00:00:38.331 --> 00:00:39.637
+It applies the rules.
+
+00:00:39.637 --> 00:00:41.876
+Can this member borrow another tool?
+
+00:00:41.876 --> 00:00:43.120
+What's the late fee?
+
+00:00:43.120 --> 00:00:44.240
+That's processing.
+
+00:00:45.140 --> 00:00:46.982
+And it stores and finds data.
+
+00:00:46.982 --> 00:00:47.935
+That's storage.
+
+00:00:48.835 --> 00:00:52.453
+Everything else in this section comes down to one question.
+
+00:00:52.453 --> 00:00:54.232
+Which machine does which job?
+
+00:00:56.632 --> 00:00:58.459
+Try it with three examples.
+
+00:00:58.459 --> 00:01:00.963
+Presentation, processing, or storage?
+
+00:01:15.863 --> 00:01:17.452
+The first is processing.
+
+00:01:17.452 --> 00:01:18.247
+It's a rule.
+
+00:01:18.247 --> 00:01:20.167
+The calendar is presentation.
+
+00:01:20.167 --> 00:01:22.220
+And writing the row is storage.
+
+00:01:24.620 --> 00:01:28.981
+In a client server system, one machine asks, and another one answers.
+
+00:01:28.981 --> 00:01:30.435
+Your phone is a client.
+
+00:01:30.435 --> 00:01:33.089
+The machine with the database is a server.
+
+00:01:33.989 --> 00:01:36.697
+And those three jobs get divided between them.
+
+00:01:36.697 --> 00:01:38.875
+There's more than one way to do that.
+
+00:01:41.275 --> 00:01:42.545
+Here's the first way.
+
+00:01:42.545 --> 00:01:45.692
+The client does the presentation and the processing.
+
+00:01:45.692 --> 00:01:47.930
+The server just looks after the data.
+
+00:01:47.930 --> 00:01:51.984
+That's called a fat client, because it's carrying most of the work.
+
+00:01:52.884 --> 00:01:53.859
+It's two tiers.
+
+00:01:53.859 --> 00:01:55.679
+Client, and database server.
+
+00:01:56.579 --> 00:01:59.193
+And it's a perfectly natural way to begin.
+
+00:01:59.193 --> 00:02:02.616
+One program, on one computer, with all the rules in it.
+
+00:02:03.516 --> 00:02:05.247
+Now the shop changes a rule.
+
+00:02:05.247 --> 00:02:07.781
+The late fee goes from one dollar to two.
+
+00:02:07.781 --> 00:02:08.956
+What has to happen?
+
+00:02:21.856 --> 00:02:24.185
+Somebody has to update every computer.
+
+00:02:24.185 --> 00:02:30.131
+And until they've finished, some of the desks are charging one dollar, and some are charging two.
+
+00:02:30.131 --> 00:02:32.276
+With four desks, that's a nuisance.
+
+00:02:32.276 --> 00:02:34.421
+With four hundred, it's a disaster.
+
+00:02:36.821 --> 00:02:42.750
+So the second way is to move the processing onto the database server, as stored procedures.
+
+00:02:42.750 --> 00:02:45.290
+Now the client only handles the screen.
+
+00:02:45.290 --> 00:02:46.528
+It's a thin client.
+
+00:02:47.428 --> 00:02:50.402
+The rules are in one place, which is much better.
+
+00:02:50.402 --> 00:02:51.859
+But look at that server.
+
+00:02:51.859 --> 00:02:55.197
+It's doing the storage and the thinking, for everybody.
+
+00:02:55.197 --> 00:02:57.625
+When it gets busy, the whole shop waits.
+
+00:03:00.025 --> 00:03:02.131
+And that brings us to the third way.
+
+00:03:02.131 --> 00:03:03.594
+Put a machine in between.
+
+00:03:03.594 --> 00:03:07.279
+The application server holds the rules, and that's all it does.
+
+00:03:08.179 --> 00:03:09.870
+So the browser shows things.
+
+00:03:09.870 --> 00:03:11.682
+The application server thinks.
+
+00:03:11.682 --> 00:03:13.555
+And the database server stores.
+
+00:03:14.455 --> 00:03:16.316
+That's a three-tier architecture.
+
+00:03:16.316 --> 00:03:19.361
+If you've used any website this week, you've used one.
+
+00:03:21.761 --> 00:03:26.647
+You may well be asked for the benefits of three tiers, so let's go through them with reasons.
+
+00:03:27.547 --> 00:03:28.333
+Scalability.
+
+00:03:28.333 --> 00:03:32.462
+If it's busy, add a second application server beside the first.
+
+00:03:32.462 --> 00:03:34.821
+The database doesn't have to change.
+
+00:03:35.721 --> 00:03:36.494
+Flexibility.
+
+00:03:36.494 --> 00:03:39.519
+Redesign the website, and the rules don't move.
+
+00:03:39.519 --> 00:03:43.124
+Swap the database product, and the screens don't notice.
+
+00:03:44.024 --> 00:03:47.907
+Lower cost over time, because you update a rule in one place.
+
+00:03:48.807 --> 00:03:54.801
+And a better fit to the business, since you can change the lending module and leave the billing module alone.
+
+00:03:55.701 --> 00:03:57.145
+There's a cost as well.
+
+00:03:57.145 --> 00:04:01.161
+There are more parts to build, to secure, and to keep an eye on.
+
+00:04:01.161 --> 00:04:04.299
+For four volunteers and one laptop, it's too much.
+
+00:04:06.699 --> 00:04:08.794
+One detail that people get wrong.
+
+00:04:08.794 --> 00:04:11.334
+A thin client can still do small things.
+
+00:04:11.334 --> 00:04:15.335
+It can tell you straight away that you forgot to fill in a box.
+
+00:04:15.335 --> 00:04:17.557
+That's polite, and it saves a trip.
+
+00:04:18.457 --> 00:04:19.745
+But never rely on it.
+
+00:04:19.745 --> 00:04:23.119
+Anyone can skip your page, and send a request directly.
+
+00:04:23.119 --> 00:04:25.817
+So the server has to check everything again.
+
+00:04:28.217 --> 00:04:31.501
+Now, how does the application server talk to the database?
+
+00:04:31.501 --> 00:04:35.748
+They might be from different companies, and written in different languages.
+
+00:04:36.648 --> 00:04:38.142
+The answer is middleware.
+
+00:04:38.142 --> 00:04:45.971
+It's software that sits between programs, and lets them work together, without the programmer worrying about the low-level details.
+
+00:04:46.871 --> 00:04:52.527
+For databases, middleware gives you an API, an application programming interface.
+
+00:04:52.527 --> 00:04:55.180
+That's a set of routines you can call.
+
+00:04:55.180 --> 00:04:56.437
+Open a connection.
+
+00:04:56.437 --> 00:04:57.415
+Send this SQL.
+
+00:04:57.415 --> 00:04:58.881
+Give me the next row.
+
+00:04:59.781 --> 00:05:01.861
+The best-known one is ODBC.
+
+00:05:01.861 --> 00:05:07.791
+Write your program against that, and it can talk to many different databases.
+
+00:05:07.791 --> 00:05:10.256
+JDBC does the same job for Java.
+
+00:05:12.656 --> 00:05:15.870
+Whatever language you use, the pattern's the same.
+
+00:05:15.870 --> 00:05:16.899
+Load the driver.
+
+00:05:16.899 --> 00:05:18.056
+Open a connection.
+
+00:05:18.056 --> 00:05:19.149
+Send a statement.
+
+00:05:19.149 --> 00:05:20.756
+Work through the results.
+
+00:05:20.756 --> 00:05:22.363
+And close the connection.
+
+00:05:23.263 --> 00:05:26.212
+That second step, opening a connection, is slow.
+
+00:05:26.212 --> 00:05:29.161
+So a busy server doesn't do it for each visitor.
+
+00:05:29.161 --> 00:05:32.479
+It opens a handful when it starts, and lends them out.
+
+00:05:32.479 --> 00:05:34.015
+That's a connection pool.
+
+00:05:34.915 --> 00:05:37.680
+I like that one, because it's a tool library.
+
+00:05:37.680 --> 00:05:39.586
+The server has ten connections.
+
+00:05:39.586 --> 00:05:42.659
+You borrow one, you use it, and you bring it back.
+
+00:05:45.059 --> 00:05:46.477
+Let's follow one click.
+
+00:05:46.477 --> 00:05:48.451
+Somebody taps, show me the saws.
+
+00:05:49.351 --> 00:05:52.271
+The browser sends a request to the web server.
+
+00:05:52.271 --> 00:05:58.238
+The web server sees that this page has to be built, so it passes it to the application server.
+
+00:05:58.238 --> 00:05:59.445
+That runs a script.
+
+00:05:59.445 --> 00:06:03.317
+The script sends a query to the database, and gets some rows.
+
+00:06:03.317 --> 00:06:07.697
+It turns the rows into a page, and the page goes back to the browser.
+
+00:06:08.597 --> 00:06:13.167
+So if you're asked for the components of a web application, there they are.
+
+00:06:13.167 --> 00:06:16.640
+Browser, web server, application server, database server.
+
+00:06:17.540 --> 00:06:19.673
+Not every page needs all of that.
+
+00:06:19.673 --> 00:06:22.323
+The opening hours could be a static page.
+
+00:06:22.323 --> 00:06:25.231
+It's a file, and it's the same for everybody.
+
+00:06:25.231 --> 00:06:27.041
+The list of saws is dynamic.
+
+00:06:27.041 --> 00:06:30.660
+It's built when you ask, from whatever's true right now.
+
+00:06:31.560 --> 00:06:33.401
+Which one has more to protect?
+
+00:06:33.401 --> 00:06:34.383
+The dynamic one.
+
+00:06:34.383 --> 00:06:39.048
+It takes input from a stranger, and it reaches all the way to your database.
+
+00:06:41.448 --> 00:06:43.310
+So let's talk about that input.
+
+00:06:43.310 --> 00:06:44.572
+There's a search box.
+
+00:06:44.572 --> 00:06:48.296
+The visitor types a word, and the script puts it into a query.
+
+00:06:49.196 --> 00:06:52.449
+The obvious way to do that is to glue the text together.
+
+00:06:52.449 --> 00:06:57.153
+Here's the first half of the query, then what they typed, then the closing quote.
+
+00:06:58.053 --> 00:06:59.257
+Somebody types saw.
+
+00:06:59.257 --> 00:06:59.827
+It works.
+
+00:06:59.827 --> 00:07:02.107
+You test it, it's fine, you go home.
+
+00:07:03.007 --> 00:07:04.653
+Then somebody types this.
+
+00:07:04.653 --> 00:07:06.825
+A quote, then, or one equals one.
+
+00:07:07.725 --> 00:07:09.892
+Look at what the query says now.
+
+00:07:09.892 --> 00:07:12.938
+Where the name is nothing, or one equals one.
+
+00:07:12.938 --> 00:07:14.698
+And one always equals one.
+
+00:07:14.698 --> 00:07:16.323
+So every row comes back.
+
+00:07:17.223 --> 00:07:19.094
+On a list of tools, who cares?
+
+00:07:19.094 --> 00:07:21.340
+But imagine that was the login page.
+
+00:07:22.240 --> 00:07:23.610
+And this one is worse.
+
+00:07:23.610 --> 00:07:25.477
+The quote ends the text early.
+
+00:07:25.477 --> 00:07:27.532
+The semicolon ends the statement.
+
+00:07:27.532 --> 00:07:31.392
+And then there's a second statement, which deletes your table.
+
+00:07:32.292 --> 00:07:34.471
+Whether that runs depends on the driver.
+
+00:07:34.471 --> 00:07:36.324
+You really don't want to find out.
+
+00:07:37.224 --> 00:07:39.171
+This is called SQL injection.
+
+00:07:39.171 --> 00:07:42.728
+It's old, it's well understood, and it still happens.
+
+00:07:45.128 --> 00:07:46.037
+What went wrong?
+
+00:07:46.037 --> 00:07:50.925
+The database couldn't tell which part was your command, and which part was their text.
+
+00:07:50.925 --> 00:07:51.891
+You'd mixed them.
+
+00:07:52.791 --> 00:07:53.806
+So don't mix them.
+
+00:07:53.806 --> 00:07:58.316
+Send the command with a gap in it, and send the text separately, as a parameter.
+
+00:07:59.216 --> 00:08:02.312
+Now that strange input is only a strange name.
+
+00:08:02.312 --> 00:08:07.899
+The database looks for a tool called quote or one equals one, and doesn't find any.
+
+00:08:08.799 --> 00:08:10.182
+That's the whole fix.
+
+00:08:10.182 --> 00:08:11.632
+Not cleverer checking.
+
+00:08:11.632 --> 00:08:13.411
+Not blocking certain words.
+
+00:08:13.411 --> 00:08:16.113
+Just keep the command and the data apart.
+
+00:08:16.113 --> 00:08:20.660
+You may see it called a parameterized query, or a prepared statement.
+
+00:08:23.060 --> 00:08:26.815
+If you were building this, there are three decisions you'd run into early.
+
+00:08:27.715 --> 00:08:28.830
+Stored procedures.
+
+00:08:28.830 --> 00:08:31.929
+Some of your rules can sit in the database itself.
+
+00:08:31.929 --> 00:08:36.267
+That means less traffic between the layers, and one copy of the logic.
+
+00:08:36.267 --> 00:08:41.411
+But every product writes them a little differently, so it's harder to switch later.
+
+00:08:42.311 --> 00:08:43.103
+Transactions.
+
+00:08:43.103 --> 00:08:44.078
+Keep them short.
+
+00:08:44.078 --> 00:08:47.856
+Never start one, and then wait for a person to fill in a form.
+
+00:08:47.856 --> 00:08:52.913
+They might go for lunch, and the rows they've claimed are stuck until they're back.
+
+00:08:53.813 --> 00:08:54.794
+And connections.
+
+00:08:54.794 --> 00:08:56.019
+We've covered those.
+
+00:08:56.019 --> 00:08:59.083
+Open a few, share them, and always give them back.
+
+00:09:01.483 --> 00:09:02.852
+One question to finish.
+
+00:09:02.852 --> 00:09:03.804
+Here's a cinema.
+
+00:09:03.804 --> 00:09:08.864
+What's this architecture called, what's the main problem, and what would you suggest?
+
+00:09:33.764 --> 00:09:36.642
+It's two-tier client server, with fat clients.
+
+00:09:36.642 --> 00:09:38.331
+The problem is maintenance.
+
+00:09:38.331 --> 00:09:42.084
+Any change to the booking rules has to reach sixty machines.
+
+00:09:42.984 --> 00:09:48.106
+And I'd suggest moving those rules to an application server, which makes it three tiers.
+
+00:09:48.106 --> 00:09:51.773
+The office computers would keep the screens, and not much else.
+
+00:09:52.673 --> 00:09:56.151
+If you gave a reason along with each part, that's a full answer.
+
+00:09:58.551 --> 00:09:59.489
+So, three jobs.
+
+00:09:59.489 --> 00:10:02.241
+The architecture is just where you put them.
+
+00:10:03.141 --> 00:10:07.387
+Middleware connects the layers, and an API is how your program uses it.
+
+00:10:08.287 --> 00:10:11.056
+And never glue what somebody typed into a query.
+
+00:10:11.056 --> 00:10:12.383
+Send it as a parameter.
+
+00:10:13.283 --> 00:10:15.712
+But there's something we've been ignoring.
+
+00:10:15.712 --> 00:10:21.613
+If lots of people can reach the database at once, what happens when two of them change the same thing?
+
+00:10:21.613 --> 00:10:22.307
+That's next.

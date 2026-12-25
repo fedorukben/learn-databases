@@ -1,0 +1,553 @@
+WEBVTT
+
+00:00:00.800 --> 00:00:03.732
+Let's start with a small shop that lends out tools.
+
+00:00:03.732 --> 00:00:05.342
+Drills, saws, a wheelbarrow.
+
+00:00:05.342 --> 00:00:10.229
+We'll come back to this place for the whole course, so it's worth getting to know it.
+
+00:00:10.979 --> 00:00:12.907
+Right now, it has no database.
+
+00:00:12.907 --> 00:00:16.441
+It has files, and a handful of programs that read them.
+
+00:00:17.191 --> 00:00:19.189
+And that worked fine for a while.
+
+00:00:19.189 --> 00:00:22.823
+So the question for this video is, what goes wrong, and why?
+
+00:00:23.573 --> 00:00:26.925
+By the end, you should be able to explain that without notes.
+
+00:00:26.925 --> 00:00:30.442
+Four words first, though, because everything else leans on them.
+
+00:00:32.692 --> 00:00:35.105
+Here's something from the shop's files.
+
+00:00:35.105 --> 00:00:36.466
+Two hundred and three.
+
+00:00:36.466 --> 00:00:36.713
+Two.
+
+00:00:36.713 --> 00:00:37.023
+Four.
+
+00:00:37.773 --> 00:00:39.118
+What does it tell you?
+
+00:00:39.118 --> 00:00:40.219
+Well, nothing yet.
+
+00:00:40.219 --> 00:00:41.136
+These are data.
+
+00:00:41.136 --> 00:00:44.194
+Recorded facts, sitting there with no explanation.
+
+00:00:44.944 --> 00:00:47.121
+Now I'll put headings on top.
+
+00:00:47.121 --> 00:00:48.848
+Loan ID, tool ID, days.
+
+00:00:49.598 --> 00:00:51.413
+And suddenly you can read it.
+
+00:00:51.413 --> 00:00:54.980
+Those headings are metadata, which means data about data.
+
+00:00:54.980 --> 00:00:59.049
+They tell you what each value means, and what it's allowed to be.
+
+00:00:59.799 --> 00:01:02.627
+Metadata are more than names, by the way.
+
+00:01:02.627 --> 00:01:04.214
+Days is a whole number.
+
+00:01:04.214 --> 00:01:05.456
+It's at least one.
+
+00:01:05.456 --> 00:01:06.422
+It's required.
+
+00:01:06.422 --> 00:01:08.353
+All of that is metadata too.
+
+00:01:09.103 --> 00:01:12.153
+So with the metadata, I can say something useful.
+
+00:01:12.153 --> 00:01:16.821
+On loan two hundred and three, someone took the circular saw for four days.
+
+00:01:16.821 --> 00:01:18.004
+That's information.
+
+00:01:18.004 --> 00:01:21.925
+It's data that's been processed so it tells a person something.
+
+00:01:22.675 --> 00:01:25.040
+And knowledge is what you do with that.
+
+00:01:25.040 --> 00:01:29.648
+Saws tend to go out before the weekend, so let's check the blades on Friday.
+
+00:01:29.648 --> 00:01:30.982
+That takes experience.
+
+00:01:30.982 --> 00:01:33.832
+It's in somebody's head, more than in the file.
+
+00:01:36.082 --> 00:01:37.134
+Let's try three.
+
+00:01:37.134 --> 00:01:40.486
+For each one, is it data, metadata, or information?
+
+00:01:40.486 --> 00:01:42.589
+Pause here if you'd like longer.
+
+00:01:56.839 --> 00:01:58.180
+The first is metadata.
+
+00:01:58.180 --> 00:02:02.023
+It describes what a fee looks like, but it never gives you one.
+
+00:02:02.773 --> 00:02:04.396
+The second is information.
+
+00:02:04.396 --> 00:02:08.703
+Somebody added up a lot of fees, and got something they could act on.
+
+00:02:09.453 --> 00:02:11.328
+And the last one is just data.
+
+00:02:11.328 --> 00:02:11.953
+Nine what?
+
+00:02:11.953 --> 00:02:13.891
+We'd need the metadata to know.
+
+00:02:16.141 --> 00:02:17.800
+OK, so back to the shop.
+
+00:02:17.800 --> 00:02:22.295
+In a file processing system, each application gets its own files.
+
+00:02:22.295 --> 00:02:24.716
+The loans program has a loans file.
+
+00:02:24.716 --> 00:02:26.583
+Billing has a billing file.
+
+00:02:26.583 --> 00:02:28.450
+Mailing has a mailing file.
+
+00:02:29.200 --> 00:02:31.414
+And the part that matters most is this.
+
+00:02:31.414 --> 00:02:35.557
+The description of each file is written inside the program that reads it.
+
+00:02:36.307 --> 00:02:39.506
+So the billing program doesn't ask for a phone number.
+
+00:02:39.506 --> 00:02:45.075
+It says, go to character twenty-one, read ten characters, and trust me, that's a phone number.
+
+00:02:45.825 --> 00:02:47.734
+It's easy to laugh at that now.
+
+00:02:47.734 --> 00:02:49.520
+But it was a sensible design.
+
+00:02:49.520 --> 00:02:53.953
+It was cheap, it was fast, and one team controlled everything it needed.
+
+00:02:54.703 --> 00:02:59.838
+If you have one program, and one file, and nobody else cares, it's still fine today.
+
+00:02:59.838 --> 00:03:03.322
+The trouble starts when other people need the same facts.
+
+00:03:05.572 --> 00:03:07.558
+Here's the shop's member file.
+
+00:03:07.558 --> 00:03:10.074
+An ID, a name, a phone number, a city.
+
+00:03:10.074 --> 00:03:11.993
+And below it, three programs.
+
+00:03:12.743 --> 00:03:14.684
+Look at what each program says.
+
+00:03:14.684 --> 00:03:16.561
+Cut from twenty-one to thirty.
+
+00:03:16.561 --> 00:03:20.317
+That's the file's layout, copied into the code, three times.
+
+00:03:21.067 --> 00:03:24.346
+Now a member gives us a phone number with an extension.
+
+00:03:24.346 --> 00:03:27.744
+It needs twelve characters, so we widen the field by two.
+
+00:03:28.494 --> 00:03:29.108
+One field.
+
+00:03:29.108 --> 00:03:30.028
+Two characters.
+
+00:03:30.028 --> 00:03:33.955
+Before I go on, what do you think happens to the other programs?
+
+00:03:43.705 --> 00:03:44.570
+They all break.
+
+00:03:44.570 --> 00:03:49.009
+They still cut in the old place, so the end of the phone number goes missing.
+
+00:03:49.009 --> 00:03:53.391
+And everything after the phone number has shifted, so the city is wrong too.
+
+00:03:54.141 --> 00:03:56.573
+Notice that nobody touched those programs.
+
+00:03:56.573 --> 00:03:58.194
+They were working yesterday.
+
+00:03:58.944 --> 00:04:03.013
+So now somebody has to find every program that reads this file.
+
+00:04:03.013 --> 00:04:05.080
+Not just the ones they remember.
+
+00:04:05.080 --> 00:04:10.571
+Then edit each one, test it, and release them all at the same moment as the new file.
+
+00:04:11.321 --> 00:04:12.324
+This has a name.
+
+00:04:12.324 --> 00:04:13.829
+Program-data dependence.
+
+00:04:13.829 --> 00:04:19.598
+The programs depend on how the data are laid out, because the layout is written inside them.
+
+00:04:20.348 --> 00:04:22.902
+That word, dependence, is doing real work.
+
+00:04:22.902 --> 00:04:26.247
+When you explain it, say where the description is kept.
+
+00:04:26.247 --> 00:04:27.463
+It's in the program.
+
+00:04:27.463 --> 00:04:28.497
+That's the cause.
+
+00:04:30.747 --> 00:04:32.627
+What kinds of change cause this?
+
+00:04:32.627 --> 00:04:35.739
+Pretty much anything that moves or reshapes the data.
+
+00:04:36.489 --> 00:04:37.870
+Making a field longer.
+
+00:04:37.870 --> 00:04:39.503
+Adding a new one in front.
+
+00:04:39.503 --> 00:04:40.758
+Swapping two around.
+
+00:04:40.758 --> 00:04:46.345
+Or storing a date a different way, which is what made the year two thousand so expensive.
+
+00:04:47.095 --> 00:04:48.442
+Think about that one.
+
+00:04:48.442 --> 00:04:51.393
+Lots of old files kept the year as two digits.
+
+00:04:51.393 --> 00:04:56.653
+To fix it, people had to find every program that had ever read one of those dates.
+
+00:04:57.403 --> 00:04:59.062
+The change itself was tiny.
+
+00:04:59.062 --> 00:05:00.845
+The cost was in the programs.
+
+00:05:00.845 --> 00:05:03.611
+That's what excessive maintenance looks like.
+
+00:05:05.861 --> 00:05:09.301
+The second problem looks similar, and people mix them up.
+
+00:05:09.301 --> 00:05:10.447
+So let's go slowly.
+
+00:05:11.197 --> 00:05:14.103
+Three programs again, each with its own file.
+
+00:05:14.103 --> 00:05:16.492
+And each file has Priya's city in it.
+
+00:05:16.492 --> 00:05:18.429
+Same fact, stored three times.
+
+00:05:19.179 --> 00:05:20.558
+Priya moves to Whitby.
+
+00:05:20.558 --> 00:05:24.757
+She tells the person at the loans desk, and they update their file.
+
+00:05:24.757 --> 00:05:26.198
+Everyone did their job.
+
+00:05:26.948 --> 00:05:28.851
+But billing didn't hear about it.
+
+00:05:28.851 --> 00:05:30.005
+Neither did mailing.
+
+00:05:30.005 --> 00:05:33.177
+So now we have three copies, and two different answers.
+
+00:05:33.927 --> 00:05:35.014
+Which one is right?
+
+00:05:35.014 --> 00:05:37.589
+You and I know, because we watched it happen.
+
+00:05:37.589 --> 00:05:41.479
+But if you opened those files next month, there'd be no way to tell.
+
+00:05:42.229 --> 00:05:44.331
+That's what duplication costs you.
+
+00:05:44.331 --> 00:05:46.309
+The wasted space hardly matters.
+
+00:05:46.309 --> 00:05:51.253
+What hurts is that the copies drift apart, and then you can't trust any of them.
+
+00:05:53.503 --> 00:05:55.381
+So here's how I'd keep them straight.
+
+00:05:56.131 --> 00:05:57.995
+Dependence is about structure.
+
+00:05:57.995 --> 00:06:00.419
+The layout changes, and programs break.
+
+00:06:01.169 --> 00:06:03.128
+Duplication is about values.
+
+00:06:03.128 --> 00:06:05.926
+A fact changes, and the copies disagree.
+
+00:06:06.676 --> 00:06:08.953
+And they feel different in practice.
+
+00:06:08.953 --> 00:06:10.534
+A broken program is loud.
+
+00:06:10.534 --> 00:06:12.116
+You'll know by lunchtime.
+
+00:06:12.116 --> 00:06:15.721
+A wrong address is quiet, and it can sit there for years.
+
+00:06:16.471 --> 00:06:18.999
+You can also have one without the other.
+
+00:06:18.999 --> 00:06:22.791
+Picture one program, reading one file that nobody else uses.
+
+00:06:22.791 --> 00:06:24.687
+There's no duplication at all.
+
+00:06:24.687 --> 00:06:28.226
+But if you change the layout, that program still breaks.
+
+00:06:30.476 --> 00:06:34.188
+There are three more problems, and they mostly follow from those two.
+
+00:06:34.938 --> 00:06:36.136
+Sharing is limited.
+
+00:06:36.136 --> 00:06:40.804
+Say the manager asks, which members owe us money and also have a tool out?
+
+00:06:40.804 --> 00:06:43.643
+Half of that is in billing, half is in loans.
+
+00:06:43.643 --> 00:06:48.058
+The files weren't built to meet, so somebody writes a special program.
+
+00:06:48.808 --> 00:06:50.145
+Development is slow.
+
+00:06:50.145 --> 00:06:52.953
+Every new application starts from nothing.
+
+00:06:52.953 --> 00:06:59.304
+New files, new formats, new code to read them, even when the facts already exist down the hall.
+
+00:07:00.054 --> 00:07:02.272
+And maintenance swallows everything.
+
+00:07:02.272 --> 00:07:08.680
+Once you have fifty programs, each tied to its own layout, most of your time goes to keeping them alive.
+
+00:07:08.680 --> 00:07:11.638
+There's not much left for building anything new.
+
+00:07:13.888 --> 00:07:15.449
+Let's put it all together.
+
+00:07:15.449 --> 00:07:17.370
+The manager sends a short email.
+
+00:07:17.370 --> 00:07:21.333
+We're adding a postal code, between the name and the phone number.
+
+00:07:22.083 --> 00:07:22.930
+Take a moment.
+
+00:07:22.930 --> 00:07:26.137
+Which programs are affected, and which problem is it?
+
+00:07:40.387 --> 00:07:43.465
+Every program that reads a field after the name.
+
+00:07:43.465 --> 00:07:45.773
+Phone has moved, and city has moved.
+
+00:07:45.773 --> 00:07:51.288
+So all three programs need changing, even the ones that don't care about postal codes.
+
+00:07:52.038 --> 00:07:53.169
+That's dependence.
+
+00:07:53.169 --> 00:07:54.299
+It's about layout.
+
+00:07:55.049 --> 00:08:01.922
+Now suppose the postal code gets added to the billing file and the mailing file, and typed in by two different people.
+
+00:08:01.922 --> 00:08:04.543
+A few months later, some of them don't match.
+
+00:08:05.293 --> 00:08:06.514
+That's duplication.
+
+00:08:06.514 --> 00:08:07.672
+It's about values.
+
+00:08:07.672 --> 00:08:09.922
+Same email, two different problems.
+
+00:08:12.172 --> 00:08:14.241
+Now, how would you write this down?
+
+00:08:14.241 --> 00:08:19.383
+The final is closed book, and short answers like this usually carry two or three marks.
+
+00:08:20.133 --> 00:08:21.684
+I'd use three sentences.
+
+00:08:21.684 --> 00:08:24.527
+What it is, what causes it, and one example.
+
+00:08:25.277 --> 00:08:26.395
+So, for instance.
+
+00:08:26.395 --> 00:08:33.362
+Program-data dependence means that changing a file's structure forces changes in the programs that use it.
+
+00:08:33.362 --> 00:08:38.160
+It happens because each program contains its own description of the file.
+
+00:08:38.160 --> 00:08:45.587
+For example, widening a phone field from ten to twelve characters breaks every program that reads it by position.
+
+00:08:46.337 --> 00:08:47.689
+That's a full answer.
+
+00:08:47.689 --> 00:08:51.230
+Try the same thing with duplication before you move on.
+
+00:08:51.230 --> 00:08:53.547
+Say it out loud, if nobody's around.
+
+00:09:12.297 --> 00:09:19.316
+If you mentioned that the same fact is stored in more than one place, and that the copies can end up disagreeing, you've got it.
+
+00:09:21.566 --> 00:09:23.526
+Let me leave you with a thought.
+
+00:09:23.526 --> 00:09:25.914
+Both problems come from the same habit.
+
+00:09:25.914 --> 00:09:28.179
+Every program keeps things to itself.
+
+00:09:28.179 --> 00:09:31.486
+Its own files, and its own description of those files.
+
+00:09:32.236 --> 00:09:37.311
+So what if we took the description out of the programs, and put it in one shared place?
+
+00:09:37.311 --> 00:09:42.561
+Then a program could just ask for the phone number, by name, and not care where it's kept.
+
+00:09:43.311 --> 00:09:47.301
+Change the length to twelve, in one place, and nothing else has to know.
+
+00:09:48.051 --> 00:09:51.123
+And what if we also stored each fact once, and shared it?
+
+00:09:51.873 --> 00:09:57.853
+Those two moves, sharing the description and sharing the data, are really the whole idea of a database.
+
+00:09:57.853 --> 00:09:59.595
+That's where we're going next.
+
+00:10:01.845 --> 00:10:02.597
+Quick recap.
+
+00:10:02.597 --> 00:10:03.537
+Data are facts.
+
+00:10:03.537 --> 00:10:04.978
+Metadata describe them.
+
+00:10:04.978 --> 00:10:09.739
+Information tells somebody something, and knowledge is what they do with it.
+
+00:10:10.489 --> 00:10:17.002
+File processing gives each application its own files, and hides the layout inside each program.
+
+00:10:17.002 --> 00:10:20.430
+So layouts break programs, and copies drift apart.
+
+00:10:21.180 --> 00:10:26.036
+Below this video, there's a practice question about characters forty-one to fifty.
+
+00:10:26.036 --> 00:10:27.339
+Try it on paper first.
+
+00:10:27.339 --> 00:10:32.551
+If you can answer it, and say which problem it shows, you're ready for the next section.

@@ -1,0 +1,541 @@
+WEBVTT
+
+00:00:00.800 --> 00:00:02.385
+The tool library has grown.
+
+00:00:02.385 --> 00:00:04.029
+There are five branches now.
+
+00:00:04.029 --> 00:00:07.904
+There's a website for bookings, and a separate system for billing.
+
+00:00:08.804 --> 00:00:10.994
+And the director has a simple question.
+
+00:00:10.994 --> 00:00:12.623
+Are we busier than last year?
+
+00:00:13.523 --> 00:00:14.839
+Nobody can answer it.
+
+00:00:14.839 --> 00:00:17.157
+The desk system only knows about now.
+
+00:00:17.157 --> 00:00:21.920
+The website calls people by email, and billing calls them by account number.
+
+00:00:21.920 --> 00:00:26.557
+The answer's in there, somewhere, in three pieces that don't fit together.
+
+00:00:27.457 --> 00:00:31.660
+This video is about building a place where questions like that can be answered.
+
+00:00:34.060 --> 00:00:37.196
+First, notice that there are two different kinds of work here.
+
+00:00:38.096 --> 00:00:39.479
+The desk lends tools.
+
+00:00:39.479 --> 00:00:43.695
+Lots of little changes, all day, and each one has to be instant.
+
+00:00:43.695 --> 00:00:45.605
+That's an operational system.
+
+00:00:46.505 --> 00:00:48.320
+The director asks questions.
+
+00:00:48.320 --> 00:00:51.237
+Not many, but each one touches years of data.
+
+00:00:51.237 --> 00:00:53.247
+That's an informational system.
+
+00:00:54.147 --> 00:00:56.254
+Now imagine both on one database.
+
+00:00:56.254 --> 00:01:00.022
+The director's question starts reading five years of loans.
+
+00:01:00.022 --> 00:01:04.301
+And at the desk, there's a line of people, and nothing's happening.
+
+00:01:05.201 --> 00:01:06.695
+They need different designs.
+
+00:01:06.695 --> 00:01:08.401
+So we give them different homes.
+
+00:01:10.801 --> 00:01:12.423
+Which kind is each of these?
+
+00:01:27.323 --> 00:01:29.647
+The first and the third are operational.
+
+00:01:29.647 --> 00:01:32.494
+They're about what's happening now, for one tool.
+
+00:01:32.494 --> 00:01:34.122
+The second is informational.
+
+00:01:34.122 --> 00:01:36.795
+It looks back, and it looks across everything.
+
+00:01:37.695 --> 00:01:41.654
+The third one's a question, so it's tempting to call it informational.
+
+00:01:41.654 --> 00:01:44.312
+But what matters isn't whether it's a question.
+
+00:01:44.312 --> 00:01:47.423
+It's whether it's running the business, or studying it.
+
+00:01:49.823 --> 00:01:51.543
+So here's the definition.
+
+00:01:51.543 --> 00:02:00.212
+A data warehouse is a subject-oriented, integrated, time-variant, nonupdateable collection of data, used to support decisions.
+
+00:02:01.112 --> 00:02:03.584
+That's a mouthful, and you'll want to know it.
+
+00:02:03.584 --> 00:02:05.357
+So let's take one word at a time.
+
+00:02:06.257 --> 00:02:07.393
+Subject-oriented.
+
+00:02:07.393 --> 00:02:11.333
+It's organized around things like members, tools and loans.
+
+00:02:11.333 --> 00:02:14.940
+Not around whichever program happened to collect them.
+
+00:02:15.840 --> 00:02:16.573
+Integrated.
+
+00:02:16.573 --> 00:02:17.773
+Everything agrees.
+
+00:02:17.773 --> 00:02:19.373
+One way to write a date.
+
+00:02:19.373 --> 00:02:21.040
+One code for each branch.
+
+00:02:21.040 --> 00:02:21.707
+One Priya.
+
+00:02:22.607 --> 00:02:23.402
+Time-variant.
+
+00:02:23.402 --> 00:02:25.237
+Each fact has a time attached.
+
+00:02:25.237 --> 00:02:27.684
+So you can ask what was true last March.
+
+00:02:28.584 --> 00:02:29.636
+And nonupdateable.
+
+00:02:29.636 --> 00:02:31.449
+People don't go in and edit it.
+
+00:02:31.449 --> 00:02:34.664
+It's loaded from the other systems, and then it's read.
+
+00:02:35.564 --> 00:02:38.647
+Which one of those answers the director's question?
+
+00:02:38.647 --> 00:02:39.432
+Time-variant.
+
+00:02:39.432 --> 00:02:41.729
+Without history, there's no last year.
+
+00:02:44.129 --> 00:02:47.072
+Integrated is a short word for a lot of work.
+
+00:02:47.072 --> 00:02:47.922
+Look at this.
+
+00:02:47.922 --> 00:02:50.145
+It's the same person, three times.
+
+00:02:51.045 --> 00:02:52.314
+There are three keys.
+
+00:02:52.314 --> 00:02:54.065
+Three ways to write the name.
+
+00:02:54.065 --> 00:02:56.059
+Three ways to write the province.
+
+00:02:56.959 --> 00:02:59.404
+How would a computer know it's one person?
+
+00:02:59.404 --> 00:03:00.103
+It wouldn't.
+
+00:03:00.103 --> 00:03:05.343
+Somebody has to decide on the rules, and somebody has to handle the ones that don't match.
+
+00:03:06.243 --> 00:03:09.760
+That's where most of the effort goes in a warehouse project.
+
+00:03:09.760 --> 00:03:10.874
+Not in the reports.
+
+00:03:10.874 --> 00:03:12.749
+In getting the sources to agree.
+
+00:03:15.149 --> 00:03:18.992
+Now, a warehouse for the entire organization is a big job.
+
+00:03:18.992 --> 00:03:22.701
+So a department might say, can we just build one for us?
+
+00:03:23.601 --> 00:03:24.805
+That's a data mart.
+
+00:03:24.805 --> 00:03:27.718
+It's a data warehouse that's limited in scope.
+
+00:03:27.718 --> 00:03:29.681
+One department, or one subject.
+
+00:03:30.581 --> 00:03:36.721
+And if each department does its own, straight from the source systems, those are independent data marts.
+
+00:03:36.721 --> 00:03:38.669
+They're quick, and they're cheap.
+
+00:03:38.669 --> 00:03:39.968
+So what's the problem?
+
+00:03:54.868 --> 00:03:55.921
+They don't agree.
+
+00:03:55.921 --> 00:03:58.832
+Marketing counts a loan on the day it's booked.
+
+00:03:58.832 --> 00:04:01.248
+Finance counts it on the day it's paid.
+
+00:04:01.248 --> 00:04:03.168
+Both reports say, loans in May.
+
+00:04:03.168 --> 00:04:05.151
+And they have different numbers.
+
+00:04:06.051 --> 00:04:07.489
+So now there's a meeting.
+
+00:04:07.489 --> 00:04:10.595
+Not about what to do, but about whose number is right.
+
+00:04:11.495 --> 00:04:14.589
+Also, everybody has done the cleaning separately.
+
+00:04:14.589 --> 00:04:16.295
+The same work, three times.
+
+00:04:18.695 --> 00:04:21.317
+The better way is to clean everything once.
+
+00:04:21.317 --> 00:04:23.695
+You load one enterprise data warehouse.
+
+00:04:23.695 --> 00:04:26.865
+And then each department's mart is filled from that.
+
+00:04:27.765 --> 00:04:29.577
+Those are dependent data marts.
+
+00:04:29.577 --> 00:04:31.271
+They depend on the warehouse.
+
+00:04:31.271 --> 00:04:34.251
+And since they all come from one place, they agree.
+
+00:04:35.151 --> 00:04:37.554
+The word dependent sounds like a weakness.
+
+00:04:37.554 --> 00:04:38.927
+Here, it's the good one.
+
+00:04:39.827 --> 00:04:41.257
+There's a third option.
+
+00:04:41.257 --> 00:04:45.114
+With a powerful enough system, you don't copy anything at all.
+
+00:04:45.114 --> 00:04:47.726
+Each mart is only a view of the warehouse.
+
+00:04:47.726 --> 00:04:49.405
+That's a logical data mart.
+
+00:04:50.305 --> 00:04:57.771
+And if the warehouse is fed continuously, minutes or seconds behind the business, it's called a real-time data warehouse.
+
+00:04:57.771 --> 00:05:00.362
+Then it can do more than answer questions.
+
+00:05:00.362 --> 00:05:05.175
+It could notice that a branch is running out of saws, and tell somebody today.
+
+00:05:07.575 --> 00:05:09.876
+Let's see how the data move through all this.
+
+00:05:09.876 --> 00:05:11.052
+There are three layers.
+
+00:05:11.952 --> 00:05:14.373
+At the bottom, there's operational data.
+
+00:05:14.373 --> 00:05:16.248
+The desk, the website, billing.
+
+00:05:16.248 --> 00:05:18.245
+Each one's right, in its own way.
+
+00:05:19.145 --> 00:05:21.912
+Then they're extracted, cleaned, and matched.
+
+00:05:21.912 --> 00:05:24.802
+And in the warehouse, you have reconciled data.
+
+00:05:24.802 --> 00:05:25.663
+It's detailed.
+
+00:05:25.663 --> 00:05:26.462
+It's current.
+
+00:05:26.462 --> 00:05:30.089
+And it's meant to be the one version that everybody trusts.
+
+00:05:30.989 --> 00:05:35.006
+Then for the director, we pick out what matters, and add it up.
+
+00:05:35.006 --> 00:05:36.727
+Loans, by branch, by month.
+
+00:05:36.727 --> 00:05:38.002
+That's derived data.
+
+00:05:38.002 --> 00:05:41.955
+It lives in a data mart, and it's shaped for one kind of user.
+
+00:05:42.855 --> 00:05:44.965
+And there's metadata all the way up.
+
+00:05:44.965 --> 00:05:48.425
+So when a number looks strange, you can trace it back down.
+
+00:05:48.425 --> 00:05:50.125
+Which table did it come from?
+
+00:05:50.125 --> 00:05:51.943
+What was done to it on the way?
+
+00:05:52.843 --> 00:05:54.941
+Operational, reconciled, derived.
+
+00:05:54.941 --> 00:05:59.328
+If you can say what happens between each pair, you know this diagram.
+
+00:06:01.728 --> 00:06:03.181
+One small distinction.
+
+00:06:03.181 --> 00:06:05.557
+Status data tell you how things are.
+
+00:06:05.557 --> 00:06:06.548
+The saw is out.
+
+00:06:06.548 --> 00:06:08.793
+Event data tell you what happened.
+
+00:06:08.793 --> 00:06:10.773
+It was lent, on May the third.
+
+00:06:11.673 --> 00:06:13.646
+Events cause changes in status.
+
+00:06:13.646 --> 00:06:18.991
+A warehouse usually keeps both, but the events are what let you rebuild the history.
+
+00:06:21.391 --> 00:06:23.318
+And that leads to the last idea.
+
+00:06:23.318 --> 00:06:25.487
+What do you do when a value changes?
+
+00:06:26.387 --> 00:06:27.430
+Here's tool one.
+
+00:06:27.430 --> 00:06:31.017
+It cost six dollars, and in March, it went up to seven.
+
+00:06:31.017 --> 00:06:33.690
+On the left, we wrote seven over the six.
+
+00:06:33.690 --> 00:06:35.581
+On the right, we added a row.
+
+00:06:36.481 --> 00:06:39.417
+Then another tool came, and it was removed again.
+
+00:06:39.417 --> 00:06:42.412
+On the left, there's no sign that it ever existed.
+
+00:06:43.312 --> 00:06:45.405
+The left one is transient data.
+
+00:06:45.405 --> 00:06:47.497
+Changes replace what was there.
+
+00:06:47.497 --> 00:06:50.197
+That's normal for an operational system.
+
+00:06:50.197 --> 00:06:52.357
+The desk only needs today's fee.
+
+00:06:53.257 --> 00:06:55.278
+The right one is periodic data.
+
+00:06:55.278 --> 00:06:57.494
+Nothing's ever changed or removed.
+
+00:06:57.494 --> 00:07:00.361
+Each row has a date, and says what happened.
+
+00:07:01.261 --> 00:07:03.117
+So which one belongs in a warehouse?
+
+00:07:14.017 --> 00:07:14.630
+Periodic.
+
+00:07:14.630 --> 00:07:20.823
+A warehouse is time-variant and nonupdateable, and that's precisely what periodic data are.
+
+00:07:21.723 --> 00:07:23.333
+What was tool two's fee in May?
+
+00:07:23.333 --> 00:07:25.100
+The one on the right can tell you.
+
+00:07:25.100 --> 00:07:28.165
+The one on the left doesn't know what you're talking about.
+
+00:07:30.565 --> 00:07:32.185
+Let's check the three layers.
+
+00:07:32.185 --> 00:07:34.363
+Which one does each of these belong to?
+
+00:07:53.263 --> 00:07:56.210
+Every loan, cleaned and matched, is reconciled.
+
+00:07:56.210 --> 00:07:58.216
+It's detailed, and it's trusted.
+
+00:07:58.216 --> 00:08:00.473
+So it's in the enterprise warehouse.
+
+00:08:01.373 --> 00:08:03.386
+Total fees by month is derived.
+
+00:08:03.386 --> 00:08:07.542
+Somebody has selected it and added it up for one person's needs.
+
+00:08:07.542 --> 00:08:08.776
+That's a data mart.
+
+00:08:09.676 --> 00:08:11.801
+And today's bookings are operational.
+
+00:08:11.801 --> 00:08:13.122
+They're still changing.
+
+00:08:13.122 --> 00:08:14.903
+They haven't gone anywhere yet.
+
+00:08:15.803 --> 00:08:17.344
+Here's a clue you can use.
+
+00:08:17.344 --> 00:08:20.131
+If it's detailed and messy, it's at the bottom.
+
+00:08:20.131 --> 00:08:22.917
+If it's detailed and clean, it's in the middle.
+
+00:08:22.917 --> 00:08:25.467
+And if it's been added up, it's at the top.
+
+00:08:27.867 --> 00:08:31.622
+Here's a question you could get from a manager, or on an exam.
+
+00:08:31.622 --> 00:08:34.833
+Why can't we just run our reports on the live system?
+
+00:08:34.833 --> 00:08:36.165
+Give two good reasons.
+
+00:09:05.065 --> 00:09:06.871
+I'd say, first, performance.
+
+00:09:06.871 --> 00:09:10.804
+Big questions slow down the people who are serving customers.
+
+00:09:11.704 --> 00:09:13.474
+Second, the data aren't ready.
+
+00:09:13.474 --> 00:09:17.487
+They're spread over several systems, with different names and codes.
+
+00:09:17.487 --> 00:09:20.261
+They mostly hold the present, and not the past.
+
+00:09:20.261 --> 00:09:23.565
+So even if it were fast, it couldn't give a good answer.
+
+00:09:24.465 --> 00:09:28.218
+You might also say that the tables were designed for updating.
+
+00:09:28.218 --> 00:09:32.636
+They're highly normalized, which means a lot of joins for every question.
+
+00:09:33.536 --> 00:09:36.459
+Any two of those, with a reason, is a solid answer.
+
+00:09:38.859 --> 00:09:40.635
+So, are we busier than last year?
+
+00:09:40.635 --> 00:09:42.251
+Now there's somewhere to look.
+
+00:09:43.151 --> 00:09:45.043
+We separate the two kinds of work.
+
+00:09:45.043 --> 00:09:48.717
+We bring the data together, clean them once, and keep the history.
+
+00:09:48.717 --> 00:09:51.556
+And then each group gets a version that suits them.
+
+00:09:52.456 --> 00:09:58.771
+Before the quiz, write out the four words of the definition, and one example of each from the tool library.
+
+00:09:59.671 --> 00:10:01.902
+We've still got two questions, though.
+
+00:10:01.902 --> 00:10:04.485
+How do you design the tables in a data mart?
+
+00:10:04.485 --> 00:10:06.305
+And how do you get the data in?
+
+00:10:06.305 --> 00:10:07.009
+That's next.

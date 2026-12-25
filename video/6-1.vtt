@@ -1,0 +1,523 @@
+WEBVTT
+
+00:00:00.800 --> 00:00:04.643
+Here's a question that a perfect E-R diagram can't answer.
+
+00:00:04.643 --> 00:00:06.432
+Why is this report so slow?
+
+00:00:07.332 --> 00:00:08.525
+The design's right.
+
+00:00:08.525 --> 00:00:10.785
+The tables are in third normal form.
+
+00:00:10.785 --> 00:00:12.857
+And it still takes forty seconds.
+
+00:00:13.757 --> 00:00:17.459
+That's because everything up to now was about what the data mean.
+
+00:00:17.459 --> 00:00:21.331
+In this section, it's about where they sit, and how you get to them.
+
+00:00:23.731 --> 00:00:26.915
+Logical design doesn't care which product you use.
+
+00:00:26.915 --> 00:00:28.252
+Physical design does.
+
+00:00:28.252 --> 00:00:32.392
+It's the first time that PostgreSQL or Oracle makes a difference.
+
+00:00:33.292 --> 00:00:35.972
+And you can't do it from the diagram alone.
+
+00:00:35.972 --> 00:00:37.031
+You need numbers.
+
+00:00:37.031 --> 00:00:37.903
+How many rows?
+
+00:00:37.903 --> 00:00:40.458
+Which questions get asked, and how often?
+
+00:00:40.458 --> 00:00:42.764
+How quickly do people need an answer?
+
+00:00:45.164 --> 00:00:46.799
+Let's do a quick estimate.
+
+00:00:46.799 --> 00:00:51.140
+Twelve hundred loans a month, two items on each, kept for five years.
+
+00:00:51.140 --> 00:00:53.719
+How many rows are in the loan item table?
+
+00:01:12.619 --> 00:01:14.432
+Five years is sixty months.
+
+00:01:14.432 --> 00:01:18.260
+Sixty times twelve hundred is seventy-two thousand loans.
+
+00:01:18.260 --> 00:01:22.155
+Two items each, so a hundred and forty-four thousand rows.
+
+00:01:23.055 --> 00:01:24.733
+It doesn't have to be exact.
+
+00:01:24.733 --> 00:01:29.170
+What you want to know is whether it's thousands, or millions, or billions.
+
+00:01:29.170 --> 00:01:31.268
+Those call for different decisions.
+
+00:01:32.168 --> 00:01:33.144
+And then usage.
+
+00:01:33.144 --> 00:01:37.309
+The desk looks up one member's loans, hundreds of times an hour.
+
+00:01:37.309 --> 00:01:40.043
+The manager scans everything, once a year.
+
+00:01:40.043 --> 00:01:41.865
+Which one do you design for?
+
+00:01:41.865 --> 00:01:42.451
+The desk.
+
+00:01:44.851 --> 00:01:45.804
+Now the fields.
+
+00:01:45.804 --> 00:01:50.632
+A good type can hold every value you'll need, and makes bad ones impossible.
+
+00:01:51.532 --> 00:01:52.875
+What about a phone number?
+
+00:01:52.875 --> 00:01:53.702
+It's all digits.
+
+00:01:53.702 --> 00:01:54.839
+Should it be a number?
+
+00:02:05.739 --> 00:02:05.925
+No.
+
+00:02:05.925 --> 00:02:08.099
+You'll never add two phone numbers.
+
+00:02:08.099 --> 00:02:12.198
+And if it starts with a zero, a number type would throw that away.
+
+00:02:12.198 --> 00:02:12.757
+Use text.
+
+00:02:13.657 --> 00:02:18.641
+Money, on the other hand, should be an exact decimal, not a floating point number.
+
+00:02:18.641 --> 00:02:23.139
+Floating point is fine for physics, but it can lose a cent here and there.
+
+00:02:23.139 --> 00:02:24.537
+And accountants notice.
+
+00:02:25.437 --> 00:02:27.980
+The database can also police each field.
+
+00:02:27.980 --> 00:02:28.997
+A default value.
+
+00:02:28.997 --> 00:02:30.968
+A range that it has to fall in.
+
+00:02:30.968 --> 00:02:32.430
+Whether it may be null.
+
+00:02:32.430 --> 00:02:35.100
+And whether it has to match another table.
+
+00:02:35.100 --> 00:02:38.088
+You've already written all of those, in Unit 4.
+
+00:02:40.488 --> 00:02:43.328
+Sooner or later, though, something's missing.
+
+00:02:43.328 --> 00:02:45.664
+A return date that nobody wrote down.
+
+00:02:45.664 --> 00:02:46.611
+What do you do?
+
+00:02:47.511 --> 00:02:50.025
+You could have prevented it, with NOT NULL.
+
+00:02:50.025 --> 00:02:51.662
+But that isn't always right.
+
+00:02:51.662 --> 00:02:55.169
+A tool that's still out has no return date, and that's fine.
+
+00:02:56.069 --> 00:02:57.768
+You could fill in an estimate.
+
+00:02:57.768 --> 00:03:00.827
+If you do, mark it, so that nobody thinks it's a fact.
+
+00:03:01.727 --> 00:03:02.836
+You could track it.
+
+00:03:02.836 --> 00:03:07.743
+Run a report each week of loans with something missing, and have somebody follow up.
+
+00:03:08.643 --> 00:03:11.339
+And before any of that, ask if it even matters.
+
+00:03:11.339 --> 00:03:15.299
+If the answer doesn't change your decision, don't spend a week on it.
+
+00:03:17.699 --> 00:03:20.344
+And now for something that may feel wrong.
+
+00:03:20.344 --> 00:03:23.115
+You spent all of Unit 3 taking tables apart.
+
+00:03:23.115 --> 00:03:25.571
+Sometimes, you put a few back together.
+
+00:03:26.471 --> 00:03:28.368
+It's called denormalization.
+
+00:03:28.368 --> 00:03:29.724
+The reason is joins.
+
+00:03:29.724 --> 00:03:37.585
+If a screen is used all day, and each time it joins four tables, it might be worth storing one of those facts twice.
+
+00:03:38.485 --> 00:03:40.824
+There are three common places to do it.
+
+00:03:40.824 --> 00:03:45.141
+A one to one, like a member and their locker, could simply be one table.
+
+00:03:46.041 --> 00:03:51.396
+In a many-to-many, you might copy the tool's name into loan item, so there's one less join.
+
+00:03:52.296 --> 00:03:55.865
+And small reference tables, like a category and its description.
+
+00:03:55.865 --> 00:03:58.653
+You could store the description right in the tool.
+
+00:03:59.553 --> 00:04:00.596
+What's the price?
+
+00:04:00.596 --> 00:04:02.192
+You know this one already.
+
+00:04:02.192 --> 00:04:05.198
+Update a name in one place, and forget the other.
+
+00:04:05.198 --> 00:04:07.468
+Every anomaly from Unit 3 comes back.
+
+00:04:08.368 --> 00:04:09.349
+So do it last.
+
+00:04:09.349 --> 00:04:10.331
+Measure first.
+
+00:04:10.331 --> 00:04:11.592
+Then try an index.
+
+00:04:11.592 --> 00:04:15.728
+And only then, denormalize, on purpose, and write down why.
+
+00:04:18.128 --> 00:04:19.819
+Partitioning is different.
+
+00:04:19.819 --> 00:04:21.444
+You don't add redundancy.
+
+00:04:21.444 --> 00:04:23.525
+You cut a big table into pieces.
+
+00:04:24.425 --> 00:04:25.887
+Here it's cut by rows.
+
+00:04:25.887 --> 00:04:28.012
+Each year goes in its own piece.
+
+00:04:28.012 --> 00:04:30.072
+That's horizontal partitioning.
+
+00:04:30.072 --> 00:04:36.249
+If somebody asks about twenty twenty-six, the database opens one piece, and ignores the rest.
+
+00:04:36.249 --> 00:04:38.441
+And you can archive the old ones.
+
+00:04:39.341 --> 00:04:41.176
+And here it's cut by columns.
+
+00:04:41.176 --> 00:04:44.466
+The long notes have moved into a table of their own.
+
+00:04:44.466 --> 00:04:46.300
+That's vertical partitioning.
+
+00:04:46.300 --> 00:04:50.349
+Most queries never needed the notes, so now they read much less.
+
+00:04:51.249 --> 00:04:52.973
+Look at what's in both pieces.
+
+00:04:52.973 --> 00:04:53.433
+The key.
+
+00:04:53.433 --> 00:04:56.305
+Without that, you couldn't put them back together.
+
+00:04:57.205 --> 00:04:59.935
+If you mix the names up, think of the cut.
+
+00:04:59.935 --> 00:05:02.015
+A horizontal cut separates rows.
+
+00:05:02.015 --> 00:05:04.160
+A vertical cut separates columns.
+
+00:05:06.560 --> 00:05:08.864
+So how are the rows arranged, on the disk?
+
+00:05:08.864 --> 00:05:10.400
+There are four ways to know.
+
+00:05:11.300 --> 00:05:12.611
+A heap has no order.
+
+00:05:12.611 --> 00:05:14.906
+New rows go wherever there's space.
+
+00:05:14.906 --> 00:05:17.593
+It's quick to add to, and slow to search.
+
+00:05:18.493 --> 00:05:20.550
+Sequential means sorted by the key.
+
+00:05:20.550 --> 00:05:23.076
+It's great for reading everything in order.
+
+00:05:23.076 --> 00:05:25.427
+But adding one in the middle is painful.
+
+00:05:26.327 --> 00:05:26.803
+Indexed.
+
+00:05:26.803 --> 00:05:30.550
+The rows can be anywhere, and a separate index tells you where.
+
+00:05:30.550 --> 00:05:32.513
+Think of the index in a textbook.
+
+00:05:33.413 --> 00:05:34.068
+And hashed.
+
+00:05:34.068 --> 00:05:37.696
+You put the key through a formula, and out comes the address.
+
+00:05:37.696 --> 00:05:38.470
+No searching.
+
+00:05:38.470 --> 00:05:39.600
+You go right to it.
+
+00:05:42.000 --> 00:05:44.069
+Which arrangement suits each of these?
+
+00:06:08.969 --> 00:06:11.761
+For one exact key, hashing is hard to beat.
+
+00:06:11.761 --> 00:06:13.513
+An index is nearly as good.
+
+00:06:14.413 --> 00:06:16.771
+For a range of dates, you want an index.
+
+00:06:16.771 --> 00:06:20.131
+Hashing is hopeless here, because it scatters neighbours.
+
+00:06:20.131 --> 00:06:23.373
+March the first and March the second could be anywhere.
+
+00:06:24.273 --> 00:06:28.360
+And if you're loading everything, and reading it all once, a heap is fine.
+
+00:06:28.360 --> 00:06:30.183
+Any order would be wasted effort.
+
+00:06:31.083 --> 00:06:35.227
+That's the real difference to remember between hashed and indexed.
+
+00:06:35.227 --> 00:06:37.801
+Hashing is for exact matches, on one key.
+
+00:06:37.801 --> 00:06:42.133
+Indexes can do ranges, and sorting, and you can have several of them.
+
+00:06:43.033 --> 00:06:43.912
+One more word.
+
+00:06:43.912 --> 00:06:44.602
+Clustering.
+
+00:06:44.602 --> 00:06:51.441
+If you always read a loan with its items, store them side by side, even though they're from different tables.
+
+00:06:51.441 --> 00:06:53.700
+Then one trip to the disk gets both.
+
+00:06:56.100 --> 00:06:58.302
+OK, this is the one you'll use the most.
+
+00:06:58.302 --> 00:06:59.513
+What should you index?
+
+00:07:00.413 --> 00:07:02.105
+Large tables, first of all.
+
+00:07:02.105 --> 00:07:04.360
+A small one is quicker to just read.
+
+00:07:05.260 --> 00:07:08.905
+Then primary keys, which usually get one by themselves.
+
+00:07:08.905 --> 00:07:10.893
+Foreign keys that you join on.
+
+00:07:10.893 --> 00:07:15.201
+And anything that's often in a WHERE, an ORDER BY, or a GROUP BY.
+
+00:07:16.101 --> 00:07:18.875
+And there should be plenty of different values.
+
+00:07:18.875 --> 00:07:21.648
+An index on yes or no doesn't narrow much down.
+
+00:07:22.548 --> 00:07:24.233
+So why not index everything?
+
+00:07:35.133 --> 00:07:38.152
+Because somebody has to keep them up to date.
+
+00:07:38.152 --> 00:07:42.580
+Each time you insert a row, every index on that table changes too.
+
+00:07:42.580 --> 00:07:45.800
+Five indexes, and one insert becomes six writes.
+
+00:07:46.700 --> 00:07:50.050
+So indexes make reading faster, and writing slower.
+
+00:07:50.050 --> 00:07:53.335
+Whenever you justify one, name the query it's for.
+
+00:07:55.735 --> 00:07:56.691
+Let's try that.
+
+00:07:56.691 --> 00:07:59.369
+Here's a query, and both tables are large.
+
+00:07:59.369 --> 00:08:01.281
+Which columns would you index?
+
+00:08:26.181 --> 00:08:29.692
+City, in member, because the WHERE clause filters on it.
+
+00:08:29.692 --> 00:08:33.767
+Member ID in loan, because it's a foreign key, and we join on it.
+
+00:08:33.767 --> 00:08:37.403
+The one in member is a primary key, so it already has one.
+
+00:08:38.303 --> 00:08:39.931
+And loan date is a maybe.
+
+00:08:39.931 --> 00:08:41.298
+It's in the ORDER BY.
+
+00:08:41.298 --> 00:08:45.727
+But if only a few rows are left by then, sorting them costs nothing.
+
+00:08:46.627 --> 00:08:49.619
+See how each answer points to a line in the query?
+
+00:08:49.619 --> 00:08:53.091
+That's what makes it a justification, and not just a list.
+
+00:08:55.491 --> 00:08:59.465
+And for the really large queries, there's another way to go faster.
+
+00:08:59.465 --> 00:09:00.355
+Split the work.
+
+00:09:01.255 --> 00:09:07.844
+If you have to read a hundred million rows, and you have four processors, let each one read a quarter.
+
+00:09:07.844 --> 00:09:09.459
+Then combine the results.
+
+00:09:09.459 --> 00:09:11.203
+That's parallel processing.
+
+00:09:11.203 --> 00:09:13.852
+It helps with long scans and big reports.
+
+00:09:13.852 --> 00:09:17.276
+It does nothing for a query that was already instant.
+
+00:09:18.176 --> 00:09:20.639
+You don't normally arrange that yourself.
+
+00:09:20.639 --> 00:09:22.321
+The query optimizer decides.
+
+00:09:22.321 --> 00:09:27.728
+It looks at your query, it looks at the statistics about your tables, and it picks a plan.
+
+00:09:27.728 --> 00:09:31.573
+If you put EXPLAIN in front of a query, it'll show you the plan.
+
+00:09:32.473 --> 00:09:35.358
+That's how you find out if your index is being used.
+
+00:09:35.358 --> 00:09:39.129
+Sometimes it isn't, and that's worth knowing before you add another.
+
+00:09:41.529 --> 00:09:44.199
+So physical design is a set of trades.
+
+00:09:44.199 --> 00:09:45.323
+Space for speed.
+
+00:09:45.323 --> 00:09:47.500
+Slower writes for faster reads.
+
+00:09:47.500 --> 00:09:50.169
+A bit of redundancy for one less join.
+
+00:09:51.069 --> 00:09:52.804
+And there's no perfect answer.
+
+00:09:52.804 --> 00:09:56.275
+There's only one that suits the questions people really ask.
+
+00:09:57.175 --> 00:10:02.359
+Below this, you can race a full scan against an index, and there are three short drills.
+
+00:10:03.259 --> 00:10:05.499
+Next, we'll look after what we've built.
+
+00:10:05.499 --> 00:10:08.635
+Who's allowed in, and what do you do when the disk dies?

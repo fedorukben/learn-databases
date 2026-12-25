@@ -1,0 +1,619 @@
+WEBVTT
+
+00:00:00.800 --> 00:00:06.247
+Last time, we found a table that was doing two jobs, and it caused three kinds of trouble.
+
+00:00:06.247 --> 00:00:08.608
+You could probably fix that one by eye.
+
+00:00:09.358 --> 00:00:13.618
+But what about a table with twelve columns, and rules you've only just read?
+
+00:00:13.618 --> 00:00:14.627
+You need a method.
+
+00:00:15.377 --> 00:00:17.189
+That method is normalization.
+
+00:00:17.189 --> 00:00:23.125
+And if you like math, you're in luck, because this is the most mathematical part of the course.
+
+00:00:23.125 --> 00:00:28.561
+It's also a favourite on exams, so we'll go slowly, and finish with a complete problem.
+
+00:00:30.811 --> 00:00:33.266
+Everything here is built on one idea.
+
+00:00:33.266 --> 00:00:37.579
+If I tell you the tool ID, how many different fees could it have?
+
+00:00:37.579 --> 00:00:38.177
+Just one.
+
+00:00:38.177 --> 00:00:40.433
+So the tool ID determines the fee.
+
+00:00:41.183 --> 00:00:45.035
+We write it with an arrow, and we call it a functional dependency.
+
+00:00:45.035 --> 00:00:47.369
+The left side is called the determinant.
+
+00:00:48.119 --> 00:00:51.127
+And it really is a function, in the math sense.
+
+00:00:51.127 --> 00:00:53.431
+Each input gives exactly one output.
+
+00:00:54.181 --> 00:00:56.240
+It doesn't have to work backwards.
+
+00:00:56.240 --> 00:01:00.296
+If I tell you the fee is six dollars, could you tell me which tool?
+
+00:01:00.296 --> 00:01:00.901
+Maybe not.
+
+00:01:00.901 --> 00:01:03.141
+Several tools might cost six dollars.
+
+00:01:05.391 --> 00:01:06.769
+Look at these three rows.
+
+00:01:06.769 --> 00:01:08.698
+Does the city determine the member?
+
+00:01:18.448 --> 00:01:20.532
+In these rows, it looks like it.
+
+00:01:20.532 --> 00:01:22.225
+Every city has one member.
+
+00:01:22.225 --> 00:01:24.049
+But of course it isn't true.
+
+00:01:24.049 --> 00:01:27.109
+Another person from Oshawa could join tomorrow.
+
+00:01:27.859 --> 00:01:30.203
+So here's a really important point.
+
+00:01:30.203 --> 00:01:33.283
+You can't prove a dependency from sample data.
+
+00:01:33.283 --> 00:01:35.091
+Data can only disprove one.
+
+00:01:35.841 --> 00:01:38.732
+Dependencies come from the rules of the business.
+
+00:01:38.732 --> 00:01:41.740
+When a problem gives you a list of them, use those.
+
+00:01:41.740 --> 00:01:44.631
+Don't add ones you think you can see in the rows.
+
+00:01:46.881 --> 00:01:47.561
+Next, keys.
+
+00:01:47.561 --> 00:01:51.088
+A candidate key is a set of columns that does two things.
+
+00:01:51.088 --> 00:01:53.748
+It determines everything else in the table.
+
+00:01:53.748 --> 00:01:56.161
+And you can't leave any part of it out.
+
+00:01:56.911 --> 00:01:57.837
+How do you check?
+
+00:01:57.837 --> 00:01:59.744
+You use something called a closure.
+
+00:01:59.744 --> 00:02:04.975
+You begin with what you have, and keep adding whatever it determines, until nothing new appears.
+
+00:02:07.225 --> 00:02:08.034
+Let's do one.
+
+00:02:08.034 --> 00:02:10.025
+The dependencies are at the top.
+
+00:02:10.025 --> 00:02:12.451
+And I'm starting with just the loan ID.
+
+00:02:13.201 --> 00:02:15.942
+Loan ID gives me the member ID and the date.
+
+00:02:15.942 --> 00:02:21.735
+And now that I have the member ID, I can use the next rule, which gives me the member's name.
+
+00:02:22.485 --> 00:02:23.446
+Then it stops.
+
+00:02:23.446 --> 00:02:26.467
+I've no way to get to the tool, or the days.
+
+00:02:26.467 --> 00:02:28.458
+So loan ID alone isn't a key.
+
+00:02:29.208 --> 00:02:30.798
+Now I'll add the tool ID.
+
+00:02:30.798 --> 00:02:33.470
+That gives me the tool's name and its fee.
+
+00:02:33.470 --> 00:02:36.141
+And since I now have both, I get the days.
+
+00:02:36.891 --> 00:02:38.113
+That's everything.
+
+00:02:38.113 --> 00:02:41.779
+And neither one was enough alone, so nothing's wasted.
+
+00:02:41.779 --> 00:02:45.105
+Loan ID and tool ID together are a candidate key.
+
+00:02:45.855 --> 00:02:48.398
+Here's a shortcut that saves a lot of time.
+
+00:02:48.398 --> 00:02:51.948
+Look for columns that never appear on the right of an arrow.
+
+00:02:51.948 --> 00:02:55.497
+Nothing can give them to you, so they have to be in the key.
+
+00:02:56.247 --> 00:02:58.283
+Here, that's loan ID and tool ID.
+
+00:02:58.283 --> 00:03:01.367
+You'd have found the answer in about five seconds.
+
+00:03:03.617 --> 00:03:05.843
+What's the candidate key for this one?
+
+00:03:05.843 --> 00:03:06.839
+Use the shortcut.
+
+00:03:19.589 --> 00:03:21.755
+A and C never appear on the right.
+
+00:03:21.755 --> 00:03:23.475
+So they're both in the key.
+
+00:03:23.475 --> 00:03:26.596
+Start with A and C, and you get B, and you get D.
+
+00:03:26.596 --> 00:03:27.743
+That's everything.
+
+00:03:27.743 --> 00:03:28.762
+The key is A, C.
+
+00:03:31.012 --> 00:03:33.267
+OK, now let's normalize something.
+
+00:03:33.267 --> 00:03:36.451
+This is a loan slip, copied straight from paper.
+
+00:03:36.451 --> 00:03:38.308
+Each loan lists a few tools.
+
+00:03:39.058 --> 00:03:39.989
+See the blanks?
+
+00:03:39.989 --> 00:03:41.542
+They mean, same as above.
+
+00:03:41.542 --> 00:03:43.094
+That's a repeating group.
+
+00:03:43.094 --> 00:03:45.330
+The second row makes no sense alone.
+
+00:03:46.080 --> 00:03:49.054
+For first normal form, there are two jobs.
+
+00:03:49.054 --> 00:03:52.523
+Fill in every cell, so each row stands by itself.
+
+00:03:52.523 --> 00:03:54.293
+And choose a primary key.
+
+00:03:54.293 --> 00:03:55.992
+We just worked that out.
+
+00:03:55.992 --> 00:03:57.408
+Loan ID and tool ID.
+
+00:03:58.158 --> 00:04:00.129
+So we're in first normal form.
+
+00:04:00.129 --> 00:04:01.640
+It's a proper relation.
+
+00:04:01.640 --> 00:04:03.611
+But look how much is repeated.
+
+00:04:03.611 --> 00:04:04.925
+Priya, Priya, Priya.
+
+00:04:04.925 --> 00:04:07.225
+We haven't fixed the anomalies yet.
+
+00:04:09.475 --> 00:04:11.993
+Now we ask one question about each column.
+
+00:04:11.993 --> 00:04:13.912
+Does it depend on the whole key?
+
+00:04:14.662 --> 00:04:15.241
+The date.
+
+00:04:15.241 --> 00:04:18.326
+Do I need to know the tool to tell you the date?
+
+00:04:18.326 --> 00:04:18.519
+No.
+
+00:04:18.519 --> 00:04:19.933
+The loan ID is enough.
+
+00:04:19.933 --> 00:04:22.441
+So the date depends on part of the key.
+
+00:04:22.441 --> 00:04:24.241
+That's a partial dependency.
+
+00:04:24.991 --> 00:04:26.521
+The tool's name and fee?
+
+00:04:26.521 --> 00:04:28.562
+I don't need the loan for those.
+
+00:04:28.562 --> 00:04:29.965
+The tool ID is enough.
+
+00:04:29.965 --> 00:04:30.857
+Partial again.
+
+00:04:31.607 --> 00:04:32.169
+And days?
+
+00:04:32.169 --> 00:04:33.542
+For that, I need both.
+
+00:04:33.542 --> 00:04:34.540
+That one's full.
+
+00:04:34.540 --> 00:04:37.410
+It's the only column that really belongs here.
+
+00:04:38.160 --> 00:04:41.482
+Second normal form means no partial dependencies.
+
+00:04:41.482 --> 00:04:44.261
+So each one moves out into its own table.
+
+00:04:45.011 --> 00:04:46.790
+Here's exactly how to do it.
+
+00:04:46.790 --> 00:04:49.838
+Take the columns that depend on part of the key.
+
+00:04:49.838 --> 00:04:53.648
+Put them in a new table, together with that part of the key.
+
+00:04:53.648 --> 00:04:56.061
+That part becomes the new table's key.
+
+00:04:56.061 --> 00:04:58.729
+And leave a copy behind, as a foreign key.
+
+00:04:59.479 --> 00:05:00.683
+Three tables now.
+
+00:05:00.683 --> 00:05:02.526
+Loan, loan item, and tool.
+
+00:05:02.526 --> 00:05:05.644
+The circular saw's fee is written down once.
+
+00:05:06.394 --> 00:05:07.373
+One quick note.
+
+00:05:07.373 --> 00:05:10.636
+If the key is only one column, there are no parts.
+
+00:05:10.636 --> 00:05:14.159
+So a table like that is in second normal form already.
+
+00:05:16.409 --> 00:05:17.805
+Look at the loan table.
+
+00:05:17.805 --> 00:05:18.716
+Is it finished?
+
+00:05:18.716 --> 00:05:20.719
+Priya's name still appears twice.
+
+00:05:21.469 --> 00:05:22.700
+The key is loan ID.
+
+00:05:22.700 --> 00:05:25.291
+And the loan ID does determine the name.
+
+00:05:25.291 --> 00:05:25.810
+But how?
+
+00:05:25.810 --> 00:05:30.021
+It gives you the member ID, and the member ID gives you the name.
+
+00:05:30.021 --> 00:05:33.714
+It goes through something in the middle that isn't a key.
+
+00:05:34.464 --> 00:05:36.302
+That's a transitive dependency.
+
+00:05:36.302 --> 00:05:41.696
+A column that isn't part of the key, determining another column that isn't part of the key.
+
+00:05:42.446 --> 00:05:45.917
+Third normal form means there are none of those.
+
+00:05:45.917 --> 00:05:47.364
+Same move as before.
+
+00:05:47.364 --> 00:05:51.414
+The name goes to a new table, with member ID as the key.
+
+00:05:51.414 --> 00:05:53.945
+And member ID stays behind in loan.
+
+00:05:54.695 --> 00:05:55.686
+So four tables.
+
+00:05:55.686 --> 00:05:58.132
+And I'd like you to notice something.
+
+00:05:58.132 --> 00:06:00.114
+Member, loan, loan item, tool.
+
+00:06:00.114 --> 00:06:02.097
+That's what we drew in Unit 2.
+
+00:06:02.847 --> 00:06:08.222
+A good diagram, mapped properly, usually lands in third normal form by itself.
+
+00:06:08.222 --> 00:06:13.941
+Normalization is how you check, or how you rescue a table that never had a diagram.
+
+00:06:16.191 --> 00:06:18.293
+There's an old line that sums it up.
+
+00:06:18.293 --> 00:06:22.847
+Every column should depend on the key, the whole key, and nothing but the key.
+
+00:06:23.597 --> 00:06:25.415
+The key is first normal form.
+
+00:06:25.415 --> 00:06:26.920
+The whole key is second.
+
+00:06:26.920 --> 00:06:28.738
+Nothing but the key is third.
+
+00:06:29.488 --> 00:06:32.232
+And above that is Boyce-Codd normal form.
+
+00:06:32.232 --> 00:06:35.178
+Every determinant has to be a candidate key.
+
+00:06:35.178 --> 00:06:40.532
+It only makes a difference in unusual cases, where a table has overlapping keys.
+
+00:06:40.532 --> 00:06:44.080
+For this course, third is where you'll normally stop.
+
+00:06:46.330 --> 00:06:47.520
+Now a complete one.
+
+00:06:47.520 --> 00:06:49.586
+This is a running club's results.
+
+00:06:49.586 --> 00:06:52.090
+All the dependencies are listed for you.
+
+00:06:52.840 --> 00:06:54.514
+Take a few minutes with it.
+
+00:06:54.514 --> 00:06:58.173
+Find the key, then go through second and third normal form.
+
+00:06:58.173 --> 00:07:02.141
+And for every split, write down which dependency made you do it.
+
+00:07:29.891 --> 00:07:30.853
+First, the key.
+
+00:07:30.853 --> 00:07:33.418
+Which columns never appear on the right?
+
+00:07:33.418 --> 00:07:35.149
+Race number, and runner ID.
+
+00:07:35.149 --> 00:07:37.265
+So the key is those two together.
+
+00:07:37.265 --> 00:07:41.369
+There aren't any repeating groups, so it's in first normal form.
+
+00:07:43.619 --> 00:07:44.949
+Second normal form.
+
+00:07:44.949 --> 00:07:48.590
+Race number alone gives us the race's name and date.
+
+00:07:48.590 --> 00:07:50.970
+That's partial, so race moves out.
+
+00:07:50.970 --> 00:07:54.471
+Runner ID alone gives us the name and the club ID.
+
+00:07:54.471 --> 00:07:57.272
+That's partial, so runner moves out too.
+
+00:07:58.022 --> 00:08:02.865
+And the club name comes along with runner, because we can reach it from the runner ID.
+
+00:08:03.615 --> 00:08:05.812
+Finish time needs both, so it stays.
+
+00:08:06.562 --> 00:08:07.283
+Now third.
+
+00:08:07.283 --> 00:08:08.221
+Race is fine.
+
+00:08:08.221 --> 00:08:09.230
+Entry is fine.
+
+00:08:09.230 --> 00:08:15.071
+But in runner, the club ID determines the club name, and the club ID isn't a key.
+
+00:08:15.071 --> 00:08:16.369
+That's transitive.
+
+00:08:16.369 --> 00:08:20.407
+So club gets its own table, and club ID stays in runner.
+
+00:08:21.157 --> 00:08:22.224
+Four relations.
+
+00:08:22.224 --> 00:08:24.357
+Race, runner, club, and entry.
+
+00:08:25.107 --> 00:08:26.839
+And how do you justify it?
+
+00:08:26.839 --> 00:08:30.101
+You name the dependency, and say what kind it is.
+
+00:08:30.101 --> 00:08:35.095
+Club ID determines club name, and club ID is not a key, so it's transitive.
+
+00:08:35.095 --> 00:08:35.961
+One sentence.
+
+00:08:35.961 --> 00:08:38.291
+That's all a marker is looking for.
+
+00:08:40.541 --> 00:08:42.355
+Let me warn you about three things.
+
+00:08:43.105 --> 00:08:46.917
+First, when you move columns out, leave the determinant behind.
+
+00:08:46.917 --> 00:08:52.363
+If you don't, there's no way to join the tables again, and you've really lost information.
+
+00:08:53.113 --> 00:08:56.055
+Second, only use the dependencies you're given.
+
+00:08:56.055 --> 00:08:59.436
+It's tempting to say that a name determines something.
+
+00:08:59.436 --> 00:09:01.689
+If it isn't listed, it isn't a rule.
+
+00:09:02.439 --> 00:09:03.005
+And third.
+
+00:09:03.005 --> 00:09:07.987
+Sometimes everything moves out, and you're left with a table that's nothing but its key.
+
+00:09:07.987 --> 00:09:08.439
+Keep it.
+
+00:09:08.439 --> 00:09:10.930
+It still tells you which things go together.
+
+00:09:13.180 --> 00:09:15.159
+Last topic, and it's a short one.
+
+00:09:15.159 --> 00:09:18.697
+On a real project, different people design different parts.
+
+00:09:18.697 --> 00:09:20.796
+Then you have to put them together.
+
+00:09:21.546 --> 00:09:23.530
+Two things go wrong with names.
+
+00:09:23.530 --> 00:09:26.602
+Synonyms are different names for the same thing.
+
+00:09:26.602 --> 00:09:29.610
+I wrote member ID, and you wrote patron number.
+
+00:09:29.610 --> 00:09:33.002
+We need to pick one, or record the other as an alias.
+
+00:09:33.752 --> 00:09:35.402
+Homonyms are the reverse.
+
+00:09:35.402 --> 00:09:36.788
+We both wrote status.
+
+00:09:36.788 --> 00:09:42.399
+But mine means whether the loan is open, and yours means whether the member has paid.
+
+00:09:42.399 --> 00:09:44.181
+Same name, different facts.
+
+00:09:44.181 --> 00:09:44.973
+Rename them.
+
+00:09:45.723 --> 00:09:49.023
+And after you merge, check third normal form again.
+
+00:09:49.023 --> 00:09:51.222
+Two tables can each be fine alone.
+
+00:09:51.222 --> 00:09:55.686
+Put them together, and suddenly one nonkey column determines another.
+
+00:09:57.936 --> 00:09:59.370
+So here's the routine.
+
+00:09:59.370 --> 00:10:00.804
+List the dependencies.
+
+00:10:00.804 --> 00:10:02.628
+Find the key with a closure.
+
+00:10:02.628 --> 00:10:06.669
+Remove the partial dependencies, and then the transitive ones.
+
+00:10:06.669 --> 00:10:08.624
+Leave a foreign key each time.
+
+00:10:09.374 --> 00:10:11.823
+It's a skill, so it comes with repetition.
+
+00:10:11.823 --> 00:10:14.215
+There are more problems below this video.
+
+00:10:14.215 --> 00:10:18.355
+Do one today, and another in a few days, without looking at your notes.
+
+00:10:19.105 --> 00:10:21.378
+And that's the end of the design half.
+
+00:10:21.378 --> 00:10:23.412
+We have tables, and we trust them.
+
+00:10:23.412 --> 00:10:25.505
+Next, we finally get to build them.

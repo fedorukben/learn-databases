@@ -1,0 +1,487 @@
+WEBVTT
+
+00:00:00.800 --> 00:00:03.778
+Let's go back to the tool library one more time.
+
+00:00:03.778 --> 00:00:06.880
+The database is running, and the reports are good.
+
+00:00:07.780 --> 00:00:12.049
+Then somebody notices that the member count is different in two reports.
+
+00:00:12.049 --> 00:00:14.006
+One says four hundred and twelve.
+
+00:00:14.006 --> 00:00:16.377
+The other says three hundred and eighty.
+
+00:00:17.277 --> 00:00:18.557
+Neither one's broken.
+
+00:00:18.557 --> 00:00:20.811
+One counts everybody who ever joined.
+
+00:00:20.811 --> 00:00:23.613
+The other counts people who've paid this year.
+
+00:00:24.513 --> 00:00:26.380
+So who decides which is right?
+
+00:00:26.380 --> 00:00:29.553
+And that same morning, the system's running slowly.
+
+00:00:29.553 --> 00:00:30.487
+Who fixes that?
+
+00:00:31.387 --> 00:00:33.384
+Those are two very different jobs.
+
+00:00:33.384 --> 00:00:35.675
+This video is about telling them apart.
+
+00:00:38.075 --> 00:00:39.826
+First, why do you need anyone?
+
+00:00:39.826 --> 00:00:41.226
+Because data are shared.
+
+00:00:41.226 --> 00:00:46.245
+And when something's shared, everybody assumes that somebody else is looking after it.
+
+00:00:47.145 --> 00:00:49.560
+So one word ends up with two meanings.
+
+00:00:49.560 --> 00:00:51.467
+Nobody notices what's missing.
+
+00:00:51.467 --> 00:00:54.200
+People who left last year can still log in.
+
+00:00:54.200 --> 00:00:56.297
+And the backups stopped in March.
+
+00:00:57.197 --> 00:00:59.373
+None of those is a dramatic failure.
+
+00:00:59.373 --> 00:01:03.000
+It just gets a bit worse each month, until nobody trusts it.
+
+00:01:05.400 --> 00:01:06.682
+So there are two roles.
+
+00:01:06.682 --> 00:01:09.859
+I'll say them slowly, because they sound nearly the same.
+
+00:01:10.759 --> 00:01:13.034
+Data administration is about the data.
+
+00:01:13.034 --> 00:01:14.232
+What does this mean?
+
+00:01:14.232 --> 00:01:15.729
+Who's responsible for it?
+
+00:01:15.729 --> 00:01:16.867
+What are the rules?
+
+00:01:16.867 --> 00:01:20.999
+It's for the whole organization, and it's mostly working with people.
+
+00:01:21.899 --> 00:01:25.005
+Database administration is about the database.
+
+00:01:25.005 --> 00:01:25.951
+Is it running?
+
+00:01:25.951 --> 00:01:26.693
+Is it fast?
+
+00:01:26.693 --> 00:01:27.774
+Is it backed up?
+
+00:01:27.774 --> 00:01:28.652
+Is it secure?
+
+00:01:28.652 --> 00:01:32.096
+It's technical, and it's about a particular system.
+
+00:01:32.996 --> 00:01:35.586
+If you like a comparison, think of a city.
+
+00:01:35.586 --> 00:01:37.806
+One person writes the building code.
+
+00:01:37.806 --> 00:01:39.780
+Another one keeps the lights on.
+
+00:01:42.180 --> 00:01:44.180
+Here they are, next to each other.
+
+00:01:44.180 --> 00:01:51.417
+On the left, there are policies, ownership, planning, and looking after the repository, where all the definitions are kept.
+
+00:01:52.317 --> 00:01:56.216
+On the right, there's installing, tuning, security, and backup.
+
+00:01:56.216 --> 00:01:57.949
+It's most of Unit 6, really.
+
+00:01:58.849 --> 00:02:01.039
+You don't have to memorize the list.
+
+00:02:01.039 --> 00:02:03.533
+For anything you're given, ask one thing.
+
+00:02:03.533 --> 00:02:06.818
+Would this still need doing if there were no computer?
+
+00:02:06.818 --> 00:02:09.372
+If yes, it's probably data administration.
+
+00:02:09.372 --> 00:02:13.569
+You'd still have to agree on what a member is, even with paper cards.
+
+00:02:15.969 --> 00:02:17.109
+Try four of them.
+
+00:02:17.109 --> 00:02:20.193
+Data administrator, or database administrator?
+
+00:02:43.093 --> 00:02:46.144
+How long to keep details is data administration.
+
+00:02:46.144 --> 00:02:49.067
+It's a policy, and there may be laws about it.
+
+00:02:49.967 --> 00:02:52.612
+Restoring is database administration.
+
+00:02:53.512 --> 00:02:58.696
+One format for dates is data administration, because it's a standard for everybody.
+
+00:02:59.596 --> 00:03:02.561
+And the slow report is database administration.
+
+00:03:03.461 --> 00:03:05.619
+Security is the one that overlaps.
+
+00:03:05.619 --> 00:03:09.616
+The policy, meaning who ought to see what, belongs on the left.
+
+00:03:09.616 --> 00:03:13.360
+Setting it up, with grants and views, belongs on the right.
+
+00:03:15.760 --> 00:03:18.740
+There are three words there that people use loosely.
+
+00:03:18.740 --> 00:03:19.600
+Let's be exact.
+
+00:03:20.500 --> 00:03:22.649
+A policy says what has to be true.
+
+00:03:22.649 --> 00:03:25.684
+Every member must have a verified email address.
+
+00:03:26.584 --> 00:03:27.874
+A procedure says how.
+
+00:03:27.874 --> 00:03:31.683
+Send a link, wait for the click, and then mark it as verified.
+
+00:03:32.583 --> 00:03:34.386
+And a standard is a convention.
+
+00:03:34.386 --> 00:03:36.423
+Dates are written year, month, day.
+
+00:03:37.323 --> 00:03:38.197
+Here's a test.
+
+00:03:38.197 --> 00:03:41.381
+All passwords must be changed when somebody leaves.
+
+00:03:41.381 --> 00:03:42.443
+Which one's that?
+
+00:03:53.343 --> 00:03:54.192
+It's a policy.
+
+00:03:54.192 --> 00:03:55.768
+It says what, and not how.
+
+00:03:55.768 --> 00:03:58.740
+If I gave you the steps, that'd be the procedure.
+
+00:04:01.140 --> 00:04:03.364
+So does everybody need two people?
+
+00:04:03.364 --> 00:04:03.560
+No.
+
+00:04:03.560 --> 00:04:05.783
+In a small place, it's one person.
+
+00:04:05.783 --> 00:04:09.119
+It might even be a volunteer, on a Tuesday evening.
+
+00:04:10.019 --> 00:04:11.623
+But it's still two jobs.
+
+00:04:11.623 --> 00:04:15.367
+And what tends to happen is that the technical one wins.
+
+00:04:15.367 --> 00:04:18.174
+If the database is down, everybody shouts.
+
+00:04:18.174 --> 00:04:21.116
+If the definitions are vague, nobody shouts.
+
+00:04:21.116 --> 00:04:24.525
+They just make slightly worse decisions, for years.
+
+00:04:25.425 --> 00:04:29.543
+So if you're the person with two hats, put some time aside for the quiet one.
+
+00:04:30.443 --> 00:04:33.024
+What would you do first, if you walked in on Monday?
+
+00:04:49.924 --> 00:04:51.386
+I'd protect what's there.
+
+00:04:51.386 --> 00:04:52.438
+Is there a backup?
+
+00:04:52.438 --> 00:04:54.133
+Has anybody ever restored it?
+
+00:04:54.133 --> 00:04:56.004
+Who has access, and should they?
+
+00:04:56.904 --> 00:05:04.517
+Then I'd choose three or four important words, like member, and loan, and active, and get everyone to agree on what they mean.
+
+00:05:04.517 --> 00:05:07.357
+And I'd write it down where people can find it.
+
+00:05:09.757 --> 00:05:11.854
+Here's what that might look like.
+
+00:05:11.854 --> 00:05:15.158
+One sentence, agreed by everyone, in the repository.
+
+00:05:15.158 --> 00:05:21.512
+An active member is somebody who's borrowed something, or paid something, in the last twelve months.
+
+00:05:22.412 --> 00:05:24.044
+Now both reports can use it.
+
+00:05:24.044 --> 00:05:29.580
+And if somebody wants to count differently, they can, as long as they give it a different name.
+
+00:05:30.480 --> 00:05:32.077
+It looks like a tiny thing.
+
+00:05:32.077 --> 00:05:37.520
+But it probably took a meeting, and an argument, and somebody whose job it was to settle it.
+
+00:05:39.920 --> 00:05:41.785
+These jobs are changing, too.
+
+00:05:41.785 --> 00:05:47.446
+Some of what a database administrator used to do by hand, the system now does by itself.
+
+00:05:47.446 --> 00:05:52.720
+And if you're in the cloud, the provider installs it, patches it, and backs it up.
+
+00:05:53.620 --> 00:05:55.753
+Does that mean there's no need for one?
+
+00:06:06.653 --> 00:06:07.412
+Not really.
+
+00:06:07.412 --> 00:06:08.447
+The work moves.
+
+00:06:08.447 --> 00:06:09.896
+Less time on patches.
+
+00:06:09.896 --> 00:06:13.622
+More on design, on security, and on what it all costs.
+
+00:06:13.622 --> 00:06:17.003
+A cloud database with a bad design is still slow.
+
+00:06:17.003 --> 00:06:18.728
+You just pay more for it.
+
+00:06:19.628 --> 00:06:25.484
+There's also more code in the database itself, like the triggers and procedures from Unit 4.
+
+00:06:25.484 --> 00:06:27.521
+Somebody has to look after that.
+
+00:06:28.421 --> 00:06:29.880
+And there are new roles.
+
+00:06:29.880 --> 00:06:32.616
+A data warehouse administrator, for instance.
+
+00:06:32.616 --> 00:06:38.939
+That's somebody whose main concern is bringing many sources together, and keeping track of the metadata.
+
+00:06:39.839 --> 00:06:41.795
+Then there's the way people work.
+
+00:06:41.795 --> 00:06:45.709
+It used to be that developers wrote something, and handed it over.
+
+00:06:45.709 --> 00:06:50.096
+Now they're often on the same team, releasing small changes, all the time.
+
+00:06:50.096 --> 00:06:57.093
+So a change to a table is written as a script, it's checked by somebody else, and it's kept with the rest of the code.
+
+00:06:57.093 --> 00:07:01.065
+That way, you know what changed, and when, and you can do it again.
+
+00:07:03.465 --> 00:07:06.109
+The last topic is open source databases.
+
+00:07:06.109 --> 00:07:07.828
+The source code is public.
+
+00:07:07.828 --> 00:07:10.736
+Anybody can read it, use it, and improve it.
+
+00:07:10.736 --> 00:07:14.239
+PostgreSQL is one, and that's what you've been using.
+
+00:07:15.139 --> 00:07:17.725
+So your director says, wonderful, it's free.
+
+00:07:17.725 --> 00:07:19.606
+The project won't cost anything.
+
+00:07:19.606 --> 00:07:20.899
+What do you tell them?
+
+00:07:37.799 --> 00:07:39.045
+The licence is free.
+
+00:07:39.045 --> 00:07:39.979
+The rest isn't.
+
+00:07:39.979 --> 00:07:44.964
+You still need a computer to run it on, somebody to look after it, and training.
+
+00:07:44.964 --> 00:07:48.017
+You might even want to pay a company for support.
+
+00:07:48.917 --> 00:07:52.139
+That's a real saving, but it's only one part of the cost.
+
+00:07:54.539 --> 00:07:56.282
+So let's weigh it properly.
+
+00:07:56.282 --> 00:07:58.091
+On one side, there's no fee.
+
+00:07:58.091 --> 00:07:59.576
+Lots of people test it.
+
+00:07:59.576 --> 00:08:01.837
+And you're not tied to one company.
+
+00:08:01.837 --> 00:08:06.357
+If they raise their prices, or shut down, you still have the software.
+
+00:08:07.257 --> 00:08:11.143
+On the other side, there's nobody you can automatically phone.
+
+00:08:11.143 --> 00:08:13.148
+The quality of the tools varies.
+
+00:08:13.148 --> 00:08:17.284
+And some advanced features may not be there, or they need add-ons.
+
+00:08:18.184 --> 00:08:19.724
+There's also the licence.
+
+00:08:19.724 --> 00:08:21.819
+Free to use doesn't mean no rules.
+
+00:08:21.819 --> 00:08:26.995
+Some licences matter a lot if you plan to sell something that includes the software.
+
+00:08:27.895 --> 00:08:29.081
+How would you choose?
+
+00:08:29.081 --> 00:08:30.944
+I'd ask, does it do what we need?
+
+00:08:30.944 --> 00:08:31.678
+Is it stable?
+
+00:08:31.678 --> 00:08:33.429
+Can we find people who know it?
+
+00:08:33.429 --> 00:08:36.535
+And what happens at two in the morning, when it breaks?
+
+00:08:38.935 --> 00:08:41.568
+Here's an exam-style question to finish.
+
+00:08:41.568 --> 00:08:43.873
+Why does an organization need both?
+
+00:08:43.873 --> 00:08:46.572
+Try to answer in three or four sentences.
+
+00:09:19.472 --> 00:09:20.820
+Something like this.
+
+00:09:20.820 --> 00:09:29.582
+Data are shared across the organization, so somebody has to set definitions, policies and ownership, which is data administration.
+
+00:09:29.582 --> 00:09:38.075
+The systems that hold the data also need technical care, like tuning, security and recovery, which is database administration.
+
+00:09:38.975 --> 00:09:42.776
+They need different skills, and they look at different things.
+
+00:09:42.776 --> 00:09:51.604
+One without the other gives you either good rules on a system that keeps failing, or a fast, reliable system full of data that nobody agrees on.
+
+00:09:52.504 --> 00:09:55.661
+That last sentence is the one that shows you've understood it.
+
+00:09:58.061 --> 00:09:59.869
+So, back to those two reports.
+
+00:09:59.869 --> 00:10:04.209
+Which one's right, four hundred and twelve, or three hundred and eighty?
+
+00:10:04.209 --> 00:10:06.258
+That's for the data administrator.
+
+00:10:06.258 --> 00:10:09.091
+They'd get people to agree on what a member is.
+
+00:10:09.991 --> 00:10:11.805
+And the slow system that morning?
+
+00:10:11.805 --> 00:10:13.895
+That's for the database administrator.
+
+00:10:14.795 --> 00:10:18.955
+Do the sorting exercise below, and see if you can say why for each one.
+
+00:10:19.855 --> 00:10:21.359
+There's one section left.
+
+00:10:21.359 --> 00:10:22.984
+We've got people in charge.
+
+00:10:22.984 --> 00:10:26.233
+Now, how do they make sure that the data are any good?

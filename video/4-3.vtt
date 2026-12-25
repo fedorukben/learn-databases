@@ -1,0 +1,562 @@
+WEBVTT
+
+00:00:00.800 --> 00:00:03.770
+We spent all of Unit 3 splitting tables apart.
+
+00:00:03.770 --> 00:00:05.965
+Names over here, loans over there.
+
+00:00:05.965 --> 00:00:08.096
+And it was the right thing to do.
+
+00:00:08.846 --> 00:00:11.747
+But now somebody asks, who has the circular saw?
+
+00:00:11.747 --> 00:00:14.286
+And the answer's in four different tables.
+
+00:00:15.036 --> 00:00:17.762
+So in this video, we put them back together.
+
+00:00:17.762 --> 00:00:20.860
+Only for a moment, for as long as one query takes.
+
+00:00:21.610 --> 00:00:26.261
+It's the longest section in the unit, so feel free to stop halfway, and come back.
+
+00:00:28.511 --> 00:00:31.914
+A join takes two tables, and matches up their rows.
+
+00:00:31.914 --> 00:00:34.583
+The ON part says what counts as a match.
+
+00:00:34.583 --> 00:00:36.785
+Here, it's the member ID in both.
+
+00:00:36.785 --> 00:00:39.988
+A foreign key, and the primary key it points to.
+
+00:00:40.738 --> 00:00:43.882
+The m and the l are nicknames, called aliases.
+
+00:00:43.882 --> 00:00:48.802
+Both tables have a member_id, so we need a way to say which one we mean.
+
+00:00:49.552 --> 00:00:50.408
+Let's watch it.
+
+00:00:50.408 --> 00:00:52.176
+Three members, and three loans.
+
+00:00:52.926 --> 00:00:54.214
+Priya is member one.
+
+00:00:54.214 --> 00:00:58.915
+Loans two hundred and one, and two hundred and three both say member one.
+
+00:00:58.915 --> 00:01:00.782
+So she's in the result twice.
+
+00:01:00.782 --> 00:01:02.135
+That isn't a mistake.
+
+00:01:02.135 --> 00:01:03.294
+She has two loans.
+
+00:01:04.044 --> 00:01:05.538
+Then Hana, member four.
+
+00:01:05.538 --> 00:01:06.707
+No loan says four.
+
+00:01:06.707 --> 00:01:08.460
+So she contributes nothing.
+
+00:01:09.210 --> 00:01:09.922
+Luc has one.
+
+00:01:09.922 --> 00:01:10.812
+And we're done.
+
+00:01:10.812 --> 00:01:11.465
+Three rows.
+
+00:01:11.465 --> 00:01:12.474
+But where's Hana?
+
+00:01:13.224 --> 00:01:13.911
+She's gone.
+
+00:01:13.911 --> 00:01:15.971
+An inner join only keeps matches.
+
+00:01:15.971 --> 00:01:23.464
+If the question was, list all our members and their loans, this answer is wrong, and nothing on the screen tells you so.
+
+00:01:25.714 --> 00:01:28.145
+Change it to a left join, and she's back.
+
+00:01:28.145 --> 00:01:33.125
+The left join keeps every row from the table on the left, whether it matched or not.
+
+00:01:33.125 --> 00:01:35.378
+Where there's no loan, you get a null.
+
+00:01:36.128 --> 00:01:39.910
+There's also a right join, which keeps everything from the right.
+
+00:01:39.910 --> 00:01:41.888
+And a full join, which keeps both.
+
+00:01:42.638 --> 00:01:44.049
+So when do you need one?
+
+00:01:44.049 --> 00:01:47.929
+Listen for words like all, or every, or including those with none.
+
+00:01:48.679 --> 00:01:50.648
+Two more names to recognize.
+
+00:01:50.648 --> 00:01:55.713
+An equi-join matches on equal values, and shows the common column twice.
+
+00:01:55.713 --> 00:01:59.089
+A natural join does the same, and shows it once.
+
+00:02:01.339 --> 00:02:04.220
+What if you leave the condition out altogether?
+
+00:02:04.220 --> 00:02:06.916
+Then every member is paired with every loan.
+
+00:02:06.916 --> 00:02:09.551
+Six members, eight loans, forty-eight rows.
+
+00:02:09.551 --> 00:02:13.841
+That's called a Cartesian product, and it's hardly ever what you want.
+
+00:02:14.591 --> 00:02:15.528
+So count them.
+
+00:02:15.528 --> 00:02:17.537
+Two tables need one condition.
+
+00:02:17.537 --> 00:02:19.077
+Four tables need three.
+
+00:02:19.077 --> 00:02:23.295
+If your result is strangely enormous, you've probably lost one.
+
+00:02:25.545 --> 00:02:26.779
+Back to our question.
+
+00:02:26.779 --> 00:02:28.659
+Who's borrowed the circular saw?
+
+00:02:29.409 --> 00:02:30.858
+The name is in member.
+
+00:02:30.858 --> 00:02:32.635
+The tool's name is in tool.
+
+00:02:32.635 --> 00:02:35.071
+How do you get from one to the other?
+
+00:02:35.071 --> 00:02:36.651
+Follow the foreign keys.
+
+00:02:36.651 --> 00:02:40.140
+Member to loan, loan to loan item, loan item to tool.
+
+00:02:40.890 --> 00:02:45.928
+It helps to trace that path on your diagram with a finger, before you type anything.
+
+00:02:45.928 --> 00:02:47.247
+Each step is one join.
+
+00:02:47.997 --> 00:02:48.967
+And why DISTINCT?
+
+00:02:48.967 --> 00:02:53.587
+Because Priya has borrowed it more than once, and we only want her name one time.
+
+00:02:55.837 --> 00:02:58.091
+You can even join a table to itself.
+
+00:02:58.091 --> 00:03:00.283
+Remember the recursive foreign key?
+
+00:03:00.283 --> 00:03:02.663
+Each member can say who referred them.
+
+00:03:03.413 --> 00:03:06.689
+So pretend you have two copies of the member table.
+
+00:03:06.689 --> 00:03:09.195
+One is the new member, and I call it m.
+
+00:03:09.195 --> 00:03:12.728
+The other's the person who referred them, and that's r.
+
+00:03:12.728 --> 00:03:14.912
+After that, it's an ordinary join.
+
+00:03:15.662 --> 00:03:18.595
+Priya and Luc don't appear, since nobody referred them.
+
+00:03:18.595 --> 00:03:20.035
+How would you include them?
+
+00:03:32.785 --> 00:03:33.689
+A left join.
+
+00:03:33.689 --> 00:03:35.345
+Same reason as before.
+
+00:03:37.595 --> 00:03:38.345
+Next idea.
+
+00:03:38.345 --> 00:03:40.518
+A query inside another query.
+
+00:03:41.268 --> 00:03:43.560
+Which tool costs the most to replace?
+
+00:03:43.560 --> 00:03:47.339
+I need the highest cost first, and then the tool that has it.
+
+00:03:47.339 --> 00:03:49.569
+So the inner query finds the number.
+
+00:03:49.569 --> 00:03:50.932
+The outer one uses it.
+
+00:03:51.682 --> 00:03:53.424
+Read it from the inside out.
+
+00:03:53.424 --> 00:03:56.099
+The inner part gives two hundred and sixty.
+
+00:03:56.099 --> 00:04:00.578
+Then it's just, where the replacement cost equals two hundred and sixty.
+
+00:04:01.328 --> 00:04:03.265
+That's a noncorrelated subquery.
+
+00:04:03.265 --> 00:04:06.533
+You could run the inner part by itself, and it'd work.
+
+00:04:07.283 --> 00:04:09.894
+And when do you choose one over the other?
+
+00:04:09.894 --> 00:04:13.376
+If you need to show columns from both tables, join them.
+
+00:04:13.376 --> 00:04:18.908
+If you only need the second table to make a decision, a subquery is often easier to read.
+
+00:04:18.908 --> 00:04:21.022
+A lot of the time, both will work.
+
+00:04:23.272 --> 00:04:24.418
+Here's a harder one.
+
+00:04:24.418 --> 00:04:28.029
+Which tools cost more than the average, for their own category?
+
+00:04:28.779 --> 00:04:30.303
+Look at the inner query.
+
+00:04:30.303 --> 00:04:32.017
+It mentions t dot category.
+
+00:04:32.017 --> 00:04:34.049
+And t is the outer query's tool.
+
+00:04:34.049 --> 00:04:36.715
+So you can't run the inner part by itself.
+
+00:04:36.715 --> 00:04:39.382
+It wouldn't know which category you meant.
+
+00:04:40.132 --> 00:04:41.851
+That's a correlated subquery.
+
+00:04:41.851 --> 00:04:44.399
+It's worked out again for each row outside.
+
+00:04:45.149 --> 00:04:47.948
+For the circular saw, the category is power.
+
+00:04:47.948 --> 00:04:50.684
+The average for power is eight sixty-seven.
+
+00:04:50.684 --> 00:04:52.466
+Nine is more, so we keep it.
+
+00:04:53.216 --> 00:04:56.887
+For the hand saw, it's a different average, three thirty-three.
+
+00:04:56.887 --> 00:04:57.587
+Two is less.
+
+00:04:57.587 --> 00:04:57.995
+So, no.
+
+00:04:58.745 --> 00:05:00.848
+And at the end we have four tools.
+
+00:05:00.848 --> 00:05:02.209
+Notice the socket set.
+
+00:05:02.209 --> 00:05:05.674
+Five dollars isn't much, but it's a lot for a hand tool.
+
+00:05:05.674 --> 00:05:08.643
+One average for everything would've missed that.
+
+00:05:10.893 --> 00:05:13.736
+Now for the mistake I'd most like you to avoid.
+
+00:05:13.736 --> 00:05:16.155
+Who has never borrowed the circular saw?
+
+00:05:16.155 --> 00:05:17.123
+That's tool two.
+
+00:05:17.873 --> 00:05:19.160
+This looks reasonable.
+
+00:05:19.160 --> 00:05:22.554
+Join everything, and ask for tools that aren't number two.
+
+00:05:22.554 --> 00:05:24.017
+What does it really find?
+
+00:05:42.767 --> 00:05:46.560
+It finds people who've borrowed something other than the saw.
+
+00:05:46.560 --> 00:05:48.239
+Priya has borrowed the saw.
+
+00:05:48.239 --> 00:05:50.228
+But she's also borrowed a drill.
+
+00:05:50.228 --> 00:05:53.711
+So the drill row passes, and there she is in the answer.
+
+00:05:54.461 --> 00:05:57.895
+And Hana, who's never borrowed anything at all, isn't there.
+
+00:05:58.645 --> 00:06:03.095
+So it includes somebody it shouldn't, and misses somebody it should've had.
+
+00:06:03.095 --> 00:06:06.180
+The reason is that WHERE looks at one row at a time.
+
+00:06:06.180 --> 00:06:08.672
+And never is about all of a person's rows.
+
+00:06:10.922 --> 00:06:11.892
+Turn it around.
+
+00:06:11.892 --> 00:06:14.545
+First, describe the thing you don't want.
+
+00:06:14.545 --> 00:06:17.585
+A loan, by this member, that includes tool two.
+
+00:06:17.585 --> 00:06:20.949
+Then ask for the members where no such thing exists.
+
+00:06:21.699 --> 00:06:22.791
+That's NOT EXISTS.
+
+00:06:22.791 --> 00:06:25.521
+It doesn't care what the inner query returns.
+
+00:06:25.521 --> 00:06:27.523
+Only whether it returns anything.
+
+00:06:28.273 --> 00:06:30.875
+And now we get four people, Hana included.
+
+00:06:31.625 --> 00:06:33.720
+You can also write it with NOT IN.
+
+00:06:33.720 --> 00:06:36.678
+Find the ones who have, and take everybody else.
+
+00:06:36.678 --> 00:06:38.403
+That's fine, but be careful.
+
+00:06:38.403 --> 00:06:42.593
+If the inner list has a null in it, NOT IN gives you nothing at all.
+
+00:06:42.593 --> 00:06:44.319
+So I'd reach for NOT EXISTS.
+
+00:06:46.569 --> 00:06:50.406
+The desk asks which tools are out, about forty times a day.
+
+00:06:50.406 --> 00:06:53.203
+Nobody wants to type three joins each time.
+
+00:06:53.953 --> 00:06:55.789
+So save it, and give it a name.
+
+00:06:55.789 --> 00:06:56.618
+That's a view.
+
+00:06:56.618 --> 00:06:59.756
+From now on, you can say, select star from tools out.
+
+00:07:00.506 --> 00:07:02.074
+It doesn't store the rows.
+
+00:07:02.074 --> 00:07:03.461
+It stores the question.
+
+00:07:03.461 --> 00:07:05.029
+So it's always up to date.
+
+00:07:05.779 --> 00:07:07.977
+Can you change data through a view?
+
+00:07:07.977 --> 00:07:08.605
+Sometimes.
+
+00:07:08.605 --> 00:07:12.814
+If each row in the view matches one row in one table, usually, yes.
+
+00:07:12.814 --> 00:07:15.515
+But if the view has averages or groups, no.
+
+00:07:15.515 --> 00:07:20.038
+If I told you to make the average fee six, which tools would you change?
+
+00:07:20.038 --> 00:07:22.739
+There's no one answer, so it isn't allowed.
+
+00:07:24.989 --> 00:07:25.591
+Last part.
+
+00:07:25.591 --> 00:07:29.085
+Sometimes you want the database to do something by itself.
+
+00:07:29.835 --> 00:07:32.346
+Say every fee change has to be recorded.
+
+00:07:32.346 --> 00:07:34.419
+You could ask people to remember.
+
+00:07:34.419 --> 00:07:35.863
+Or you write a trigger.
+
+00:07:35.863 --> 00:07:38.688
+After an update to the fee, save the old one.
+
+00:07:38.688 --> 00:07:41.702
+It doesn't matter which program made the change.
+
+00:07:41.702 --> 00:07:43.147
+The trigger still runs.
+
+00:07:43.897 --> 00:07:49.528
+A stored procedure is also code inside the database, but it waits for someone to call it.
+
+00:07:49.528 --> 00:07:51.679
+Check out a tool, for this member.
+
+00:07:51.679 --> 00:07:55.033
+It checks the limit, it adds the rows, and it's done.
+
+00:07:55.783 --> 00:07:57.964
+So the difference is who starts it.
+
+00:07:57.964 --> 00:07:59.584
+An event starts a trigger.
+
+00:07:59.584 --> 00:08:02.076
+A person or a program calls a procedure.
+
+00:08:02.826 --> 00:08:08.015
+And there are two terms to know for when SQL is used inside another language.
+
+00:08:08.015 --> 00:08:11.721
+Embedded SQL is written into the program ahead of time.
+
+00:08:11.721 --> 00:08:18.257
+Dynamic SQL is put together while the program's running, like a search page with lots of filters.
+
+00:08:18.257 --> 00:08:21.694
+If you do that, never paste in what the user typed.
+
+00:08:21.694 --> 00:08:24.053
+Send it separately, as a parameter.
+
+00:08:26.303 --> 00:08:27.213
+One to finish.
+
+00:08:27.213 --> 00:08:30.791
+List every tool, and how many times it's been borrowed.
+
+00:08:30.791 --> 00:08:32.937
+Include the ones that nobody has.
+
+00:08:33.687 --> 00:08:35.515
+There are two decisions to make.
+
+00:08:35.515 --> 00:08:36.143
+Which join?
+
+00:08:36.143 --> 00:08:37.399
+And what do you count?
+
+00:09:06.149 --> 00:09:08.436
+Every tool, including those with none.
+
+00:09:08.436 --> 00:09:10.843
+So it's a left join, starting from tool.
+
+00:09:11.593 --> 00:09:14.212
+And we count li dot loan ID, not star.
+
+00:09:14.212 --> 00:09:19.107
+The tile cutter has no loans, but it still gets one row, full of nulls.
+
+00:09:19.107 --> 00:09:22.071
+COUNT(*) would count that row, and say one.
+
+00:09:22.071 --> 00:09:25.587
+Counting the loan ID skips the null, and says zero.
+
+00:09:26.337 --> 00:09:29.516
+If you got both of those, you're in good shape for this unit.
+
+00:09:31.766 --> 00:09:35.547
+So we took the tables apart so that the data would stay honest.
+
+00:09:35.547 --> 00:09:38.849
+And now we can put them back together whenever we like.
+
+00:09:39.599 --> 00:09:41.010
+Follow the foreign keys.
+
+00:09:41.010 --> 00:09:45.657
+Listen for words like all, and never, because they change which query you need.
+
+00:09:46.407 --> 00:09:49.618
+The drills for this one start easy, and end with a view.
+
+00:09:49.618 --> 00:09:55.581
+When you can do number eight without help, the one about never, you've got the hardest idea in the unit.
+
+00:09:56.331 --> 00:09:57.534
+That's Units 1 to 4.
+
+00:09:57.534 --> 00:10:03.975
+You can take a messy description of a business, and turn it into a working database that answers questions.
+
+00:10:03.975 --> 00:10:06.443
+That's most of what this course is about.

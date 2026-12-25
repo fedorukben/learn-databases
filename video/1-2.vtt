@@ -1,0 +1,553 @@
+WEBVTT
+
+00:00:00.800 --> 00:00:04.310
+Last time, we left the tool library in a bit of a mess.
+
+00:00:04.310 --> 00:00:08.587
+Three programs, three files, and three versions of Priya's address.
+
+00:00:09.337 --> 00:00:10.878
+And we ended with an idea.
+
+00:00:10.878 --> 00:00:14.020
+Take the description of the data out of the programs.
+
+00:00:14.020 --> 00:00:16.035
+Put it in one place, and share it.
+
+00:00:16.785 --> 00:00:21.118
+In this video, we'll follow that idea and see what it takes to make it work.
+
+00:00:21.118 --> 00:00:23.399
+Because it does work, but it isn't free.
+
+00:00:25.649 --> 00:00:28.275
+So here's the database approach in one line.
+
+00:00:28.275 --> 00:00:33.350
+Programs ask for what they want, by name, and something else figures out where it is.
+
+00:00:34.100 --> 00:00:36.362
+That something else is the DBMS.
+
+00:00:36.362 --> 00:00:38.411
+A database management system.
+
+00:00:38.411 --> 00:00:44.489
+It's software for creating a database, maintaining it, and controlling who gets at it.
+
+00:00:45.239 --> 00:00:46.769
+PostgreSQL is one.
+
+00:00:46.769 --> 00:00:50.509
+So are Oracle, SQL Server, MySQL and SQLite.
+
+00:00:51.259 --> 00:00:53.610
+And be careful with the words here.
+
+00:00:53.610 --> 00:00:56.767
+The database is the collection of related data.
+
+00:00:56.767 --> 00:00:59.790
+The DBMS is the software that looks after it.
+
+00:00:59.790 --> 00:01:05.701
+People swap them in conversation all the time, but in a written answer, keep them apart.
+
+00:01:07.951 --> 00:01:10.622
+Look at the difference this makes to a program.
+
+00:01:10.622 --> 00:01:13.066
+Before, it said where the phone number was.
+
+00:01:13.066 --> 00:01:14.543
+Now it says what it wants.
+
+00:01:15.293 --> 00:01:21.551
+So if we move the table to another disk, or make the phone column longer, the second program doesn't care.
+
+00:01:21.551 --> 00:01:24.680
+It never knew where the data were in the first place.
+
+00:01:25.430 --> 00:01:27.374
+That's called data independence.
+
+00:01:27.374 --> 00:01:31.686
+The description of the data is separated from the programs that use it.
+
+00:01:31.686 --> 00:01:34.966
+It's the exact opposite of the problem from last time.
+
+00:01:37.216 --> 00:01:39.936
+The description has to go somewhere, of course.
+
+00:01:39.936 --> 00:01:41.440
+It goes in the repository.
+
+00:01:42.190 --> 00:01:46.144
+Think of it as the one place that knows what everything means.
+
+00:01:46.144 --> 00:01:47.292
+What tables exist.
+
+00:01:47.292 --> 00:01:48.248
+What's in them.
+
+00:01:48.248 --> 00:01:53.987
+What type each column is, what the rules are, and even which reports and screens use them.
+
+00:01:54.737 --> 00:01:56.657
+So the database holds data.
+
+00:01:56.657 --> 00:01:58.791
+The repository holds metadata.
+
+00:01:58.791 --> 00:02:05.404
+If a question asks you where the DBMS finds out that loan date is a date, that's your answer.
+
+00:02:07.654 --> 00:02:10.137
+Before you build any of this, you need a plan.
+
+00:02:10.137 --> 00:02:11.217
+That's a data model.
+
+00:02:11.967 --> 00:02:16.687
+A data model shows the things you keep facts about, and how they're connected.
+
+00:02:16.687 --> 00:02:18.563
+The things are called entities.
+
+00:02:18.563 --> 00:02:20.863
+For us, that's member, tool, and loan.
+
+00:02:21.613 --> 00:02:24.055
+And the connections are relationships.
+
+00:02:24.055 --> 00:02:25.468
+A member makes a loan.
+
+00:02:25.468 --> 00:02:26.882
+A loan includes tools.
+
+00:02:27.632 --> 00:02:29.491
+There are two levels of plan.
+
+00:02:29.491 --> 00:02:34.172
+An enterprise data model covers the whole organization, but only roughly.
+
+00:02:34.172 --> 00:02:36.160
+It's like a map of the country.
+
+00:02:36.160 --> 00:02:39.237
+You'd see the major cities, and no side streets.
+
+00:02:39.987 --> 00:02:43.393
+A project data model covers one system in full detail.
+
+00:02:43.393 --> 00:02:44.780
+That's the street map.
+
+00:02:44.780 --> 00:02:47.177
+You'll be drawing that kind in Unit 2.
+
+00:02:49.427 --> 00:02:52.883
+In a relational database, each entity becomes a table.
+
+00:02:52.883 --> 00:02:54.867
+Here's member, and here's loan.
+
+00:02:55.617 --> 00:02:57.219
+So where's the relationship?
+
+00:02:57.219 --> 00:02:58.193
+There's no arrow.
+
+00:02:58.193 --> 00:02:59.108
+There's no link.
+
+00:02:59.108 --> 00:03:01.398
+Have a look, and see if you can find it.
+
+00:03:11.148 --> 00:03:12.077
+It's member_id.
+
+00:03:12.077 --> 00:03:13.316
+It's in both tables.
+
+00:03:13.316 --> 00:03:20.129
+If loan two hundred and three says member one, you go to the member table, find number one, and there's Priya.
+
+00:03:20.879 --> 00:03:24.676
+That's all a relationship is, in a relational database.
+
+00:03:24.676 --> 00:03:25.781
+A common column.
+
+00:03:25.781 --> 00:03:27.023
+Values that match.
+
+00:03:27.773 --> 00:03:29.332
+It looks almost too simple.
+
+00:03:29.332 --> 00:03:35.624
+But it means you never have to follow pointers around, and you can connect things in ways nobody planned for.
+
+00:03:37.874 --> 00:03:40.283
+Let's watch the whole environment at work.
+
+00:03:40.283 --> 00:03:43.954
+A volunteer at the desk wants to know which tools are still out.
+
+00:03:44.704 --> 00:03:46.361
+This volunteer is an end user.
+
+00:03:46.361 --> 00:03:49.675
+They don't know what a table is, and they shouldn't have to.
+
+00:03:50.425 --> 00:03:51.700
+They press a button.
+
+00:03:51.700 --> 00:03:53.358
+That's the user interface.
+
+00:03:53.358 --> 00:03:56.227
+Screens, menus, forms, whatever people touch.
+
+00:03:56.977 --> 00:03:59.943
+Behind the button is an application program.
+
+00:03:59.943 --> 00:04:03.381
+It turns that press into a request, written in SQL.
+
+00:04:03.381 --> 00:04:06.684
+Give me the items where the return date is empty.
+
+00:04:07.434 --> 00:04:09.006
+Notice what it doesn't say.
+
+00:04:09.006 --> 00:04:11.743
+It doesn't say which file, or which characters.
+
+00:04:12.493 --> 00:04:14.118
+Now the DBMS takes over.
+
+00:04:14.118 --> 00:04:17.638
+And the first thing it does is check the repository.
+
+00:04:17.638 --> 00:04:19.805
+Is there a table with that name?
+
+00:04:19.805 --> 00:04:21.497
+Does it have that column?
+
+00:04:21.497 --> 00:04:24.205
+And is this volunteer allowed to see it?
+
+00:04:24.955 --> 00:04:29.323
+If all that's fine, it goes to the database itself, and finds the rows.
+
+00:04:29.323 --> 00:04:34.491
+It also picks the quickest way to do it, which the program never had to think about.
+
+00:04:35.241 --> 00:04:38.612
+The rows come back to the application, which tidies them up.
+
+00:04:39.362 --> 00:04:41.115
+And the volunteer sees a list.
+
+00:04:41.115 --> 00:04:43.394
+The whole trip took a few milliseconds.
+
+00:04:44.144 --> 00:04:46.202
+There are people behind this too.
+
+00:04:46.202 --> 00:04:49.382
+Developers built the application and the interface.
+
+00:04:49.382 --> 00:04:52.999
+Administrators look after the database and the repository.
+
+00:04:52.999 --> 00:04:58.736
+They're part of the environment as well, so mention them if you're asked for its components.
+
+00:05:00.986 --> 00:05:01.976
+Let's check that.
+
+00:05:01.976 --> 00:05:04.829
+I'll describe four components, and you name them.
+
+00:05:04.829 --> 00:05:05.935
+Take a few seconds.
+
+00:05:21.685 --> 00:05:23.850
+One is the user interface.
+
+00:05:23.850 --> 00:05:25.681
+Two is the repository.
+
+00:05:25.681 --> 00:05:27.179
+Three is the DBMS.
+
+00:05:27.179 --> 00:05:30.176
+And four is the application program.
+
+00:05:30.926 --> 00:05:34.010
+If you mixed up two and three, that's common.
+
+00:05:34.010 --> 00:05:35.449
+The repository knows.
+
+00:05:35.449 --> 00:05:36.409
+The DBMS does.
+
+00:05:38.659 --> 00:05:40.557
+Here's another nice consequence.
+
+00:05:40.557 --> 00:05:44.056
+Different people can see different slices of the same data.
+
+00:05:44.806 --> 00:05:46.869
+The desk needs names and due dates.
+
+00:05:46.869 --> 00:05:48.342
+The treasurer needs fees.
+
+00:05:48.342 --> 00:05:51.995
+Neither one needs to see everything, and maybe they shouldn't.
+
+00:05:52.745 --> 00:05:54.269
+So each gets a user view.
+
+00:05:54.269 --> 00:05:58.595
+It's a description of the part of the database they need for their job.
+
+00:05:58.595 --> 00:06:01.641
+Two views, but still one set of tables underneath.
+
+00:06:02.391 --> 00:06:07.981
+And that matters, because if the desk fixes a spelling mistake, the treasurer sees it fixed too.
+
+00:06:10.231 --> 00:06:13.207
+And there's one more thing that moves into the middle.
+
+00:06:13.207 --> 00:06:13.537
+Rules.
+
+00:06:14.287 --> 00:06:18.296
+Say the shop decides that a member can have at most five tools out.
+
+00:06:18.296 --> 00:06:21.707
+In the old world, every program would have to check that.
+
+00:06:21.707 --> 00:06:24.399
+And if one forgot, the rule had a hole in it.
+
+00:06:25.149 --> 00:06:29.255
+Now you can state it once, centrally, and everyone has to follow it.
+
+00:06:29.255 --> 00:06:30.644
+That's a business rule.
+
+00:06:30.644 --> 00:06:35.112
+A statement that defines or limits something about how the business works.
+
+00:06:35.862 --> 00:06:37.208
+We'll use these a lot.
+
+00:06:37.208 --> 00:06:40.022
+In Unit 2, they're where every diagram starts.
+
+00:06:42.272 --> 00:06:44.296
+So let's add up what we've gained.
+
+00:06:44.296 --> 00:06:45.962
+We've got data independence.
+
+00:06:45.962 --> 00:06:47.093
+That's the big one.
+
+00:06:47.843 --> 00:06:52.491
+There's less redundancy, because each fact is ideally stored once.
+
+00:06:52.491 --> 00:06:54.251
+I say less, and not zero.
+
+00:06:54.251 --> 00:06:57.349
+We kept member_id in two tables, on purpose.
+
+00:06:57.349 --> 00:07:00.025
+The redundancy that's left is planned.
+
+00:07:00.775 --> 00:07:05.349
+The data are more consistent, because there aren't extra copies to drift.
+
+00:07:05.349 --> 00:07:06.853
+They're easier to share.
+
+00:07:06.853 --> 00:07:10.801
+And new applications come faster, since the data already exist.
+
+00:07:11.551 --> 00:07:15.326
+If you have to explain one of these in writing, don't just name it.
+
+00:07:15.326 --> 00:07:17.580
+Say why the database approach causes it.
+
+00:07:17.580 --> 00:07:19.551
+That's usually where the marks are.
+
+00:07:21.801 --> 00:07:22.998
+Now the honest part.
+
+00:07:22.998 --> 00:07:24.255
+This costs something.
+
+00:07:25.005 --> 00:07:27.535
+You need people who know what they're doing.
+
+00:07:27.535 --> 00:07:31.331
+You need to install the thing, pay for it, and keep it up to date.
+
+00:07:31.331 --> 00:07:36.162
+And you have to move all your old data across, which is always worse than it sounds.
+
+00:07:36.912 --> 00:07:38.221
+Then there's backup.
+
+00:07:38.221 --> 00:07:41.691
+Before, if one file was damaged, one program stopped.
+
+00:07:41.691 --> 00:07:46.142
+Now everything's in one place, so losing it means losing everything.
+
+00:07:46.142 --> 00:07:48.368
+You have to protect it on purpose.
+
+00:07:49.118 --> 00:07:51.301
+And the last one surprises people.
+
+00:07:51.301 --> 00:07:51.879
+Conflict.
+
+00:07:51.879 --> 00:07:55.859
+When data are shared, everyone has to agree on what they mean.
+
+00:07:56.609 --> 00:07:58.067
+Take a word like member.
+
+00:07:58.067 --> 00:08:01.590
+Is somebody still a member if they haven't paid this year?
+
+00:08:01.590 --> 00:08:02.683
+The desk says yes.
+
+00:08:02.683 --> 00:08:04.019
+The treasurer says no.
+
+00:08:04.019 --> 00:08:06.873
+When they had separate files, it never came up.
+
+00:08:06.873 --> 00:08:08.513
+Now they have to settle it.
+
+00:08:10.763 --> 00:08:12.461
+So is it always worth it?
+
+00:08:12.461 --> 00:08:16.673
+Look at these three, and decide which ones really need a DBMS.
+
+00:08:30.923 --> 00:08:31.639
+B, clearly.
+
+00:08:31.639 --> 00:08:35.808
+Lots of people, shared data, changes happening at the same time.
+
+00:08:36.558 --> 00:08:37.232
+C doesn't.
+
+00:08:37.232 --> 00:08:40.199
+One program, one file, nobody else involved.
+
+00:08:40.199 --> 00:08:43.705
+That's the case where file processing is still fine.
+
+00:08:44.455 --> 00:08:45.935
+And A is a judgment call.
+
+00:08:45.935 --> 00:08:47.297
+A spreadsheet would do.
+
+00:08:47.297 --> 00:08:52.625
+But if you plan to share it, or build an app on it, you might start with a small database.
+
+00:08:53.375 --> 00:08:56.328
+The point is that the benefits come from sharing.
+
+00:08:56.328 --> 00:08:58.858
+With no sharing, you mostly pay the costs.
+
+00:09:01.108 --> 00:09:05.086
+You may be asked to compare a database with a file processing system.
+
+00:09:05.086 --> 00:09:06.527
+So let's set that up now.
+
+00:09:07.277 --> 00:09:11.775
+Pick three points, and for each one, say something about both sides.
+
+00:09:11.775 --> 00:09:15.216
+In a database, the descriptions are in a repository.
+
+00:09:15.216 --> 00:09:18.391
+In file processing, they're inside each program.
+
+00:09:19.141 --> 00:09:22.608
+In a database, redundancy is planned and kept low.
+
+00:09:22.608 --> 00:09:26.075
+With files, each application makes its own copies.
+
+00:09:26.825 --> 00:09:30.954
+And a database is built to be shared, through views and permissions.
+
+00:09:30.954 --> 00:09:33.566
+A file belongs to the program that made it.
+
+00:09:34.316 --> 00:09:37.061
+Then finish with the cost, so it's balanced.
+
+00:09:37.061 --> 00:09:40.305
+A database needs skilled people, and careful backup.
+
+00:09:40.305 --> 00:09:43.361
+That's a complete answer, in about six sentences.
+
+00:09:45.611 --> 00:09:48.065
+So, one move, and a lot of consequences.
+
+00:09:48.065 --> 00:09:50.763
+We took the description out of the programs.
+
+00:09:50.763 --> 00:09:54.934
+That gave us data independence, and nearly everything else followed.
+
+00:09:55.684 --> 00:09:57.777
+The DBMS sits in the middle.
+
+00:09:57.777 --> 00:10:00.319
+The repository holds the metadata.
+
+00:10:00.319 --> 00:10:04.879
+And relationships are just matching values in common columns.
+
+00:10:05.629 --> 00:10:10.000
+Before the quiz, try saying the seven components from memory.
+
+00:10:10.000 --> 00:10:15.589
+Repository, DBMS, database, applications, interface, design tools, and people.
+
+00:10:15.589 --> 00:10:21.394
+Then see whether you can give two benefits and two costs, with a reason for each.
+
+00:10:22.144 --> 00:10:26.048
+Next time, we'll ask how you'd actually go about building one of these.

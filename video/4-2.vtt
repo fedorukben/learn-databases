@@ -1,0 +1,592 @@
+WEBVTT
+
+00:00:00.800 --> 00:00:01.835
+The tables exist.
+
+00:00:01.835 --> 00:00:06.219
+Now they need something in them, and then we can start asking questions.
+
+00:00:06.969 --> 00:00:09.100
+This is where SQL gets enjoyable.
+
+00:00:09.100 --> 00:00:14.201
+It's also where you'll spend most of Assignment 2, and a good part of the exam.
+
+00:00:14.951 --> 00:00:19.162
+There's one idea in here that explains more errors than anything else.
+
+00:00:19.162 --> 00:00:21.268
+It's about the order things run in.
+
+00:00:21.268 --> 00:00:22.652
+So listen for that one.
+
+00:00:24.902 --> 00:00:25.958
+INSERT adds a row.
+
+00:00:25.958 --> 00:00:31.238
+You name the table, then the columns you're filling in, then the values in the same order.
+
+00:00:31.988 --> 00:00:34.802
+You're allowed to leave out the list of columns.
+
+00:00:34.802 --> 00:00:35.447
+I wouldn't.
+
+00:00:35.447 --> 00:00:41.545
+If somebody adds a column next year, your statement breaks, or worse, it puts values in the wrong place.
+
+00:00:42.295 --> 00:00:44.042
+Text goes in single quotes.
+
+00:00:44.042 --> 00:00:44.948
+Numbers don't.
+
+00:00:44.948 --> 00:00:48.247
+Anything you leave out gets its default, or a null.
+
+00:00:50.497 --> 00:00:53.265
+UPDATE changes rows that are already there.
+
+00:00:53.265 --> 00:00:56.612
+SET says what changes, and it can use the old value.
+
+00:00:56.612 --> 00:00:58.028
+WHERE says which rows.
+
+00:00:58.778 --> 00:01:00.181
+DELETE is even simpler.
+
+00:01:00.181 --> 00:01:02.682
+It removes whatever rows WHERE picks out.
+
+00:01:03.432 --> 00:01:05.651
+So, what happens if you forget the WHERE?
+
+00:01:16.401 --> 00:01:17.086
+Every row.
+
+00:01:17.086 --> 00:01:19.210
+Every tool goes up by a dollar.
+
+00:01:19.210 --> 00:01:20.923
+Or, every row is deleted.
+
+00:01:20.923 --> 00:01:23.526
+The database won't ask if you're sure.
+
+00:01:24.276 --> 00:01:26.926
+Here's a habit that's saved a lot of people.
+
+00:01:26.926 --> 00:01:29.816
+Write it as a SELECT first, with the same WHERE.
+
+00:01:29.816 --> 00:01:30.840
+Look at the rows.
+
+00:01:30.840 --> 00:01:34.815
+If those are the ones you meant, change the word SELECT to DELETE.
+
+00:01:37.065 --> 00:01:37.825
+Now, SELECT.
+
+00:01:37.825 --> 00:01:41.374
+Which tools cost less than five dollars, cheapest first?
+
+00:01:42.124 --> 00:01:44.163
+SELECT is the columns you want.
+
+00:01:44.163 --> 00:01:45.346
+FROM is the table.
+
+00:01:45.346 --> 00:01:46.662
+WHERE is which rows.
+
+00:01:46.662 --> 00:01:47.977
+ORDER BY sorts them.
+
+00:01:47.977 --> 00:01:50.871
+If you want the highest first, you add DESC.
+
+00:01:51.621 --> 00:01:53.345
+And if you leave out ORDER BY?
+
+00:01:53.345 --> 00:01:55.300
+You'll get the rows in some order.
+
+00:01:55.300 --> 00:01:56.795
+It might even look sorted.
+
+00:01:56.795 --> 00:02:00.129
+But nothing's been promised, and it could change tomorrow.
+
+00:02:00.129 --> 00:02:01.797
+If the order matters, say so.
+
+00:02:04.047 --> 00:02:05.775
+A few tools for the WHERE clause.
+
+00:02:06.525 --> 00:02:08.253
+BETWEEN includes both ends.
+
+00:02:08.253 --> 00:02:10.301
+So three counts, and six counts.
+
+00:02:11.051 --> 00:02:12.114
+IN checks a list.
+
+00:02:12.114 --> 00:02:14.741
+It's tidier than writing OR over and over.
+
+00:02:15.491 --> 00:02:16.902
+LIKE matches a pattern.
+
+00:02:16.902 --> 00:02:20.642
+The percent sign is any number of characters, including none.
+
+00:02:20.642 --> 00:02:23.278
+So this one finds Saw anywhere in the name.
+
+00:02:24.028 --> 00:02:26.691
+And the underscore is exactly one character.
+
+00:02:26.691 --> 00:02:28.628
+So what does the last one match?
+
+00:02:28.628 --> 00:02:29.596
+Say it in words.
+
+00:02:42.346 --> 00:02:44.937
+Anything with an a as the second letter.
+
+00:02:44.937 --> 00:02:46.362
+Hand Saw, for example.
+
+00:02:46.362 --> 00:02:49.535
+One character, then an a, then whatever you like.
+
+00:02:51.785 --> 00:02:52.743
+Here's a trap.
+
+00:02:52.743 --> 00:02:58.008
+I want members from Ajax or Whitby, who joined after June twenty twenty-five.
+
+00:02:58.008 --> 00:02:59.103
+Does this do it?
+
+00:03:13.853 --> 00:03:14.563
+It doesn't.
+
+00:03:14.563 --> 00:03:18.435
+AND goes first, the way multiplication goes before addition.
+
+00:03:18.435 --> 00:03:20.694
+So the date only applies to Whitby.
+
+00:03:20.694 --> 00:03:23.986
+You'd get everyone from Ajax, whenever they joined.
+
+00:03:24.736 --> 00:03:25.715
+Brackets fix it.
+
+00:03:25.715 --> 00:03:29.633
+Whenever you mix AND with OR, use brackets, even if you're sure.
+
+00:03:29.633 --> 00:03:32.693
+It costs nothing, and the next person can read it.
+
+00:03:34.943 --> 00:03:37.695
+Now nulls, which are strange until you see why.
+
+00:03:38.445 --> 00:03:39.762
+Null means unknown.
+
+00:03:39.762 --> 00:03:43.227
+So, is an unknown email equal to an unknown email?
+
+00:03:43.227 --> 00:03:44.682
+Well, you don't know.
+
+00:03:44.682 --> 00:03:47.315
+The answer isn't yes, and it isn't no.
+
+00:03:47.315 --> 00:03:48.216
+It's unknown.
+
+00:03:48.966 --> 00:03:52.063
+And WHERE only keeps rows where the answer is yes.
+
+00:03:52.063 --> 00:03:54.293
+So equals null never finds anything.
+
+00:03:54.293 --> 00:03:55.842
+No error message, either.
+
+00:03:55.842 --> 00:03:59.249
+You just get an empty result, and wonder what happened.
+
+00:03:59.999 --> 00:04:01.919
+Use IS NULL, or IS NOT NULL.
+
+00:04:02.669 --> 00:04:04.756
+And it gets you in quieter ways.
+
+00:04:04.756 --> 00:04:06.712
+This says, city is not Oshawa.
+
+00:04:06.712 --> 00:04:09.517
+If somebody's city is null, do they appear?
+
+00:04:10.267 --> 00:04:10.900
+They don't.
+
+00:04:10.900 --> 00:04:11.707
+Unknown again.
+
+00:04:11.707 --> 00:04:14.875
+If you want them too, you have to add, or city is null.
+
+00:04:17.125 --> 00:04:18.281
+Next, summarizing.
+
+00:04:18.281 --> 00:04:21.429
+There are five functions you'll use all the time.
+
+00:04:21.429 --> 00:04:23.549
+Count, sum, average, min and max.
+
+00:04:23.549 --> 00:04:28.623
+They're called aggregates, because they take many rows, and give you one value.
+
+00:04:29.373 --> 00:04:30.968
+Count has some variety.
+
+00:04:30.968 --> 00:04:32.424
+COUNT(*) counts rows.
+
+00:04:32.424 --> 00:04:33.811
+We have six members.
+
+00:04:34.561 --> 00:04:37.394
+COUNT(email) counts the emails that aren't null.
+
+00:04:37.394 --> 00:04:39.873
+Two people don't have one, so that's four.
+
+00:04:40.623 --> 00:04:43.683
+And count distinct city counts the different cities.
+
+00:04:43.683 --> 00:04:44.036
+Three.
+
+00:04:44.786 --> 00:04:50.077
+When you're asked how many different something, that word, different, is telling you to use DISTINCT.
+
+00:04:52.327 --> 00:04:56.363
+Now, one average for the whole table is a scalar aggregate.
+
+00:04:56.363 --> 00:04:57.047
+One value.
+
+00:04:57.047 --> 00:04:59.509
+But often you want one per category.
+
+00:04:59.509 --> 00:05:00.604
+That's GROUP BY.
+
+00:05:01.354 --> 00:05:05.239
+The database puts the rows in piles, one for each category.
+
+00:05:05.239 --> 00:05:07.808
+Then it takes the average of each pile.
+
+00:05:07.808 --> 00:05:09.783
+You get one row for each pile.
+
+00:05:09.783 --> 00:05:11.957
+That's called a vector aggregate.
+
+00:05:12.707 --> 00:05:14.982
+And here's a rule to learn by heart.
+
+00:05:14.982 --> 00:05:19.469
+Everything in SELECT has to be in the GROUP BY, or inside an aggregate.
+
+00:05:20.219 --> 00:05:21.309
+What if I add name?
+
+00:05:21.309 --> 00:05:25.437
+There are three power tools in that pile, and I get only one row for it.
+
+00:05:25.437 --> 00:05:26.928
+Whose name should it show?
+
+00:05:26.928 --> 00:05:28.247
+There's no good answer.
+
+00:05:28.247 --> 00:05:29.222
+So it's an error.
+
+00:05:29.972 --> 00:05:34.464
+Once you picture the piles, that rule isn't something you memorize any more.
+
+00:05:34.464 --> 00:05:35.647
+It just makes sense.
+
+00:05:37.897 --> 00:05:39.347
+So here's the big idea.
+
+00:05:39.347 --> 00:05:40.798
+You write SELECT first.
+
+00:05:40.798 --> 00:05:42.374
+But it doesn't run first.
+
+00:05:42.374 --> 00:05:45.086
+Let's follow one query all the way through.
+
+00:05:45.836 --> 00:05:47.056
+It starts with FROM.
+
+00:05:47.056 --> 00:05:47.910
+Get the table.
+
+00:05:47.910 --> 00:05:48.887
+All eight tools.
+
+00:05:49.637 --> 00:05:50.270
+Then WHERE.
+
+00:05:50.270 --> 00:05:54.821
+It looks at one row at a time, and the hand saw is out, because its fee is two.
+
+00:05:55.571 --> 00:05:56.409
+Then GROUP BY.
+
+00:05:56.409 --> 00:05:58.685
+The seven that are left go into piles.
+
+00:05:59.435 --> 00:06:00.218
+Then HAVING.
+
+00:06:00.218 --> 00:06:02.434
+This is like WHERE, but for piles.
+
+00:06:02.434 --> 00:06:04.064
+Is the average over five?
+
+00:06:04.064 --> 00:06:07.585
+The hand tools average four, so that entire pile goes.
+
+00:06:08.335 --> 00:06:09.655
+And only now, SELECT.
+
+00:06:09.655 --> 00:06:13.113
+It works out the columns, and gives the average a name.
+
+00:06:13.863 --> 00:06:16.061
+Last, ORDER BY sorts what's left.
+
+00:06:16.811 --> 00:06:19.883
+From, where, group by, having, select, order by.
+
+00:06:19.883 --> 00:06:22.251
+That order answers so many questions.
+
+00:06:24.501 --> 00:06:26.573
+Why can't you put an average in WHERE?
+
+00:06:26.573 --> 00:06:29.245
+Because when WHERE runs, there are no groups yet.
+
+00:06:29.245 --> 00:06:31.317
+There's nothing to take an average of.
+
+00:06:31.317 --> 00:06:32.735
+That's what HAVING is for.
+
+00:06:33.485 --> 00:06:36.198
+Why can't WHERE use a name you made up in SELECT?
+
+00:06:36.198 --> 00:06:37.859
+Because SELECT hasn't run yet.
+
+00:06:38.609 --> 00:06:40.243
+And why can ORDER BY use it?
+
+00:06:40.243 --> 00:06:41.702
+Because that comes after.
+
+00:06:42.452 --> 00:06:43.919
+So here's how to choose.
+
+00:06:43.919 --> 00:06:46.670
+If the condition is about one row, use WHERE.
+
+00:06:46.670 --> 00:06:48.748
+If it's about a group, use HAVING.
+
+00:06:48.748 --> 00:06:51.988
+And if it has an aggregate in it, it's about a group.
+
+00:06:54.238 --> 00:06:55.364
+Try these three.
+
+00:06:55.364 --> 00:06:56.350
+Row, or group?
+
+00:07:15.100 --> 00:07:16.216
+The first is WHERE.
+
+00:07:16.216 --> 00:07:18.449
+You can decide by looking at one tool.
+
+00:07:19.199 --> 00:07:20.329
+The second is HAVING.
+
+00:07:20.329 --> 00:07:21.781
+You need to count the pile.
+
+00:07:22.531 --> 00:07:26.395
+And the third is HAVING as well, even though it talks about members.
+
+00:07:26.395 --> 00:07:29.123
+You'd group the loans by member, and count them.
+
+00:07:31.373 --> 00:07:33.345
+Let's build one from a sentence.
+
+00:07:33.345 --> 00:07:37.104
+For loans since October first, how many has each member made?
+
+00:07:37.104 --> 00:07:40.247
+Only those with two or more, and the busiest first.
+
+00:07:40.997 --> 00:07:42.426
+Try it before I start.
+
+00:07:42.426 --> 00:07:43.984
+Go in the order it runs.
+
+00:08:12.734 --> 00:08:13.329
+From loan.
+
+00:08:13.329 --> 00:08:14.935
+That's where the loans are.
+
+00:08:14.935 --> 00:08:17.790
+Since October is about one row, so that's WHERE.
+
+00:08:18.540 --> 00:08:19.410
+Each member.
+
+00:08:19.410 --> 00:08:22.312
+The word each is nearly always GROUP BY.
+
+00:08:22.312 --> 00:08:23.980
+So, group by member ID.
+
+00:08:24.730 --> 00:08:26.563
+Two or more is about the group.
+
+00:08:26.563 --> 00:08:28.869
+HAVING, count of star, is at least two.
+
+00:08:29.619 --> 00:08:31.919
+Then SELECT the member, and the count.
+
+00:08:31.919 --> 00:08:34.461
+And busiest first is ORDER BY, descending.
+
+00:08:35.211 --> 00:08:36.585
+Two members come back.
+
+00:08:36.585 --> 00:08:38.771
+One and three, with two loans each.
+
+00:08:38.771 --> 00:08:45.579
+Member one has three loans altogether, but the first was in September, so WHERE removed it before we counted.
+
+00:08:46.329 --> 00:08:48.695
+That's worth thinking about for a second.
+
+00:08:48.695 --> 00:08:50.541
+WHERE changes what gets counted.
+
+00:08:50.541 --> 00:08:51.407
+HAVING doesn't.
+
+00:08:53.657 --> 00:08:56.882
+Here's a small experiment that's worth doing yourself.
+
+00:08:56.882 --> 00:09:01.123
+Take the date condition out of that query completely, and run it again.
+
+00:09:01.873 --> 00:09:04.353
+Now member one has three loans, not two.
+
+00:09:04.353 --> 00:09:06.213
+The HAVING line didn't change.
+
+00:09:06.213 --> 00:09:07.143
+The answer did.
+
+00:09:07.893 --> 00:09:11.273
+So when you read a question, sort the conditions first.
+
+00:09:11.273 --> 00:09:13.363
+Which ones are about a single row?
+
+00:09:13.363 --> 00:09:14.838
+Which are about a group?
+
+00:09:14.838 --> 00:09:18.218
+Write W beside the first kind, and H beside the second.
+
+00:09:18.218 --> 00:09:23.381
+It takes ten seconds, and it settles most of the query before you've typed anything.
+
+00:09:25.631 --> 00:09:27.121
+One last thing, quickly.
+
+00:09:27.121 --> 00:09:29.418
+An index is like the index in a book.
+
+00:09:29.418 --> 00:09:33.951
+It lets the database jump to the right rows, without reading all of them.
+
+00:09:34.701 --> 00:09:37.182
+It never changes the answer to a query.
+
+00:09:37.182 --> 00:09:38.773
+Only how fast you get it.
+
+00:09:38.773 --> 00:09:43.163
+And there's a cost, because every insert has to update the index too.
+
+00:09:43.163 --> 00:09:45.581
+We'll look at choosing them in Unit 6.
+
+00:09:47.831 --> 00:09:50.874
+So, if you remember one thing, make it the order.
+
+00:09:50.874 --> 00:09:53.856
+From, where, group by, having, select, order by.
+
+00:09:53.856 --> 00:09:59.073
+When a query fails, walk through it in that order, and ask what exists at each step.
+
+00:09:59.823 --> 00:10:02.150
+There are nine drills under this video.
+
+00:10:02.150 --> 00:10:04.953
+They check your answer against a real database.
+
+00:10:04.953 --> 00:10:09.189
+Do a few today, without the hints, and come back tomorrow for the rest.
+
+00:10:09.939 --> 00:10:12.156
+Everything so far used one table.
+
+00:10:12.156 --> 00:10:13.971
+Next, we put them together.

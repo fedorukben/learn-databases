@@ -1,0 +1,541 @@
+WEBVTT
+
+00:00:00.800 --> 00:00:03.043
+This is the last section of the course.
+
+00:00:03.043 --> 00:00:06.091
+And in a way, it's about everything that came before.
+
+00:00:06.991 --> 00:00:11.603
+You can have a perfect design, the fastest indexes, and a beautiful warehouse.
+
+00:00:11.603 --> 00:00:17.103
+And if somebody typed the wrong postal code, you'll still send the letter to the wrong house.
+
+00:00:18.003 --> 00:00:20.365
+So how do you know if your data are any good?
+
+00:00:20.365 --> 00:00:22.675
+And if they aren't, what do you do about it?
+
+00:00:25.075 --> 00:00:26.648
+Let's start with people.
+
+00:00:26.648 --> 00:00:31.173
+Data governance is how an organization decides things about its data.
+
+00:00:31.173 --> 00:00:32.419
+Who sets the rules?
+
+00:00:32.419 --> 00:00:34.124
+Who settles the arguments?
+
+00:00:34.124 --> 00:00:34.845
+Who checks?
+
+00:00:35.745 --> 00:00:38.656
+At the top, there may be a chief data officer.
+
+00:00:38.656 --> 00:00:43.276
+That's an executive, who answers for data across the entire organization.
+
+00:00:44.176 --> 00:00:47.198
+And close to the ground, there are data stewards.
+
+00:00:47.198 --> 00:00:49.603
+Each one looks after a particular area.
+
+00:00:49.603 --> 00:00:52.069
+One for members, say, and one for tools.
+
+00:00:52.969 --> 00:00:56.553
+Where should a steward come from, the IT department, or the front desk?
+
+00:01:09.453 --> 00:01:10.900
+Usually the front desk.
+
+00:01:10.900 --> 00:01:12.976
+Or whoever really uses that data.
+
+00:01:12.976 --> 00:01:17.003
+They know what it's supposed to mean, and which mistakes matter.
+
+00:01:17.003 --> 00:01:18.324
+IT can build a check.
+
+00:01:18.324 --> 00:01:21.784
+But they can't tell you that nobody's called Test Test.
+
+00:01:24.184 --> 00:01:25.820
+So what do we mean by quality?
+
+00:01:25.820 --> 00:01:27.564
+There are eight characteristics.
+
+00:01:27.564 --> 00:01:29.581
+I'd learn them in two groups of four.
+
+00:01:30.481 --> 00:01:33.069
+The first four are about the values.
+
+00:01:33.069 --> 00:01:33.572
+Unique.
+
+00:01:33.572 --> 00:01:35.585
+Each thing is recorded once.
+
+00:01:35.585 --> 00:01:36.231
+Accurate.
+
+00:01:36.231 --> 00:01:38.100
+It matches the real world.
+
+00:01:38.100 --> 00:01:38.891
+Consistent.
+
+00:01:38.891 --> 00:01:41.550
+Related values agree with each other.
+
+00:01:41.550 --> 00:01:42.485
+And complete.
+
+00:01:42.485 --> 00:01:44.497
+Nothing required is missing.
+
+00:01:45.397 --> 00:01:46.426
+The second four.
+
+00:01:46.426 --> 00:01:49.191
+Timely means it arrives soon enough to use.
+
+00:01:49.191 --> 00:01:52.405
+Current means it's recent enough to still be true.
+
+00:01:52.405 --> 00:01:55.106
+Conformant means it's in the right format.
+
+00:01:55.106 --> 00:01:57.806
+And referential integrity, which you know.
+
+00:01:57.806 --> 00:01:59.413
+What it points to exists.
+
+00:02:01.813 --> 00:02:05.760
+People mix up timely and current, so here's one example of each.
+
+00:02:06.660 --> 00:02:09.122
+The branches send in their stock counts.
+
+00:02:09.122 --> 00:02:13.616
+The counts are right, but they show up at noon, and the van left at nine.
+
+00:02:13.616 --> 00:02:14.724
+That's not timely.
+
+00:02:15.624 --> 00:02:18.391
+A member's phone number was right, three years ago.
+
+00:02:18.391 --> 00:02:19.421
+That's not current.
+
+00:02:20.321 --> 00:02:23.219
+So timely is about the delay before you got it.
+
+00:02:23.219 --> 00:02:25.377
+Current is about how old it is now.
+
+00:02:27.777 --> 00:02:28.223
+Now you.
+
+00:02:28.223 --> 00:02:30.956
+Which characteristic has failed in each of these?
+
+00:02:57.856 --> 00:02:59.467
+The first is uniqueness.
+
+00:02:59.467 --> 00:03:01.077
+One person, two records.
+
+00:03:01.977 --> 00:03:03.530
+The second is conformance.
+
+00:03:03.530 --> 00:03:06.457
+It's got too many characters to be a postal code.
+
+00:03:07.357 --> 00:03:09.533
+The third is referential integrity.
+
+00:03:10.433 --> 00:03:12.083
+And the fourth is accuracy.
+
+00:03:12.083 --> 00:03:14.039
+Nobody has joined in the future.
+
+00:03:14.939 --> 00:03:16.366
+Notice something, though.
+
+00:03:16.366 --> 00:03:18.536
+A computer could catch the last three.
+
+00:03:18.536 --> 00:03:20.706
+The first one needs a bit of judgment.
+
+00:03:20.706 --> 00:03:22.533
+They might really be two people.
+
+00:03:24.933 --> 00:03:26.200
+Where does it come from?
+
+00:03:26.200 --> 00:03:30.053
+Some of it comes from outside, and you don't control how they collect it.
+
+00:03:30.953 --> 00:03:33.245
+Some comes from having several copies.
+
+00:03:33.245 --> 00:03:35.476
+We said that in the very first video.
+
+00:03:36.376 --> 00:03:38.156
+A lot comes from data entry.
+
+00:03:38.156 --> 00:03:41.335
+And before you blame the person, look at the form.
+
+00:03:41.335 --> 00:03:49.283
+If there's a line of people, and the form insists on a phone number, you'll get a lot of five five five, five five five five.
+
+00:03:50.183 --> 00:03:52.803
+And the last one is about the organization.
+
+00:03:52.803 --> 00:03:57.372
+If nobody's asked to care, and nobody's given time for it, it won't happen.
+
+00:03:59.772 --> 00:04:01.668
+So here's how you go about it.
+
+00:04:01.668 --> 00:04:04.890
+Six steps, and this list is worth knowing by heart.
+
+00:04:04.890 --> 00:04:06.407
+It's in the sample exam.
+
+00:04:07.307 --> 00:04:07.549
+One.
+
+00:04:07.549 --> 00:04:09.122
+Get the business on board.
+
+00:04:09.122 --> 00:04:10.877
+Show them what bad data cost.
+
+00:04:10.877 --> 00:04:14.325
+If you skip this one, nobody will pay for the other five.
+
+00:04:15.225 --> 00:04:15.476
+Two.
+
+00:04:15.476 --> 00:04:16.040
+Audit it.
+
+00:04:16.040 --> 00:04:17.982
+Go through the data, and count.
+
+00:04:17.982 --> 00:04:18.984
+How many blanks?
+
+00:04:18.984 --> 00:04:20.237
+How many duplicates?
+
+00:04:20.237 --> 00:04:22.116
+What are the strangest values?
+
+00:04:23.016 --> 00:04:23.419
+Three.
+
+00:04:23.419 --> 00:04:24.225
+Stewardship.
+
+00:04:24.225 --> 00:04:26.643
+Give people responsibility, by name.
+
+00:04:27.543 --> 00:04:27.861
+Four.
+
+00:04:27.861 --> 00:04:29.771
+Improve how data are captured.
+
+00:04:29.771 --> 00:04:31.745
+That's where most errors begin.
+
+00:04:32.645 --> 00:04:32.963
+Five.
+
+00:04:32.963 --> 00:04:34.996
+Use modern tools and principles.
+
+00:04:34.996 --> 00:04:38.299
+There's software that finds duplicates, for example.
+
+00:04:39.199 --> 00:04:39.698
+And six.
+
+00:04:39.698 --> 00:04:41.257
+Total quality management.
+
+00:04:41.257 --> 00:04:43.940
+That means it isn't a project, with an end.
+
+00:04:43.940 --> 00:04:46.623
+You keep measuring, and you keep improving.
+
+00:04:47.523 --> 00:04:50.744
+Look away from the screen now, and see how many you can say.
+
+00:05:15.644 --> 00:05:19.656
+Business, audit, stewards, capture, technology, total quality.
+
+00:05:19.656 --> 00:05:22.050
+If you got four, that's a good start.
+
+00:05:22.050 --> 00:05:23.473
+Try it again tomorrow.
+
+00:05:25.873 --> 00:05:29.619
+If there's one idea to keep from this section, it's this one.
+
+00:05:29.619 --> 00:05:33.672
+Every night, the warehouse load corrects two hundred postal codes.
+
+00:05:33.672 --> 00:05:34.962
+The same two hundred.
+
+00:05:34.962 --> 00:05:35.514
+It works.
+
+00:05:35.514 --> 00:05:36.988
+So what's wrong with it?
+
+00:05:49.888 --> 00:05:53.005
+You're mopping the floor, and the tap's still running.
+
+00:05:53.005 --> 00:05:55.256
+The desk system still has the bad ones.
+
+00:05:55.256 --> 00:05:57.333
+And new ones are arriving every day.
+
+00:05:58.233 --> 00:06:00.061
+So go to where they're typed in.
+
+00:06:00.061 --> 00:06:04.632
+Check the format, right there, while the person's still standing at the counter.
+
+00:06:04.632 --> 00:06:06.745
+Then there's nothing to fix at night.
+
+00:06:09.145 --> 00:06:13.590
+If all of this feels like a lot, begin with one table, and one problem.
+
+00:06:13.590 --> 00:06:15.030
+Say, duplicate members.
+
+00:06:15.030 --> 00:06:16.094
+Count them today.
+
+00:06:16.094 --> 00:06:20.163
+Change the form, so that it searches before it adds somebody new.
+
+00:06:20.163 --> 00:06:21.791
+Merge the ones you've got.
+
+00:06:21.791 --> 00:06:23.481
+And count again in a month.
+
+00:06:24.381 --> 00:06:27.018
+Now you've got a result that you can show people.
+
+00:06:27.018 --> 00:06:30.355
+And that's how you get the business on board for the next one.
+
+00:06:32.755 --> 00:06:34.634
+There's another side to quality.
+
+00:06:34.634 --> 00:06:36.160
+The data could be perfect.
+
+00:06:36.160 --> 00:06:39.155
+But if the system's down, that doesn't help anyone.
+
+00:06:40.055 --> 00:06:42.330
+Ninety-nine percent sounds excellent.
+
+00:06:42.330 --> 00:06:46.633
+But there are eight thousand, seven hundred and sixty hours in a year.
+
+00:06:46.633 --> 00:06:49.646
+One percent of that is almost eighty-eight hours.
+
+00:06:49.646 --> 00:06:52.044
+That's more than three and a half days.
+
+00:06:52.944 --> 00:06:55.760
+Ninety-nine point nine is under nine hours.
+
+00:06:56.660 --> 00:06:59.414
+And with one more nine, it's less than an hour.
+
+00:06:59.414 --> 00:07:00.585
+For the entire year.
+
+00:07:01.485 --> 00:07:03.970
+Each nine costs more than the one before it.
+
+00:07:03.970 --> 00:07:05.325
+So how many do you need?
+
+00:07:07.725 --> 00:07:09.207
+Here's how you'd decide.
+
+00:07:09.207 --> 00:07:11.801
+A shop makes two thousand dollars an hour.
+
+00:07:11.801 --> 00:07:16.926
+Going from ninety-nine to ninety-nine point nine would cost ninety thousand a year.
+
+00:07:16.926 --> 00:07:17.667
+Should they?
+
+00:07:44.567 --> 00:07:49.025
+At ninety-nine percent, they could be down for about eighty-eight hours.
+
+00:07:49.025 --> 00:07:51.379
+At ninety-nine point nine, about nine.
+
+00:07:51.379 --> 00:07:53.484
+So they'd save seventy-nine hours.
+
+00:07:54.384 --> 00:07:58.839
+Seventy-nine times two thousand is a hundred and fifty-eight thousand.
+
+00:07:58.839 --> 00:08:00.366
+That's more than ninety.
+
+00:08:00.366 --> 00:08:01.957
+So on those numbers, yes.
+
+00:08:02.857 --> 00:08:04.875
+But a good answer adds something.
+
+00:08:04.875 --> 00:08:07.259
+Does an hour down really lose the sale?
+
+00:08:07.259 --> 00:08:09.337
+Or do people just come back later?
+
+00:08:09.337 --> 00:08:12.393
+And is there other harm, like to their reputation?
+
+00:08:13.293 --> 00:08:16.963
+For the tool library, honestly, ninety-nine might be fine.
+
+00:08:19.363 --> 00:08:20.920
+And how do you keep it running?
+
+00:08:20.920 --> 00:08:22.477
+Match the measure to the cause.
+
+00:08:23.377 --> 00:08:28.071
+If hardware fails, you want a spare, or a second copy that's ready to take over.
+
+00:08:28.071 --> 00:08:32.060
+If data are lost, you want backups, and you want to have tried them.
+
+00:08:32.960 --> 00:08:37.006
+If people make mistakes, you want clear procedures, and training.
+
+00:08:37.006 --> 00:08:40.367
+Maintenance used to mean closing down for the weekend.
+
+00:08:40.367 --> 00:08:43.666
+Now a lot of it can be done while people are working.
+
+00:08:43.666 --> 00:08:46.592
+And networks need watching, and a second route.
+
+00:08:48.992 --> 00:08:49.940
+One last idea.
+
+00:08:49.940 --> 00:08:52.106
+Priya is still in three systems.
+
+00:08:52.106 --> 00:08:54.475
+The desk, the website, and billing.
+
+00:08:55.375 --> 00:08:59.959
+Master data management is how you end up with one trusted version of her.
+
+00:08:59.959 --> 00:09:02.031
+People call it the golden record.
+
+00:09:02.931 --> 00:09:04.227
+There are three ways.
+
+00:09:04.227 --> 00:09:08.733
+An identity registry leaves the records where they are, and keeps a list.
+
+00:09:08.733 --> 00:09:11.635
+This one, that one, and that one are all Priya.
+
+00:09:12.535 --> 00:09:15.021
+An integration hub passes changes along.
+
+00:09:15.021 --> 00:09:18.999
+She updates her address on the website, and the others are told.
+
+00:09:19.899 --> 00:09:25.597
+And the persistent approach keeps the golden record in one place, and everybody uses that one.
+
+00:09:25.597 --> 00:09:28.688
+It's the strongest, and it's the hardest to set up.
+
+00:09:31.088 --> 00:09:32.492
+So that's data quality.
+
+00:09:32.492 --> 00:09:34.017
+Eight things to look for.
+
+00:09:34.017 --> 00:09:35.482
+Six steps to improve it.
+
+00:09:35.482 --> 00:09:38.960
+And if you can only do one thing, fix it where it starts.
+
+00:09:39.860 --> 00:09:41.211
+And that's the course.
+
+00:09:41.211 --> 00:09:45.143
+We began with three programs, and three versions of one address.
+
+00:09:45.143 --> 00:09:54.111
+Since then, you've designed a database, normalized it, built it, queried it, protected it, and turned it into something that can answer questions.
+
+00:09:55.011 --> 00:09:57.789
+And it finishes in the same place that it started.
+
+00:09:57.789 --> 00:09:58.567
+Is this right?
+
+00:09:58.567 --> 00:09:59.789
+And how would we know?
+
+00:10:00.689 --> 00:10:02.553
+Now go and do the sample exam.
+
+00:10:02.553 --> 00:10:04.665
+Closed book, with a clock running.
+
+00:10:04.665 --> 00:10:07.833
+You'll find out very quickly what to look at again.
+
+00:10:07.833 --> 00:10:08.455
+Good luck.

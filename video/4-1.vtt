@@ -1,0 +1,556 @@
+WEBVTT
+
+00:00:00.800 --> 00:00:04.427
+We've drawn the tool library, and we've designed its tables.
+
+00:00:04.427 --> 00:00:06.059
+They're all still on paper.
+
+00:00:06.059 --> 00:00:08.053
+In this video, we make them real.
+
+00:00:08.803 --> 00:00:11.993
+We'll write CREATE TABLE statements, from a blank page.
+
+00:00:11.993 --> 00:00:16.227
+And we'll let the database enforce the rules we've been so careful about.
+
+00:00:16.977 --> 00:00:19.407
+Before you go further, a suggestion.
+
+00:00:19.407 --> 00:00:24.199
+Have the drills under this video open, or PostgreSQL if it's installed.
+
+00:00:24.199 --> 00:00:25.954
+SQL is like an instrument.
+
+00:00:25.954 --> 00:00:27.574
+Watching helps a little.
+
+00:00:27.574 --> 00:00:28.924
+Playing helps a lot.
+
+00:00:31.174 --> 00:00:33.094
+SQL comes in three groups.
+
+00:00:33.844 --> 00:00:37.663
+Data definition language, or DDL, is about structure.
+
+00:00:37.663 --> 00:00:40.905
+Make a table, change a table, remove a table.
+
+00:00:41.655 --> 00:00:45.699
+Data manipulation language, DML, is about the rows inside.
+
+00:00:45.699 --> 00:00:50.231
+Add them, change them, delete them, and ask questions about them.
+
+00:00:50.981 --> 00:00:54.626
+And data control language, DCL, is about permission.
+
+00:00:54.626 --> 00:00:56.379
+Who's allowed to do what.
+
+00:00:57.129 --> 00:00:57.759
+Quick test.
+
+00:00:57.759 --> 00:00:59.193
+Changing a member's city.
+
+00:00:59.193 --> 00:00:59.881
+Which group?
+
+00:01:08.131 --> 00:01:08.904
+That's DML.
+
+00:01:08.904 --> 00:01:11.223
+You're changing a value in a row.
+
+00:01:11.223 --> 00:01:16.003
+Adding a city column would be DDL, since that changes the structure.
+
+00:01:18.253 --> 00:01:20.354
+Two words you'll need for the exam.
+
+00:01:20.354 --> 00:01:22.216
+A schema, here, is a container.
+
+00:01:22.216 --> 00:01:26.359
+It holds the descriptions of your tables, your views, and your rules.
+
+00:01:27.109 --> 00:01:31.056
+A catalog is a set of schemas that together describe a database.
+
+00:01:31.806 --> 00:01:35.942
+And yes, schema is used in a slightly different way from Unit 1.
+
+00:01:35.942 --> 00:01:38.463
+There, it meant a level of description.
+
+00:01:38.463 --> 00:01:40.337
+Here, it's a named container.
+
+00:01:40.337 --> 00:01:42.793
+It's annoying, but you get used to it.
+
+00:01:45.043 --> 00:01:47.656
+Here's about the smallest useful table.
+
+00:01:47.656 --> 00:01:51.006
+CREATE TABLE, a name, and then a list in brackets.
+
+00:01:51.006 --> 00:01:53.619
+Each line is a column name, and a type.
+
+00:01:54.369 --> 00:01:55.924
+Commas between the lines.
+
+00:01:55.924 --> 00:01:57.666
+No comma after the last one.
+
+00:01:57.666 --> 00:02:03.329
+That missing or extra comma will be your most common error this month, so look there first.
+
+00:02:04.079 --> 00:02:04.882
+A few types.
+
+00:02:04.882 --> 00:02:06.557
+INTEGER is whole numbers.
+
+00:02:06.557 --> 00:02:09.905
+VARCHAR, with a number, is text up to that length.
+
+00:02:09.905 --> 00:02:15.397
+And NUMERIC six two means six digits altogether, with two after the decimal point.
+
+00:02:15.397 --> 00:02:18.009
+Use that for money, because it's exact.
+
+00:02:18.759 --> 00:02:19.519
+This works.
+
+00:02:19.519 --> 00:02:21.796
+But it'll accept nearly anything.
+
+00:02:21.796 --> 00:02:23.177
+A tool with no name.
+
+00:02:23.177 --> 00:02:25.040
+Two tools with the same ID.
+
+00:02:25.040 --> 00:02:26.973
+A fee of minus five hundred.
+
+00:02:27.723 --> 00:02:29.131
+So let's tighten it up.
+
+00:02:31.381 --> 00:02:35.239
+We'll build the loan table, and make one decision at a time.
+
+00:02:35.239 --> 00:02:36.332
+First, the types.
+
+00:02:36.332 --> 00:02:40.575
+An ID, a date, a slip number, a one-letter status, and the member.
+
+00:02:41.325 --> 00:02:41.745
+Second.
+
+00:02:41.745 --> 00:02:43.666
+Which ones have to be filled in?
+
+00:02:43.666 --> 00:02:46.127
+A loan needs an ID, a date, and a member.
+
+00:02:46.127 --> 00:02:47.447
+So those say NOT NULL.
+
+00:02:47.447 --> 00:02:52.248
+The slip number can wait, because maybe they haven't written the paper slip yet.
+
+00:02:52.998 --> 00:02:53.384
+Third.
+
+00:02:53.384 --> 00:02:54.800
+What has to be unique?
+
+00:02:54.800 --> 00:02:56.795
+The loan ID is the primary key.
+
+00:02:56.795 --> 00:03:00.785
+And slip numbers shouldn't repeat either, so that gets UNIQUE.
+
+00:03:01.535 --> 00:03:04.510
+You could ask, why not make them both primary keys?
+
+00:03:04.510 --> 00:03:06.201
+Because a table has only one.
+
+00:03:06.201 --> 00:03:09.001
+The others that could've been are marked unique.
+
+00:03:09.751 --> 00:03:10.202
+Fourth.
+
+00:03:10.202 --> 00:03:11.491
+How does it connect?
+
+00:03:11.491 --> 00:03:13.940
+Member ID references the member table.
+
+00:03:13.940 --> 00:03:16.066
+That one line is our foreign key.
+
+00:03:16.816 --> 00:03:17.205
+Fifth.
+
+00:03:17.205 --> 00:03:19.018
+Is there a sensible default?
+
+00:03:19.018 --> 00:03:21.090
+Loans nearly always start today.
+
+00:03:21.090 --> 00:03:24.133
+So if nobody gives a date, use the current one.
+
+00:03:24.883 --> 00:03:25.283
+Sixth.
+
+00:03:25.283 --> 00:03:27.083
+Any rules about the values?
+
+00:03:27.083 --> 00:03:30.083
+Status can be O, for out, or R, for returned.
+
+00:03:30.083 --> 00:03:32.883
+CHECK makes sure it's never anything else.
+
+00:03:33.633 --> 00:03:34.360
+And seventh.
+
+00:03:34.360 --> 00:03:36.237
+Create it, and add any indexes.
+
+00:03:36.237 --> 00:03:41.143
+We'll be looking up loans by member all the time, so that's a good place for one.
+
+00:03:41.893 --> 00:03:45.659
+Types, nulls, unique, foreign keys, defaults, checks, create.
+
+00:03:45.659 --> 00:03:50.042
+If you can walk through those seven questions, you can write any table.
+
+00:03:52.292 --> 00:03:54.148
+Let's connect that to Unit 3.
+
+00:03:54.148 --> 00:03:58.692
+We had entity integrity, referential integrity, and domain constraints.
+
+00:03:58.692 --> 00:03:59.652
+Which is which?
+
+00:04:10.902 --> 00:04:13.371
+Primary key gives you entity integrity.
+
+00:04:13.371 --> 00:04:14.827
+Unique, and never null.
+
+00:04:15.577 --> 00:04:18.417
+References gives you referential integrity.
+
+00:04:18.417 --> 00:04:20.399
+It has to point to a real row.
+
+00:04:21.149 --> 00:04:23.156
+And check is a domain constraint.
+
+00:04:23.156 --> 00:04:24.676
+It limits what's allowed.
+
+00:04:24.676 --> 00:04:26.866
+The data type does some of that too.
+
+00:04:27.616 --> 00:04:29.577
+So these aren't extra decoration.
+
+00:04:29.577 --> 00:04:36.469
+They're your design rules, written so the database can enforce them at three in the morning, when nobody's watching.
+
+00:04:38.719 --> 00:04:39.589
+Now loan item.
+
+00:04:39.589 --> 00:04:43.007
+Two foreign keys, and together they're the primary key.
+
+00:04:43.757 --> 00:04:45.763
+Look at where the primary key is.
+
+00:04:45.763 --> 00:04:49.773
+It has its own line, at the bottom, with both columns in brackets.
+
+00:04:50.523 --> 00:04:55.451
+What happens if you write PRIMARY KEY after loan ID, and again after tool ID?
+
+00:04:55.451 --> 00:04:56.539
+You get an error.
+
+00:04:56.539 --> 00:04:58.907
+You'd be asking for two primary keys.
+
+00:04:58.907 --> 00:05:01.659
+There's one key here, and it has two parts.
+
+00:05:02.409 --> 00:05:04.991
+And what about putting it only on loan ID?
+
+00:05:04.991 --> 00:05:06.220
+That runs perfectly.
+
+00:05:06.220 --> 00:05:07.572
+But what does it mean?
+
+00:05:18.822 --> 00:05:21.601
+It means each loan can have just one tool.
+
+00:05:21.601 --> 00:05:23.652
+The second drill gets rejected.
+
+00:05:23.652 --> 00:05:25.637
+So it's legal, and it's wrong.
+
+00:05:25.637 --> 00:05:27.556
+Those are the dangerous ones.
+
+00:05:27.556 --> 00:05:30.534
+The database will only enforce what you said.
+
+00:05:32.784 --> 00:05:34.847
+We talked about this with diagrams.
+
+00:05:34.847 --> 00:05:38.267
+If the parent row goes away, what happens to the children?
+
+00:05:39.017 --> 00:05:41.334
+You say so right on the foreign key.
+
+00:05:41.334 --> 00:05:46.675
+If a loan is deleted, its items mean nothing by themselves, so cascade makes sense.
+
+00:05:47.425 --> 00:05:52.111
+But if somebody tries to delete a tool that's been on loans, I'd want them stopped.
+
+00:05:52.111 --> 00:05:53.015
+That's restrict.
+
+00:05:53.765 --> 00:05:58.276
+If you don't write anything, the usual behaviour is to refuse the delete.
+
+00:05:58.276 --> 00:05:59.759
+Which is a safe default.
+
+00:06:02.009 --> 00:06:04.241
+Here's something that catches everybody.
+
+00:06:04.241 --> 00:06:07.087
+You can't reference a table that doesn't exist yet.
+
+00:06:07.837 --> 00:06:09.939
+So you create the parents first.
+
+00:06:09.939 --> 00:06:12.634
+Member and tool don't depend on anything.
+
+00:06:12.634 --> 00:06:14.802
+Then loan, since it needs member.
+
+00:06:14.802 --> 00:06:18.482
+And loan item last, because it needs both loan and tool.
+
+00:06:19.232 --> 00:06:22.140
+And if you're tearing it all down, you go backwards.
+
+00:06:22.140 --> 00:06:23.371
+The children go first.
+
+00:06:24.121 --> 00:06:29.497
+If you get an error saying a relation doesn't exist, check the order before you check the spelling.
+
+00:06:31.747 --> 00:06:32.629
+Things change.
+
+00:06:32.629 --> 00:06:40.067
+ALTER TABLE lets you add a column, remove one, or change its settings, without losing the rows that are already there.
+
+00:06:40.817 --> 00:06:42.051
+Now think about this.
+
+00:06:42.051 --> 00:06:46.694
+Four hundred members already exist, and you add a phone column that's NOT NULL.
+
+00:06:46.694 --> 00:06:49.457
+What's the phone number for those four hundred?
+
+00:06:59.207 --> 00:07:00.130
+There isn't one.
+
+00:07:00.130 --> 00:07:01.515
+So the database refuses.
+
+00:07:01.515 --> 00:07:07.633
+You can give it a default, or add it without the NOT NULL, fill in the numbers, and then tighten the rule.
+
+00:07:09.883 --> 00:07:11.580
+And these two get confused.
+
+00:07:11.580 --> 00:07:13.842
+DELETE FROM tool takes out the rows.
+
+00:07:13.842 --> 00:07:16.795
+The empty table is still there, ready for more.
+
+00:07:17.545 --> 00:07:20.274
+DROP TABLE removes the table itself.
+
+00:07:20.274 --> 00:07:23.381
+The columns, the constraints, everything.
+
+00:07:23.381 --> 00:07:25.503
+One is DML, the other's DDL.
+
+00:07:27.753 --> 00:07:28.379
+Your turn.
+
+00:07:28.379 --> 00:07:31.074
+The shop wants to take bookings in advance.
+
+00:07:31.074 --> 00:07:32.515
+Write the CREATE TABLE.
+
+00:07:32.515 --> 00:07:35.774
+Pause the video, and don't scroll down for help yet.
+
+00:08:03.524 --> 00:08:04.343
+Here's mine.
+
+00:08:04.343 --> 00:08:06.390
+Booking ID is the primary key.
+
+00:08:06.390 --> 00:08:12.737
+Member and tool are both foreign keys, and both are NOT NULL, because every booking has them.
+
+00:08:12.737 --> 00:08:14.852
+That word, every, is your clue.
+
+00:08:15.602 --> 00:08:17.176
+Start date has a default.
+
+00:08:17.176 --> 00:08:20.260
+And nights has a check, between one and fourteen.
+
+00:08:20.260 --> 00:08:21.959
+BETWEEN includes both ends.
+
+00:08:22.709 --> 00:08:24.535
+Did you remember the NOT NULLs?
+
+00:08:24.535 --> 00:08:26.596
+References doesn't do that for you.
+
+00:08:26.596 --> 00:08:29.600
+A foreign key can be null, unless you say it can't.
+
+00:08:30.350 --> 00:08:31.985
+Here's a harder question.
+
+00:08:31.985 --> 00:08:34.666
+Does a check stop nights from being null?
+
+00:08:34.666 --> 00:08:35.385
+It doesn't.
+
+00:08:35.385 --> 00:08:39.636
+A null isn't false, it's unknown, and a check only rejects false.
+
+00:08:39.636 --> 00:08:42.382
+If nights is required, you need to say so.
+
+00:08:44.632 --> 00:08:48.835
+Before we finish, let's talk about errors, because you're going to see plenty.
+
+00:08:49.585 --> 00:08:55.445
+When a CREATE TABLE fails, the message usually points near the mistake, and not exactly at it.
+
+00:08:55.445 --> 00:08:59.310
+If it complains about line five, look at the end of line four.
+
+00:08:59.310 --> 00:09:01.617
+That's often where a comma's missing.
+
+00:09:02.367 --> 00:09:08.276
+If it says there's an error near the closing bracket, you've probably left a comma after your last column.
+
+00:09:09.026 --> 00:09:14.158
+If it says a relation doesn't exist, you're referencing a parent that hasn't been created.
+
+00:09:14.158 --> 00:09:15.127
+Check your order.
+
+00:09:15.877 --> 00:09:20.096
+And if it says the relation already exists, your first attempt worked.
+
+00:09:20.096 --> 00:09:22.085
+Drop the table, and run it again.
+
+00:09:22.835 --> 00:09:24.962
+Those are the friendly errors, though.
+
+00:09:24.962 --> 00:09:25.745
+They stop you.
+
+00:09:25.745 --> 00:09:29.662
+The unfriendly ones are statements that run, and mean the wrong thing.
+
+00:09:30.412 --> 00:09:33.038
+So here's what I'd do after every table.
+
+00:09:33.038 --> 00:09:34.089
+Try to break it.
+
+00:09:34.089 --> 00:09:35.796
+Insert a row with no name.
+
+00:09:35.796 --> 00:09:37.241
+Insert a negative fee.
+
+00:09:37.241 --> 00:09:38.948
+Insert the same key twice.
+
+00:09:38.948 --> 00:09:41.049
+Each of those should be refused.
+
+00:09:41.049 --> 00:09:47.287
+If one goes in, you've found a missing constraint, and you've found it before anybody else did.
+
+00:09:49.537 --> 00:09:51.185
+So that's defining data.
+
+00:09:51.185 --> 00:09:53.313
+Seven questions for each table.
+
+00:09:53.313 --> 00:09:58.326
+Types, nulls, unique, foreign keys, defaults, checks, and then create it.
+
+00:09:59.076 --> 00:10:02.963
+Constraints are your design, written down where it can't be ignored.
+
+00:10:02.963 --> 00:10:05.135
+And you build parents before children.
+
+00:10:05.885 --> 00:10:07.873
+There are four short drills below.
+
+00:10:07.873 --> 00:10:14.247
+Each one tests your table by trying to put bad data into it, so you'll find out quickly if a rule is missing.
+
+00:10:14.997 --> 00:10:18.795
+Next, we fill these tables up, and start asking them questions.

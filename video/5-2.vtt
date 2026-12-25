@@ -1,0 +1,541 @@
+WEBVTT
+
+00:00:00.800 --> 00:00:02.650
+There's one circular saw left.
+
+00:00:02.650 --> 00:00:06.290
+Two volunteers, at two desks, both see that it's available.
+
+00:00:06.290 --> 00:00:09.312
+They both click, lend it out, at the same second.
+
+00:00:10.212 --> 00:00:11.385
+Who gets the saw?
+
+00:00:12.285 --> 00:00:16.088
+If nobody's thought about this, the answer might be both of them.
+
+00:00:16.088 --> 00:00:20.243
+In this video, we'll see how that happens, and how a database stops it.
+
+00:00:22.643 --> 00:00:24.452
+Let's begin with one person.
+
+00:00:24.452 --> 00:00:26.583
+Lending a tool takes two inserts.
+
+00:00:26.583 --> 00:00:29.491
+One for the loan, and one for the item on it.
+
+00:00:30.391 --> 00:00:32.500
+What if the power goes out in between?
+
+00:00:32.500 --> 00:00:34.553
+You'd have a loan with nothing on it.
+
+00:00:34.553 --> 00:00:38.049
+That's worse than having no loan at all, because it looks real.
+
+00:00:38.949 --> 00:00:42.428
+So we tell the database that these two belong together.
+
+00:00:42.428 --> 00:00:43.882
+Begin, do both, commit.
+
+00:00:43.882 --> 00:00:45.210
+That's a transaction.
+
+00:00:45.210 --> 00:00:49.637
+It's a unit of work that either happens completely, or doesn't happen.
+
+00:00:50.537 --> 00:00:54.281
+And if you change your mind before the commit, you say rollback.
+
+00:00:54.281 --> 00:00:56.212
+Everything since begin is undone.
+
+00:00:58.612 --> 00:01:00.800
+A transaction makes four promises.
+
+00:01:00.800 --> 00:01:02.473
+Their initials spell ACID.
+
+00:01:03.373 --> 00:01:05.251
+Atomic means it can't be split.
+
+00:01:05.251 --> 00:01:06.765
+All of it, or none of it.
+
+00:01:07.665 --> 00:01:11.858
+Consistent means that if the rules were true before, they're true after.
+
+00:01:11.858 --> 00:01:14.129
+No loan without a member, for instance.
+
+00:01:15.029 --> 00:01:18.699
+Isolated means nobody else sees your work while it's half finished.
+
+00:01:19.599 --> 00:01:22.852
+And durable means that once it's committed, it stays.
+
+00:01:22.852 --> 00:01:25.615
+Even if the machine crashes one second later.
+
+00:01:28.015 --> 00:01:29.157
+Let's match them up.
+
+00:01:29.157 --> 00:01:31.556
+Which promise is at work in each of these?
+
+00:01:52.456 --> 00:01:53.823
+The first is atomic.
+
+00:01:53.823 --> 00:01:55.805
+Half a transaction is undone.
+
+00:01:56.705 --> 00:01:58.011
+The second is durable.
+
+00:01:58.011 --> 00:01:59.969
+It was committed, so it survived.
+
+00:02:00.869 --> 00:02:02.472
+And the third is isolated.
+
+00:02:02.472 --> 00:02:05.925
+The report couldn't see somebody else's unfinished work.
+
+00:02:06.825 --> 00:02:09.355
+Consistent is the one people find vague.
+
+00:02:09.355 --> 00:02:10.999
+Just think of constraints.
+
+00:02:10.999 --> 00:02:15.615
+Whatever was guaranteed before the transaction is still guaranteed after.
+
+00:02:18.015 --> 00:02:19.275
+Now for two people.
+
+00:02:19.275 --> 00:02:24.251
+This example uses a bank balance, because the arithmetic is easy to follow.
+
+00:02:24.251 --> 00:02:25.976
+There's a hundred dollars.
+
+00:02:25.976 --> 00:02:28.033
+One teller is depositing fifty.
+
+00:02:28.033 --> 00:02:30.089
+The other's withdrawing thirty.
+
+00:02:30.989 --> 00:02:32.393
+What should we end up with?
+
+00:02:32.393 --> 00:02:33.485
+A hundred and twenty.
+
+00:02:34.385 --> 00:02:37.265
+The first teller's program reads the balance.
+
+00:02:37.265 --> 00:02:37.905
+A hundred.
+
+00:02:37.905 --> 00:02:41.681
+And before it writes anything, the second one reads it too.
+
+00:02:41.681 --> 00:02:42.641
+Also a hundred.
+
+00:02:43.541 --> 00:02:45.141
+Can you see where this is heading?
+
+00:02:56.041 --> 00:02:59.199
+The first one adds fifty, and writes a hundred and fifty.
+
+00:03:00.099 --> 00:03:03.714
+And the second one takes thirty from the hundred that it remembers.
+
+00:03:03.714 --> 00:03:04.685
+It writes seventy.
+
+00:03:05.585 --> 00:03:07.138
+So the deposit's gone.
+
+00:03:07.138 --> 00:03:08.690
+Nobody made a mistake.
+
+00:03:08.690 --> 00:03:09.960
+No error appeared.
+
+00:03:09.960 --> 00:03:12.007
+This is called a lost update.
+
+00:03:12.907 --> 00:03:14.087
+And notice the cause.
+
+00:03:14.087 --> 00:03:17.685
+The second program was working from a value that had gone stale.
+
+00:03:20.085 --> 00:03:21.928
+There's a cousin of that problem.
+
+00:03:21.928 --> 00:03:23.547
+You're not changing anything.
+
+00:03:23.547 --> 00:03:26.507
+You're just adding up all the balances, for a report.
+
+00:03:27.407 --> 00:03:32.170
+While you're doing that, someone moves a hundred dollars from one account to another.
+
+00:03:32.170 --> 00:03:35.757
+You've already counted the first account, before the money left.
+
+00:03:35.757 --> 00:03:38.223
+Then you count the second, after it arrived.
+
+00:03:39.123 --> 00:03:42.674
+So your report shows a hundred dollars that doesn't exist.
+
+00:03:42.674 --> 00:03:44.388
+That's an inconsistent read.
+
+00:03:44.388 --> 00:03:48.552
+Each number was right at some moment, but the total was never right.
+
+00:03:50.952 --> 00:03:52.344
+The usual cure is a lock.
+
+00:03:52.344 --> 00:03:54.515
+Before you use something, you claim it.
+
+00:03:55.415 --> 00:03:58.551
+So the first teller locks the balance, and reads a hundred.
+
+00:03:59.451 --> 00:04:01.901
+The second one asks for it, and has to wait.
+
+00:04:01.901 --> 00:04:02.847
+That's the point.
+
+00:04:02.847 --> 00:04:06.021
+It isn't allowed to read a number that's about to change.
+
+00:04:06.921 --> 00:04:10.187
+The first one writes a hundred and fifty, and lets go.
+
+00:04:10.187 --> 00:04:14.541
+Now the second one reads the new value, and writes a hundred and twenty.
+
+00:04:14.541 --> 00:04:15.327
+That's right.
+
+00:04:16.227 --> 00:04:19.084
+It's as if one had gone first, and then the other.
+
+00:04:19.084 --> 00:04:21.027
+The word for that is serializable.
+
+00:04:23.427 --> 00:04:25.081
+There are two kinds of lock.
+
+00:04:25.081 --> 00:04:27.859
+If you're only reading, you take a shared lock.
+
+00:04:27.859 --> 00:04:32.468
+Other people can read at the same time, because readers don't hurt each other.
+
+00:04:32.468 --> 00:04:33.709
+But nobody can write.
+
+00:04:34.609 --> 00:04:38.150
+If you're going to change something, you need an exclusive lock.
+
+00:04:38.150 --> 00:04:41.415
+Then nobody else can read it or write it until you're done.
+
+00:04:42.315 --> 00:04:45.131
+So if I have a shared lock, and you want to write?
+
+00:04:45.131 --> 00:04:45.638
+You wait.
+
+00:04:45.638 --> 00:04:48.229
+If I have a shared lock, and you want to read?
+
+00:04:48.229 --> 00:04:48.736
+Go ahead.
+
+00:04:51.136 --> 00:04:52.713
+And how much do you lock?
+
+00:04:52.713 --> 00:04:54.732
+You could lock the entire table.
+
+00:04:54.732 --> 00:04:56.562
+That's simple, and very safe.
+
+00:04:56.562 --> 00:04:58.517
+And everybody else has to stop.
+
+00:04:59.417 --> 00:05:00.788
+Or you lock one record.
+
+00:05:00.788 --> 00:05:03.769
+Then people working on other rows aren't bothered.
+
+00:05:03.769 --> 00:05:07.823
+There's more to keep track of, but that's normally the best balance.
+
+00:05:10.223 --> 00:05:12.372
+There's a rule about the order, too.
+
+00:05:12.372 --> 00:05:15.835
+Say you lock one thing, release it, and then lock another.
+
+00:05:15.835 --> 00:05:19.119
+In that gap, somebody can slip in and change something.
+
+00:05:20.019 --> 00:05:25.498
+So the two-phase locking protocol says, get every lock you need before you let go of any.
+
+00:05:25.498 --> 00:05:27.838
+Your locks grow, and then they shrink.
+
+00:05:27.838 --> 00:05:29.192
+They never grow again.
+
+00:05:30.092 --> 00:05:35.105
+If every transaction follows that, the result is guaranteed to be serializable.
+
+00:05:36.005 --> 00:05:38.971
+What it doesn't guarantee is that nobody gets stuck.
+
+00:05:41.371 --> 00:05:42.947
+Here's how you get stuck.
+
+00:05:42.947 --> 00:05:46.353
+Two transactions, and both need the drill and the saw.
+
+00:05:46.353 --> 00:05:48.246
+The first one locks the drill.
+
+00:05:48.246 --> 00:05:50.075
+The second one locks the saw.
+
+00:05:50.975 --> 00:05:53.790
+Now the first one asks for the saw, and waits.
+
+00:05:53.790 --> 00:05:56.788
+And the second one asks for the drill, and waits.
+
+00:05:56.788 --> 00:05:58.624
+Each is waiting for the other.
+
+00:05:58.624 --> 00:06:00.276
+Neither one will ever move.
+
+00:06:01.176 --> 00:06:02.094
+That's a deadlock.
+
+00:06:02.094 --> 00:06:03.523
+How would you get out of it?
+
+00:06:16.423 --> 00:06:18.008
+Somebody has to give up.
+
+00:06:18.008 --> 00:06:22.104
+The database notices the circle, picks one, and rolls it back.
+
+00:06:22.104 --> 00:06:25.076
+That frees its lock, so the other can finish.
+
+00:06:25.076 --> 00:06:27.388
+Then the one that lost starts over.
+
+00:06:28.288 --> 00:06:31.936
+That's called deadlock resolution, and it's what most systems do.
+
+00:06:32.836 --> 00:06:38.554
+You could also try deadlock prevention, where everyone has to lock everything at the very start.
+
+00:06:38.554 --> 00:06:41.651
+It works, but you often don't know what you'll need.
+
+00:06:41.651 --> 00:06:44.569
+And you end up locking things that you never use.
+
+00:06:45.469 --> 00:06:47.856
+There's a simple habit that helps, though.
+
+00:06:47.856 --> 00:06:52.061
+If everybody takes the drill first, and the saw second, this can't happen.
+
+00:06:54.461 --> 00:06:55.698
+Locks are pessimistic.
+
+00:06:55.698 --> 00:06:57.497
+They assume there'll be trouble.
+
+00:06:57.497 --> 00:07:00.477
+There's another approach that assumes there won't be.
+
+00:07:01.377 --> 00:07:02.858
+It's called versioning.
+
+00:07:02.858 --> 00:07:08.199
+Each transaction gets a snapshot of the data, as it was when the transaction began.
+
+00:07:08.199 --> 00:07:09.036
+Nobody waits.
+
+00:07:09.936 --> 00:07:12.430
+When you go to save, the database checks.
+
+00:07:12.430 --> 00:07:16.079
+Did somebody else change this record while you were working?
+
+00:07:16.079 --> 00:07:17.296
+If not, you're done.
+
+00:07:17.296 --> 00:07:20.155
+If so, yours is rolled back, and you try again.
+
+00:07:21.055 --> 00:07:22.624
+So when's that a good idea?
+
+00:07:22.624 --> 00:07:24.600
+When most people are only reading.
+
+00:07:24.600 --> 00:07:27.796
+Think of a site where thousands browse, and a few edit.
+
+00:07:28.696 --> 00:07:30.229
+And when's it a bad idea?
+
+00:07:30.229 --> 00:07:32.313
+When everybody wants the same row.
+
+00:07:32.313 --> 00:07:34.520
+Then you'd spend all day restarting.
+
+00:07:36.920 --> 00:07:38.631
+The last topic is security.
+
+00:07:38.631 --> 00:07:43.512
+In this section, it's about the whole application, and not only the database.
+
+00:07:44.412 --> 00:07:46.403
+There are five kinds of threat.
+
+00:07:46.403 --> 00:07:49.934
+Accidents, which include people, software and hardware.
+
+00:07:49.934 --> 00:07:50.962
+Theft and fraud.
+
+00:07:50.962 --> 00:07:52.567
+Private data getting out.
+
+00:07:52.567 --> 00:07:53.915
+Data being corrupted.
+
+00:07:53.915 --> 00:07:57.319
+And the system just not being there when you need it.
+
+00:07:58.219 --> 00:08:00.889
+Notice that the first one isn't an attack.
+
+00:08:00.889 --> 00:08:04.512
+Plenty of data is lost by honest people having a bad day.
+
+00:08:05.412 --> 00:08:07.066
+And where do you protect it?
+
+00:08:07.066 --> 00:08:07.952
+At every layer.
+
+00:08:07.952 --> 00:08:10.138
+On the client, passwords and updates.
+
+00:08:10.138 --> 00:08:12.678
+On the network, encryption, and a firewall.
+
+00:08:12.678 --> 00:08:16.518
+On the application server, keep it patched, and check your input.
+
+00:08:16.518 --> 00:08:20.772
+And the database server shouldn't be reachable from the internet at all.
+
+00:08:21.672 --> 00:08:25.845
+If a question gives you a diagram, walk along it, from left to right.
+
+00:08:25.845 --> 00:08:29.352
+At each box, and each line, ask what could go wrong there.
+
+00:08:31.752 --> 00:08:35.235
+Let's do one more, the way it might appear on a test.
+
+00:08:35.235 --> 00:08:38.982
+Ana and Ben both open the same price, and both change it.
+
+00:08:38.982 --> 00:08:41.479
+Ana saves first, and Ben saves second.
+
+00:08:41.479 --> 00:08:44.765
+Name the problem, and give two ways to prevent it.
+
+00:09:07.665 --> 00:09:08.851
+It's a lost update.
+
+00:09:08.851 --> 00:09:11.783
+Ana's change has vanished, and nobody told her.
+
+00:09:12.683 --> 00:09:14.482
+One fix is an exclusive lock.
+
+00:09:14.482 --> 00:09:19.509
+Ben would have to wait, and then he'd see Ana's price before he changed anything.
+
+00:09:20.409 --> 00:09:21.877
+The other is versioning.
+
+00:09:21.877 --> 00:09:26.400
+Ben's save would be rejected, because the record changed after he read it.
+
+00:09:26.400 --> 00:09:28.601
+He'd have to look again, and decide.
+
+00:09:29.501 --> 00:09:30.093
+Both work.
+
+00:09:30.093 --> 00:09:32.579
+With the lock, Ben waits at the beginning.
+
+00:09:32.579 --> 00:09:35.005
+With versioning, he finds out at the end.
+
+00:09:37.405 --> 00:09:38.722
+So, back to the saw.
+
+00:09:38.722 --> 00:09:42.344
+With an exclusive lock, one volunteer gets there first.
+
+00:09:42.344 --> 00:09:46.757
+The other waits a moment, reads the row, and it says, already lent.
+
+00:09:46.757 --> 00:09:48.008
+Annoying, but true.
+
+00:09:48.908 --> 00:09:50.792
+That's what all of this is for.
+
+00:09:50.792 --> 00:09:54.924
+The database behaves as if people took turns, even when they didn't.
+
+00:09:55.824 --> 00:10:01.840
+Do the quiz while it's fresh, and try explaining deadlock to somebody using two ordinary objects.
+
+00:10:02.740 --> 00:10:06.409
+Next, we go down a level, to how all of this is really stored.
