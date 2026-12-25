@@ -228,6 +228,7 @@ mark{background:var(--ochre-soft);color:#2B2E6E;border-radius:3px;padding:0 2px}
 .exbar{position:sticky;top:58px;z-index:5;display:flex;justify-content:space-between;gap:12px;background:var(--ink);color:var(--paper);border-radius:10px;padding:10px 16px;margin-bottom:16px;font-weight:600;font-size:15px;font-variant-numeric:tabular-nums}.exbar .low{color:#FFD58A}
 .bl{display:inline-block;min-width:40px;text-align:center;padding:8px 6px}
 .tal>div{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:8px 0;font-size:15px}.tal i{grid-column:1/-1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}.tal u{display:block;height:100%;background:var(--ink)}
+.chs{display:grid}.chs button{display:flex;justify-content:space-between;gap:12px;text-align:left;border:0;border-top:1px solid var(--line);background:none;font:500 15px var(--sans);color:var(--ink);padding:12px 8px;min-height:46px;cursor:pointer}.chs button b{font-variant-numeric:tabular-nums;color:var(--muted);font-weight:500}.chs .on{background:var(--indigo-soft);font-weight:600}
 .btn:disabled{opacity:.45;cursor:default}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -1508,6 +1509,7 @@ function route(){
   const z = location.hash.match(/^#unit-([1-9])-quiz$/);
   if (location.hash==='#review') renderReview();
   else if (location.hash==='#exam') renderExam();
+  else if (location.hash==='#exam-video') renderExamVideo();
   else if (z) renderUnitQuiz(+z[1]);
   else if (un && un.parts) m[2] ? renderPart(+m[1], +m[2]) : renderOverview(+m[1]);
  else { renderHome(); homeExtras(); }
@@ -1811,7 +1813,7 @@ function renderPart(n,p){
   window.scrollTo(0,0);
 }
 /* minutes per lecturette; files are in video/ */
-const VIDEOS = {'1-1':11, '1-2':10, '1-3':11, '2-1':11, '2-2':10, '3-1':10, '3-2':10, '4-1':10, '4-2':10, '4-3':10, '5-1':10, '5-2':10, '6-1':10, '6-2':10, '7-1':10, '7-2':10, '8-1':10, '8-2':10, '9-1':10, '9-2':10};
+const VIDEOS = {'1-1':11, '1-2':10, '1-3':11, '2-1':11, '2-2':10, '3-1':10, '3-2':10, '4-1':10, '4-2':10, '4-3':10, '5-1':10, '5-2':10, '6-1':10, '6-2':10, '7-1':10, '7-2':10, '8-1':10, '8-2':10, '9-1':10, '9-2':10, 'exam':31};
 function initVideo(key){
   const v = $('#vid'); if (!v) return;
   let tried = false, said = 0;
@@ -2179,7 +2181,7 @@ function initDrills(host, set){
 }
 
 /* ---------- picking up where you left off ---------- */
-function titleOf(h){ if (h==='review') return 'Mixed review'; if (h==='exam') return 'Mock exam'; const z = String(h).match(/^unit-([1-9])-quiz$/); if (z) return `Unit ${z[1]} summary quiz`; const m = String(h).match(/^unit-(\d+)(?:-(\d+))?$/), u = m && SUBJECT.units[m[1]-1]; if (!u) return ''; const p = m[2] && u.parts[m[2]-1]; return p ? `Unit ${m[1]}, Section ${m[2]}: ${p.title}` : `Unit ${m[1]}: ${u.title}`; }
+function titleOf(h){ if (h==='review') return 'Mixed review'; if (h==='exam') return 'Mock exam'; if (h==='exam-video') return 'Exam review video'; const z = String(h).match(/^unit-([1-9])-quiz$/); if (z) return `Unit ${z[1]} summary quiz`; const m = String(h).match(/^unit-(\d+)(?:-(\d+))?$/), u = m && SUBJECT.units[m[1]-1]; if (!u) return ''; const p = m[2] && u.parts[m[2]-1]; return p ? `Unit ${m[1]}, Section ${m[2]}: ${p.title}` : `Unit ${m[1]}: ${u.title}`; }
 function homeExtras(){
   const t = titleOf(store.last);
   $('.grid').insertAdjacentHTML('beforebegin', '<h2 class="hh">Study tools</h2>'+toolCards()+'<h2 class="hh">Units</h2>');
@@ -2618,7 +2620,7 @@ function renderExam(){
    <p class="lab">Units</p>${pillRow('exU',all.map(n => [n,'Unit '+n]), v => o.units.includes(v))}
    <p class="lab">Clock</p>${pillRow('exT',[[1,'Timed'],[0,'No clock']], v => v===o.timed)}
    <p class="read" id="exS" aria-live="polite"></p><div class="ctrl"><button class="btn primary" id="exGo">Start the exam</button></div></div>
-   <div class="box"><h2>How it compares with the real one</h2><p style="margin:0">The COMP 378 final is three hours, closed book, multiple choice and written responses, on Units 1–9. It counts for 35% of the grade, and you need at least 50% on it. Athabasca doesn't publish the number of questions or their marks on the evaluation page, so the mix here is an estimate.</p></div>
+   <div class="box"><h2>How it compares with the real one</h2><p style="margin:0">The COMP 378 final is three hours, closed book, multiple choice and written responses, on Units 1–9. It counts for 35% of the grade, and you need at least 50% on it. Athabasca doesn't publish the number of questions or their marks on the evaluation page, so the mix here is an estimate. If you'd like a run-through first, watch the <a href="#exam-video">exam review video</a>.</p></div>
    ${store.exams.length?`<div class="box"><h2>Past papers</h2><div class="ov"><table class="t"><tr><th>Date</th><th>Paper</th><th>Score</th></tr>${store.exams.slice().reverse().map(x => `<tr><td>${new Date(x.d).toLocaleDateString('en-CA',{month:'short',day:'numeric'})}</td><td>${EXAMS[x.len][0].split(',')[0]}, ${x.units.length===9?'all units':'Unit'+(x.units.length>1?'s ':' ')+x.units.join(', ')}</td><td>${Math.round(x.g/x.m*100)}%</td></tr>`).join('')}</table></div></div>`:''}`);
   const secs = () => allSecs().filter(k => o.units.includes(+k.split('-')[0]));
   const plan = () => { const [, , a, b, c] = EXAMS[o.len], S = secs(), cap = (k,n) => Math.min(n, S.flatMap(s => secItems(s,k)).length), sq = cap(['sql'],c); return [cap(['mc','term'],a), cap(['wr'],b+c-sq), sq]; };
@@ -2692,11 +2694,27 @@ async function examResult(){
     total(); } catch(err) {}
 }
 
+/* ---------- exam review video ---------- */
+const CHAPS = [[1, "Start"], [38, "The exam itself"], [109, "Unit 1: Why databases"], [229, "Unit 2: E-R diagrams"], [262, "Problem: draw the clinic"], [419, "Unit 3: Mapping to relations"], [524, "Normalization"], [557, "Problem: normalize to 3NF"], [724, "Unit 4: SQL"], [834, "Problem: two queries"], [992, "Unit 5: Tiers and transactions"], [1145, "Unit 6: Physical design"], [1212, "Backup, recovery and security"], [1296, "Unit 7: Data warehouses"], [1333, "Problem: design a star"], [1468, "Unit 8: Big data and analytics"], [1594, "Unit 9: People and quality"], [1675, "Ten quick questions"], [1749, "Exam technique"]];
+const mmss = t => Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
+function renderExamVideo(){
+  document.title = 'Exam review video · learn';
+  toolPage('Study tool','Exam review video',`<p class="lede">All nine units in ${VIDEOS.exam} minutes: what you need to be able to do, problems to try, and the mistakes that cost marks. Have a pencil ready, and pause whenever it asks you something.</p>
+   <div class="box"><video id="vid" controls playsinline preload="metadata" poster="video/exam.jpg" src="video/exam.mp4"><track kind="captions" srclang="en" label="English" src="video/exam.vtt"></video><p class="key" id="vmsg"></p>
+   <h2 style="margin-top:18px">Chapters</h2><div class="chs">${CHAPS.map(([t,l]) => `<button data-t="${t}"><span>${l}</span><b>${mmss(t)}</b></button>`).join('')}</div></div>
+   <div class="plist"><a class="pcard" href="#exam"><div><h3>Then sit a mock exam</h3><p>A new paper each time, marked when you hand it in.</p></div></a></div>`);
+  initVideo('exam'); const v = $('#vid'), B = [...document.querySelectorAll('.chs button')];
+  B.forEach(b => b.onclick = () => { const go = () => { v.currentTime = +b.dataset.t; const p = v.play(); if (p) p.catch(() => {}); }; v.readyState ? go() : (v.addEventListener('loadedmetadata', () => setTimeout(go), {once:true}), v.load()); v.scrollIntoView({block:'center'}); });
+  v.addEventListener('timeupdate', () => { let k = 0; CHAPS.forEach(([t],x) => { if (v.currentTime >= t-0.5) k = x; }); B.forEach((b,x) => b.classList.toggle('on', x===k)); });
+  window.scrollTo(0,0);
+}
+
 /* ---------- home page cards ---------- */
 function toolCards(){
   const ns = allSecs().filter(inReview), d = ns.flatMap(s => secItems(s,['mc','term','wr','sql'])).filter(id => store.it[id] && due(id)>=1).length, e = store.exam, last = store.exams[store.exams.length-1];
   return `<div class="plist tools"><a class="pcard" href="#review"><div><h3>Mixed review</h3><p>Shuffled questions from the sections you've finished. Misses come back sooner.</p></div><span class="pill ${ns.length?'seen':'new'}">${store.rev?'Round in progress':ns.length?`${ns.length} section${ns.length>1?'s':''}${d?`, ${d} due`:''}`:'Nothing finished yet'}</span></a>
-   <a class="pcard" href="#exam"><div><h3>Mock exam</h3><p>A new paper each time: pick the length and the units, then mark it.</p></div><span class="pill ${e||last?'seen':'new'}">${e?(e.done?'Results ready':'In progress'):last?`Last: ${Math.round(last.g/last.m*100)}%`:'Not tried yet'}</span></a></div>`;
+   <a class="pcard" href="#exam"><div><h3>Mock exam</h3><p>A new paper each time: pick the length and the units, then mark it.</p></div><span class="pill ${e||last?'seen':'new'}">${e?(e.done?'Results ready':'In progress'):last?`Last: ${Math.round(last.g/last.m*100)}%`:'Not tried yet'}</span></a>
+   <a class="pcard" href="#exam-video"><div><h3>Exam review video</h3><p>All nine units, with problems to try and chapters to jump between.</p></div><span class="pill ${store.watch.exam>5?'seen':'new'}">${store.watch.exam>5?'Continue at '+mmss(store.watch.exam):VIDEOS.exam+' minutes'}</span></a></div>`;
 }
 
 route();

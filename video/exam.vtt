@@ -1,0 +1,1483 @@
+WEBVTT
+
+00:00:00.800 --> 00:00:01.129
+Okay.
+
+00:00:01.129 --> 00:00:02.643
+This is the big review.
+
+00:00:02.643 --> 00:00:04.683
+All nine units, in one sitting.
+
+00:00:05.583 --> 00:00:07.739
+I'm not going to reteach the course.
+
+00:00:07.739 --> 00:00:09.895
+You've got the lecturettes for that.
+
+00:00:09.895 --> 00:00:12.650
+Instead, for each unit, I'll ask one question.
+
+00:00:12.650 --> 00:00:16.783
+What would you need to be able to do, on paper, with the book closed?
+
+00:00:17.683 --> 00:00:18.632
+So get a pencil.
+
+00:00:18.632 --> 00:00:22.075
+I'll stop every few minutes and give you something to try.
+
+00:00:22.075 --> 00:00:26.705
+If you only watch, this will all feel easy, and that feeling isn't worth much.
+
+00:00:26.705 --> 00:00:30.504
+If you try things first, you'll find out what you actually know.
+
+00:00:31.404 --> 00:00:33.279
+And you don't have to do it all today.
+
+00:00:33.279 --> 00:00:35.351
+There are chapter buttons under the video.
+
+00:00:37.751 --> 00:00:38.825
+First, the facts.
+
+00:00:38.825 --> 00:00:44.705
+It's three hours, closed book, with multiple choice and written questions, on all nine units.
+
+00:00:45.605 --> 00:00:47.366
+It's worth thirty-five percent.
+
+00:00:47.366 --> 00:00:53.669
+And you need at least fifty percent on the exam itself to pass the course, whatever your assignments look like.
+
+00:00:54.569 --> 00:00:59.505
+The course page doesn't say how many questions there are, so I can't tell you that.
+
+00:00:59.505 --> 00:01:01.765
+But it does say there's a sample exam.
+
+00:01:01.765 --> 00:01:05.215
+Do that one, under a clock, near the end of your studying.
+
+00:01:07.615 --> 00:01:09.961
+Before the details, here's the shape of it.
+
+00:01:10.861 --> 00:01:12.255
+Somebody has a need.
+
+00:01:12.255 --> 00:01:14.416
+You draw it, as an E-R diagram.
+
+00:01:14.416 --> 00:01:18.250
+You turn the drawing into relations, and clean them up.
+
+00:01:18.250 --> 00:01:21.178
+You build them, and question them, in SQL.
+
+00:01:21.178 --> 00:01:23.896
+That's Units 1 to 4, and it's the core.
+
+00:01:24.796 --> 00:01:27.244
+Units 5 and 6 are about real life.
+
+00:01:27.244 --> 00:01:31.132
+Many people at once, slow disks, crashes, and thieves.
+
+00:01:32.032 --> 00:01:35.294
+Units 7 and 8 are about learning from all that data.
+
+00:01:35.294 --> 00:01:38.368
+And Unit 9 is about the people who look after it.
+
+00:01:39.268 --> 00:01:43.812
+If you get a question you don't recognize, ask yourself where it sits on that line.
+
+00:01:43.812 --> 00:01:46.713
+It often tells you what kind of answer they're after.
+
+00:01:49.113 --> 00:01:49.619
+Unit 1.
+
+00:01:49.619 --> 00:01:53.231
+It's mostly vocabulary, and it's mostly one story.
+
+00:01:54.131 --> 00:02:00.659
+In the old way, each program had its own files, and the layout of the file was written into the program.
+
+00:02:00.659 --> 00:02:05.305
+So if you change the file, you have to change every program that reads it.
+
+00:02:05.305 --> 00:02:07.251
+That's program-data dependence.
+
+00:02:08.151 --> 00:02:13.612
+And since each department had its own files, the same facts were stored again and again.
+
+00:02:13.612 --> 00:02:16.343
+One copy gets updated, and the others don't.
+
+00:02:17.243 --> 00:02:18.459
+Here's one to try.
+
+00:02:27.359 --> 00:02:32.617
+For the first one, the layout moves out of the programs, and into the repository.
+
+00:02:32.617 --> 00:02:34.759
+That's metadata, data about data.
+
+00:02:34.759 --> 00:02:39.433
+Programs ask for a column by name, and that gives you data independence.
+
+00:02:40.333 --> 00:02:45.240
+For the second, there's one shared database, so ideally each fact is stored once.
+
+00:02:45.240 --> 00:02:48.632
+If you do repeat something, it's planned and controlled.
+
+00:02:51.032 --> 00:02:53.913
+Now, a good written answer gives both sides.
+
+00:02:53.913 --> 00:02:55.354
+A database isn't free.
+
+00:02:55.354 --> 00:02:57.187
+You need specialized people.
+
+00:02:57.187 --> 00:02:59.545
+You have to convert the old systems.
+
+00:02:59.545 --> 00:03:03.277
+Backup really matters, because everything's in one place.
+
+00:03:04.177 --> 00:03:06.176
+And there's the one people forget.
+
+00:03:06.176 --> 00:03:09.056
+Departments have to agree on what the words mean.
+
+00:03:09.056 --> 00:03:12.817
+That's an argument between people, and software won't settle it.
+
+00:03:15.217 --> 00:03:18.142
+You should be able to write this table from memory.
+
+00:03:18.142 --> 00:03:21.468
+Five phases, and what happens to the database in each one.
+
+00:03:22.368 --> 00:03:26.714
+The common slip is to put the detailed E-R diagram in design.
+
+00:03:26.714 --> 00:03:28.352
+It belongs in analysis.
+
+00:03:28.352 --> 00:03:31.345
+Analysis is about what the business needs.
+
+00:03:31.345 --> 00:03:33.909
+Design is about how you'll build it.
+
+00:03:34.809 --> 00:03:36.935
+There are three schemas as well.
+
+00:03:36.935 --> 00:03:38.995
+External is what one user sees.
+
+00:03:38.995 --> 00:03:42.715
+Conceptual is the whole thing, with no technology in it.
+
+00:03:42.715 --> 00:03:47.033
+And internal is how it's built, first logical, and then physical.
+
+00:03:49.433 --> 00:03:51.874
+Unit 2 is a skill, so here's a routine.
+
+00:03:51.874 --> 00:03:55.129
+When you get a story, do these five things in order.
+
+00:03:56.029 --> 00:03:58.160
+Step four is where the marks are.
+
+00:03:58.160 --> 00:04:00.742
+Every line gets read in both directions.
+
+00:04:00.742 --> 00:04:02.678
+One loan has how many members?
+
+00:04:02.678 --> 00:04:04.615
+One member has how many loans?
+
+00:04:04.615 --> 00:04:06.939
+And each time, you want two numbers.
+
+00:04:06.939 --> 00:04:08.488
+The least, and the most.
+
+00:04:09.388 --> 00:04:11.940
+And step five catches the trickiest part.
+
+00:04:11.940 --> 00:04:19.969
+If a fact only makes sense once you name two things, it belongs on the relationship, and you probably want an associative entity.
+
+00:04:22.369 --> 00:04:23.115
+Let's do one.
+
+00:04:23.115 --> 00:04:24.261
+Here's a vet clinic.
+
+00:04:24.261 --> 00:04:25.121
+Read it slowly.
+
+00:04:52.521 --> 00:04:52.847
+Okay.
+
+00:04:52.847 --> 00:04:56.041
+Owner, pet, visit and treatment are the entities.
+
+00:04:56.941 --> 00:04:58.776
+Owner to pet is one to many.
+
+00:04:58.776 --> 00:05:02.906
+An owner has at least one pet, and a pet has exactly one owner.
+
+00:05:02.906 --> 00:05:08.739
+Pet to visit is one to many as well, but a pet can have zero visits, because it says may.
+
+00:05:09.639 --> 00:05:11.262
+Then visit and treatment.
+
+00:05:11.262 --> 00:05:15.676
+A visit has many treatments, and a treatment is used at many visits.
+
+00:05:15.676 --> 00:05:17.169
+So that's many to many.
+
+00:05:18.069 --> 00:05:18.964
+And the charge?
+
+00:05:18.964 --> 00:05:22.302
+It isn't a fact about the treatment, because it changes.
+
+00:05:22.302 --> 00:05:25.939
+It isn't a fact about the visit, because a visit has several.
+
+00:05:25.939 --> 00:05:27.311
+It belongs to the pair.
+
+00:05:27.311 --> 00:05:31.723
+So you draw an associative entity between them, and the charge goes there.
+
+00:05:32.623 --> 00:05:34.585
+We'll use this clinic again in a minute.
+
+00:05:36.985 --> 00:05:38.884
+Three that are easy to confuse.
+
+00:05:39.784 --> 00:05:43.094
+A weak entity depends on its owner for its identity.
+
+00:05:43.094 --> 00:05:47.677
+Copy number three means nothing, until you say copy three of which book.
+
+00:05:48.577 --> 00:05:51.367
+An associative entity stands for a pairing.
+
+00:05:51.367 --> 00:05:52.210
+An enrolment.
+
+00:05:52.210 --> 00:05:53.313
+A line on a bill.
+
+00:05:54.213 --> 00:06:00.209
+And a multivalued attribute is just a list of simple values, like the languages someone speaks.
+
+00:06:00.209 --> 00:06:05.384
+If the things in the list have facts of their own, it isn't an attribute any more.
+
+00:06:05.384 --> 00:06:06.331
+It's an entity.
+
+00:06:08.731 --> 00:06:14.128
+For supertypes and subtypes, there are two questions, and they've got nothing to do with each other.
+
+00:06:15.028 --> 00:06:18.128
+Does every member have to belong to some subtype?
+
+00:06:18.128 --> 00:06:19.267
+If so, it's total.
+
+00:06:19.267 --> 00:06:20.596
+If not, it's partial.
+
+00:06:21.496 --> 00:06:24.025
+And can something belong to two at once?
+
+00:06:24.025 --> 00:06:25.289
+If so, it's overlap.
+
+00:06:25.289 --> 00:06:26.680
+If not, it's disjoint.
+
+00:06:27.580 --> 00:06:28.174
+Try this.
+
+00:06:28.174 --> 00:06:32.725
+In a film database, a person can be an actor, or a director, or both.
+
+00:06:32.725 --> 00:06:35.495
+Or neither, if they only did the lighting.
+
+00:06:42.395 --> 00:06:44.723
+Partial, because of the lighting person.
+
+00:06:44.723 --> 00:06:47.109
+And overlap, because someone can do both.
+
+00:06:48.009 --> 00:06:51.659
+And with overlap, a single code can't hold the answer.
+
+00:06:51.659 --> 00:06:56.457
+So the discriminator is a set of yes or no flags, one for each subtype.
+
+00:06:58.857 --> 00:07:01.693
+Unit 3 is where the diagram turns into tables.
+
+00:07:01.693 --> 00:07:05.577
+There's a list of rules, but one of them does most of the work.
+
+00:07:06.477 --> 00:07:09.404
+In a one to many, the key goes to the many side.
+
+00:07:09.404 --> 00:07:12.208
+If you ever forget, just try it the other way.
+
+00:07:12.208 --> 00:07:16.537
+Put the pets inside the owner's row, and you'd need a list in one cell.
+
+00:07:16.537 --> 00:07:17.695
+That's not allowed.
+
+00:07:17.695 --> 00:07:19.341
+So it has to go in the pet.
+
+00:07:20.241 --> 00:07:21.884
+Go ahead and map the clinic.
+
+00:07:49.284 --> 00:07:50.027
+Here it is.
+
+00:07:50.027 --> 00:07:51.040
+Five relations.
+
+00:07:51.040 --> 00:07:52.797
+The owner's key is in pet.
+
+00:07:52.797 --> 00:07:54.553
+The pet's key is in visit.
+
+00:07:55.453 --> 00:08:02.856
+And the many to many became a relation of its own, with both keys together as its primary key, and the charge beside them.
+
+00:08:03.756 --> 00:08:06.995
+If you left out the foreign key markings, watch for that.
+
+00:08:06.995 --> 00:08:10.348
+It's an easy way to lose marks on something you understand.
+
+00:08:12.748 --> 00:08:14.207
+Three integrity rules.
+
+00:08:14.207 --> 00:08:16.396
+Say them until they're automatic.
+
+00:08:17.296 --> 00:08:17.779
+Domain.
+
+00:08:17.779 --> 00:08:19.988
+The value has to be a legal one.
+
+00:08:19.988 --> 00:08:20.472
+Entity.
+
+00:08:20.472 --> 00:08:23.026
+No part of a primary key can be null.
+
+00:08:23.026 --> 00:08:24.130
+And referential.
+
+00:08:24.130 --> 00:08:28.411
+A foreign key has to match a row that exists, or else be null.
+
+00:08:29.311 --> 00:08:30.363
+A nice trap here.
+
+00:08:30.363 --> 00:08:33.150
+In visit treatment, can the visit ID be null?
+
+00:08:33.150 --> 00:08:35.689
+It's a foreign key, so you'd think maybe.
+
+00:08:36.589 --> 00:08:39.227
+But it's also part of the primary key.
+
+00:08:39.227 --> 00:08:39.713
+So, no.
+
+00:08:39.713 --> 00:08:41.240
+Entity integrity wins.
+
+00:08:43.640 --> 00:08:44.884
+Now, normalization.
+
+00:08:44.884 --> 00:08:48.355
+If you only practise one thing by hand, make it this.
+
+00:08:49.255 --> 00:08:51.466
+There's an old line that sums it up.
+
+00:08:51.466 --> 00:08:56.380
+Every non-key column depends on the key, the whole key, and nothing but the key.
+
+00:08:57.280 --> 00:08:59.098
+The key is first normal form.
+
+00:08:59.098 --> 00:09:00.603
+The whole key is second.
+
+00:09:00.603 --> 00:09:02.421
+Nothing but the key is third.
+
+00:09:03.321 --> 00:09:04.186
+Two shortcuts.
+
+00:09:04.186 --> 00:09:09.931
+If the key is a single column, there are no parts, so you've got second normal form for free.
+
+00:09:09.931 --> 00:09:11.722
+And you always work in order.
+
+00:09:11.722 --> 00:09:14.564
+You don't look for third until second is done.
+
+00:09:16.964 --> 00:09:20.699
+Here's the same clinic, but somebody put it all in one table.
+
+00:09:20.699 --> 00:09:23.087
+The dependencies are listed underneath.
+
+00:09:23.987 --> 00:09:26.514
+The key is visit ID with treatment code.
+
+00:09:26.514 --> 00:09:27.209
+Check that.
+
+00:09:27.209 --> 00:09:29.989
+From the visit you get the date and the pet.
+
+00:09:29.989 --> 00:09:32.074
+From the pet, its name and owner.
+
+00:09:32.074 --> 00:09:33.717
+From the owner, the phone.
+
+00:09:33.717 --> 00:09:36.371
+And the treatment code gives you the rest.
+
+00:09:36.371 --> 00:09:38.835
+So yes, together they reach everything.
+
+00:10:19.735 --> 00:10:20.198
+Alright.
+
+00:10:20.198 --> 00:10:21.356
+Let's go through it.
+
+00:10:23.756 --> 00:10:27.575
+For second, look for anything that depends on only part of the key.
+
+00:10:28.475 --> 00:10:31.162
+The treatment name depends on just the code.
+
+00:10:31.162 --> 00:10:32.140
+So it moves out.
+
+00:10:32.140 --> 00:10:36.965
+The date, and everything about the pet and the owner, depend on just the visit.
+
+00:10:36.965 --> 00:10:38.309
+So they move out, too.
+
+00:10:39.209 --> 00:10:41.537
+Only the charge needs both halves.
+
+00:10:41.537 --> 00:10:42.153
+It stays.
+
+00:10:43.053 --> 00:10:47.964
+Notice that the visit ID and the treatment code are still in the original table.
+
+00:10:47.964 --> 00:10:49.253
+You copy the key out.
+
+00:10:49.253 --> 00:10:50.664
+You don't take it away.
+
+00:10:50.664 --> 00:10:53.549
+That's how you join it all back together later.
+
+00:10:55.949 --> 00:10:59.555
+Now look for a column that depends on something that isn't a key.
+
+00:11:00.455 --> 00:11:03.304
+In visit, the pet's name depends on the pet.
+
+00:11:03.304 --> 00:11:06.089
+And the owner's phone depends on the owner.
+
+00:11:06.089 --> 00:11:09.003
+Those are chains, or transitive dependencies.
+
+00:11:09.003 --> 00:11:13.148
+Visit gives you pet, pet gives you owner, owner gives you phone.
+
+00:11:14.048 --> 00:11:16.409
+So you break the chain at each link.
+
+00:11:16.409 --> 00:11:17.525
+Pet gets a table.
+
+00:11:17.525 --> 00:11:18.771
+Owner gets a table.
+
+00:11:18.771 --> 00:11:21.067
+And each one leaves its key behind.
+
+00:11:21.967 --> 00:11:23.009
+Five relations.
+
+00:11:23.009 --> 00:11:24.190
+And look at them.
+
+00:11:24.190 --> 00:11:27.386
+They're the same five we got from the diagram.
+
+00:11:27.386 --> 00:11:28.498
+That's not luck.
+
+00:11:28.498 --> 00:11:32.527
+A good E-R diagram usually lands you in third normal form.
+
+00:11:32.527 --> 00:11:34.681
+Normalization is how you check.
+
+00:11:37.081 --> 00:11:39.982
+Written questions like to ask why you'd bother.
+
+00:11:39.982 --> 00:11:45.476
+So have three anomalies ready, and always give an example from the table in front of you.
+
+00:11:45.476 --> 00:11:48.068
+A definition alone is only half an answer.
+
+00:11:48.968 --> 00:11:52.397
+You can't add a new treatment until some animal has had it.
+
+00:11:52.397 --> 00:11:56.174
+If you delete an owner's only visit, you lose their phone number.
+
+00:11:56.174 --> 00:12:01.811
+And when a phone number changes, you've got to fix it on every row, and hope you didn't miss one.
+
+00:12:04.211 --> 00:12:04.619
+Unit 4.
+
+00:12:04.619 --> 00:12:08.934
+You'll be writing this by hand, without a computer to tell you it's wrong.
+
+00:12:08.934 --> 00:12:12.957
+So the goal is to have a few patterns you can write without thinking.
+
+00:12:13.857 --> 00:12:15.146
+This is the first one.
+
+00:12:15.146 --> 00:12:17.783
+All six clauses, in the order you write them.
+
+00:12:18.683 --> 00:12:20.795
+But they don't run in that order.
+
+00:12:20.795 --> 00:12:21.819
+From goes first.
+
+00:12:21.819 --> 00:12:25.787
+Then where, group by, having, select, and order by comes last.
+
+00:12:26.687 --> 00:12:29.549
+That explains nearly everything odd about SQL.
+
+00:12:29.549 --> 00:12:31.914
+Why can't you put an average in where?
+
+00:12:31.914 --> 00:12:34.093
+Because the groups don't exist yet.
+
+00:12:34.093 --> 00:12:35.711
+That's what having is for.
+
+00:12:48.611 --> 00:12:53.285
+For each category, the average fee of its tools that cost three dollars or more.
+
+00:12:53.285 --> 00:12:56.675
+But only for categories with more than two of those tools.
+
+00:12:59.075 --> 00:13:00.333
+Have a look at this one.
+
+00:13:09.233 --> 00:13:10.054
+It's the name.
+
+00:13:10.054 --> 00:13:14.040
+There's one row for each category, but a category has lots of names.
+
+00:13:14.040 --> 00:13:15.505
+Which one should it show?
+
+00:13:16.405 --> 00:13:17.619
+So here's the rule.
+
+00:13:17.619 --> 00:13:23.750
+Everything in your select is either in the group by, or inside a function like count or average.
+
+00:13:23.750 --> 00:13:26.368
+Check every query you write against that.
+
+00:13:28.768 --> 00:13:31.456
+For joins, listen to the words in the question.
+
+00:13:32.356 --> 00:13:35.456
+If it wants things that match, that's a plain join.
+
+00:13:35.456 --> 00:13:39.894
+If it says all of them, or including those with none, that's a left join.
+
+00:13:39.894 --> 00:13:42.447
+And if it says never, you want not exists.
+
+00:13:43.347 --> 00:13:44.865
+And count your conditions.
+
+00:13:44.865 --> 00:13:46.733
+Four tables need at least three.
+
+00:13:46.733 --> 00:13:51.987
+If you've got fewer, you're multiplying tables together, and you'll get far too many rows.
+
+00:13:54.387 --> 00:13:55.188
+Two to write.
+
+00:13:55.188 --> 00:13:58.824
+The tables are member and loan, and they share a member ID.
+
+00:14:39.724 --> 00:14:41.109
+Here's the first one.
+
+00:14:41.109 --> 00:14:43.351
+A left join, so nobody disappears.
+
+00:14:44.251 --> 00:14:45.689
+And look at the count.
+
+00:14:45.689 --> 00:14:47.781
+It counts the loan ID, not star.
+
+00:14:47.781 --> 00:14:53.271
+If a member has no loans, the left join still gives them one row, filled with nulls.
+
+00:14:53.271 --> 00:14:56.213
+Count star would count that row, and say one.
+
+00:14:56.213 --> 00:14:59.547
+Counting the loan ID skips the null, and says zero.
+
+00:15:01.947 --> 00:15:03.192
+And here's the second.
+
+00:15:03.192 --> 00:15:05.625
+For each member, look for a loan of theirs.
+
+00:15:05.625 --> 00:15:07.323
+If there isn't one, keep them.
+
+00:15:08.223 --> 00:15:11.862
+The inside query uses m, which comes from the outside.
+
+00:15:11.862 --> 00:15:14.761
+That's what makes it a correlated subquery.
+
+00:15:14.761 --> 00:15:17.524
+In effect, it runs again for each member.
+
+00:15:18.424 --> 00:15:21.934
+The tempting wrong answer is a join with not equals.
+
+00:15:21.934 --> 00:15:24.972
+But a join can only show you rows that exist.
+
+00:15:24.972 --> 00:15:27.064
+Never is about rows that don't.
+
+00:15:29.464 --> 00:15:32.546
+You should also be able to write a create table.
+
+00:15:32.546 --> 00:15:34.922
+This one has nearly everything in it.
+
+00:15:34.922 --> 00:15:42.307
+Two foreign keys, a required column, a check, and a primary key made of two columns, on its own line at the bottom.
+
+00:15:43.207 --> 00:15:44.572
+And remember the order.
+
+00:15:44.572 --> 00:15:45.403
+Parents first.
+
+00:15:45.403 --> 00:15:49.201
+Visit and treatment have to exist before this can point to them.
+
+00:15:51.601 --> 00:15:53.265
+A few small traps, quickly.
+
+00:15:54.165 --> 00:15:55.469
+Nothing equals null.
+
+00:15:55.469 --> 00:15:56.381
+Not even null.
+
+00:15:56.381 --> 00:15:57.749
+So you write is null.
+
+00:15:58.649 --> 00:16:01.743
+An update with no where changes every single row.
+
+00:16:02.643 --> 00:16:04.273
+Delete takes away the rows.
+
+00:16:04.273 --> 00:16:05.843
+Drop takes away the table.
+
+00:16:06.743 --> 00:16:09.928
+And a trigger runs by itself when something happens.
+
+00:16:09.928 --> 00:16:12.929
+A stored procedure waits until somebody calls it.
+
+00:16:15.329 --> 00:16:16.988
+That's the core of the course.
+
+00:16:16.988 --> 00:16:19.255
+If you want a break, this is a good spot.
+
+00:16:20.155 --> 00:16:23.879
+From here on, there's less to calculate, and more to explain.
+
+00:16:23.879 --> 00:16:26.565
+So for each topic, try to have three things.
+
+00:16:26.565 --> 00:16:29.861
+What it is, why anyone would want it, and one example.
+
+00:16:32.261 --> 00:16:32.789
+Unit 5.
+
+00:16:32.789 --> 00:16:35.803
+First, how a program reaches a database.
+
+00:16:36.703 --> 00:16:40.631
+In a two tier system, the client talks straight to the database.
+
+00:16:40.631 --> 00:16:44.252
+If the client does most of the thinking, it's a fat client.
+
+00:16:44.252 --> 00:16:48.180
+And if a rule changes, you have to update every single computer.
+
+00:16:49.080 --> 00:16:52.421
+So you add a tier in the middle, and put the rules there.
+
+00:16:52.421 --> 00:16:53.886
+Now you change them once.
+
+00:16:53.886 --> 00:16:59.277
+The client gets thin, the database is hidden, and you can add more servers when you're busy.
+
+00:17:00.177 --> 00:17:05.073
+If they ask about security here, the answer's probably SQL injection.
+
+00:17:05.073 --> 00:17:10.039
+Someone types SQL into a form, and the program pastes it into a query.
+
+00:17:10.039 --> 00:17:15.857
+The fix is parameters, which keep the input as data, and never let it become code.
+
+00:17:18.257 --> 00:17:19.129
+Transactions.
+
+00:17:19.129 --> 00:17:21.207
+ACID, with an example for each.
+
+00:17:21.207 --> 00:17:22.951
+Let's use a bank transfer.
+
+00:17:23.851 --> 00:17:24.320
+Atomic.
+
+00:17:24.320 --> 00:17:29.748
+The money leaves one account and arrives in the other, or nothing happens at all.
+
+00:17:29.748 --> 00:17:30.485
+Consistent.
+
+00:17:30.485 --> 00:17:33.769
+The rules held before, and they still hold after.
+
+00:17:33.769 --> 00:17:34.372
+Isolated.
+
+00:17:34.372 --> 00:17:38.326
+Nobody sees the moment when the money's in neither account.
+
+00:17:38.326 --> 00:17:38.862
+Durable.
+
+00:17:38.862 --> 00:17:41.877
+Once it says done, a power cut can't undo it.
+
+00:17:44.277 --> 00:17:46.727
+And this is the picture to be able to draw.
+
+00:17:46.727 --> 00:17:49.120
+Two people sell a seat at the same moment.
+
+00:17:50.020 --> 00:17:51.111
+Both read five.
+
+00:17:51.111 --> 00:17:52.493
+Both take away one.
+
+00:17:52.493 --> 00:17:53.657
+Both write four.
+
+00:17:53.657 --> 00:17:57.730
+Two seats are sold, and the count only went down by one.
+
+00:17:57.730 --> 00:17:59.257
+Ana's update is lost.
+
+00:18:10.157 --> 00:18:15.043
+Ana takes an exclusive lock before she reads, because she's planning to change it.
+
+00:18:15.043 --> 00:18:15.996
+Ben has to wait.
+
+00:18:15.996 --> 00:18:19.153
+When she's finished, he reads four, and writes three.
+
+00:18:19.153 --> 00:18:19.928
+That's right.
+
+00:18:22.328 --> 00:18:24.169
+There are two kinds of lock.
+
+00:18:24.169 --> 00:18:27.785
+Shared is for reading, and lots of people can hold one.
+
+00:18:27.785 --> 00:18:31.139
+Exclusive is for changing, and only one person can.
+
+00:18:32.039 --> 00:18:36.821
+Two phase locking says, once you've let go of one lock, you can't take another.
+
+00:18:36.821 --> 00:18:41.361
+That's enough to guarantee the result is as if everyone went one at a time.
+
+00:18:42.261 --> 00:18:43.987
+But then you can get deadlock.
+
+00:18:43.987 --> 00:18:48.417
+I've got what you need, and you've got what I need, and we both wait forever.
+
+00:18:48.417 --> 00:18:51.179
+Most systems notice it, and roll one of us back.
+
+00:18:52.079 --> 00:18:54.060
+The other approach is versioning.
+
+00:18:54.060 --> 00:18:58.922
+Everyone works on their own copy, and the system checks for conflicts at the end.
+
+00:18:58.922 --> 00:19:02.404
+It's best when people mostly read, and conflicts are rare.
+
+00:19:04.804 --> 00:19:05.257
+Unit 6.
+
+00:19:05.257 --> 00:19:06.292
+Physical design.
+
+00:19:06.292 --> 00:19:12.569
+Everything here is a trade, so your answer should always say what you gain, and what you give up.
+
+00:19:13.469 --> 00:19:15.869
+An index makes finding things faster.
+
+00:19:15.869 --> 00:19:19.825
+But every insert and update has to keep the index up to date.
+
+00:19:19.825 --> 00:19:26.440
+So you'd put one on a big table, on columns that you search or join by, with lots of different values.
+
+00:19:27.340 --> 00:19:29.206
+Partitioning splits a table.
+
+00:19:29.206 --> 00:19:32.872
+Horizontal means by rows, like one piece for each year.
+
+00:19:32.872 --> 00:19:38.071
+Vertical means by columns, and then every piece has to repeat the primary key.
+
+00:19:38.971 --> 00:19:43.475
+And denormalizing puts back some redundancy, on purpose, to avoid a join.
+
+00:19:43.475 --> 00:19:46.375
+You do it last, when you've measured a problem.
+
+00:19:46.375 --> 00:19:49.275
+And you say how you'll keep the copies in step.
+
+00:19:51.675 --> 00:19:53.484
+Four ways of storing the rows.
+
+00:19:53.484 --> 00:19:56.078
+You don't need to memorize the whole table.
+
+00:19:56.078 --> 00:19:58.008
+Just remember what hashing does.
+
+00:19:58.008 --> 00:20:00.421
+It turns a key straight into an address.
+
+00:20:01.321 --> 00:20:03.160
+So it's great for one exact key.
+
+00:20:03.160 --> 00:20:09.364
+And it's hopeless for a range, because keys that are next to each other end up scattered all over the place.
+
+00:20:11.764 --> 00:20:12.738
+Then recovery.
+
+00:20:12.738 --> 00:20:14.408
+The words come in pairs.
+
+00:20:14.408 --> 00:20:16.844
+To undo, you use the before images.
+
+00:20:16.844 --> 00:20:19.209
+To redo, you use the after images.
+
+00:20:21.609 --> 00:20:22.520
+Now you choose.
+
+00:20:22.520 --> 00:20:23.977
+Here are three problems.
+
+00:20:44.377 --> 00:20:46.290
+One transaction gets cut off?
+
+00:20:46.290 --> 00:20:47.478
+Just roll it back.
+
+00:20:47.478 --> 00:20:48.665
+It never happened.
+
+00:20:49.565 --> 00:20:51.851
+The power fails, but the disk is fine?
+
+00:20:51.851 --> 00:20:53.716
+Go back to the last checkpoint.
+
+00:20:53.716 --> 00:20:59.251
+Undo whatever wasn't finished, and redo whatever was committed, but hadn't reached the disk.
+
+00:21:00.151 --> 00:21:03.044
+And if the disk is gone, there's nothing to undo.
+
+00:21:03.044 --> 00:21:06.705
+You restore the last backup, and roll forward through the log.
+
+00:21:06.705 --> 00:21:09.775
+Which only works if the log was on a different disk.
+
+00:21:09.775 --> 00:21:11.841
+That's worth saying in your answer.
+
+00:21:14.241 --> 00:21:16.402
+For security, keep two words apart.
+
+00:21:16.402 --> 00:21:18.747
+Authentication is proving who you are.
+
+00:21:18.747 --> 00:21:22.327
+Authorization is what you're allowed to do once you're in.
+
+00:21:23.227 --> 00:21:27.094
+A question might say, interns should see names, but not salaries.
+
+00:21:27.094 --> 00:21:33.104
+That's a view without the salary column, and then you grant select on the view, and not on the table.
+
+00:21:35.504 --> 00:21:35.964
+Unit 7.
+
+00:21:35.964 --> 00:21:40.429
+A data warehouse is a separate database, built for asking questions.
+
+00:21:40.429 --> 00:21:43.909
+It has four properties, and you should know all four.
+
+00:21:44.809 --> 00:21:46.084
+Why keep it separate?
+
+00:21:46.084 --> 00:21:50.273
+Because one big question can slow down everyone who's trying to work.
+
+00:21:50.273 --> 00:21:54.523
+And because the daily systems usually keep only what's true right now.
+
+00:21:54.523 --> 00:21:57.012
+The warehouse keeps what used to be true.
+
+00:21:57.912 --> 00:22:00.924
+A dependent data mart is filled from the warehouse.
+
+00:22:00.924 --> 00:22:04.880
+An independent one is filled on its own, straight from the sources.
+
+00:22:04.880 --> 00:22:10.136
+And that's how Marketing and Finance end up with two different totals for the same month.
+
+00:22:12.536 --> 00:22:16.177
+The star schema is the one thing in this unit you'll need to draw.
+
+00:22:16.177 --> 00:22:18.659
+There are three steps, and the order matters.
+
+00:22:19.559 --> 00:22:21.031
+Listen for the word by.
+
+00:22:21.031 --> 00:22:23.719
+Revenue by treatment, by month, by clinic.
+
+00:22:23.719 --> 00:22:26.087
+Everything after a by is a dimension.
+
+00:22:26.087 --> 00:22:28.583
+The thing you're adding up is the fact.
+
+00:22:29.483 --> 00:22:30.078
+Try this.
+
+00:22:30.078 --> 00:22:32.060
+The vet clinic is now a chain.
+
+00:22:32.060 --> 00:22:36.885
+They want revenue by treatment, by branch, by day, and by kind of animal.
+
+00:23:09.285 --> 00:23:15.157
+The grain is one row for each treatment, at each branch, on each day, for each kind of animal.
+
+00:23:15.157 --> 00:23:16.157
+Four dimensions.
+
+00:23:16.157 --> 00:23:20.592
+And two facts, how many times it was given, and how much it brought in.
+
+00:23:21.492 --> 00:23:23.229
+Month isn't its own dimension.
+
+00:23:23.229 --> 00:23:27.167
+It's a column in date, along with the year, and the day of the week.
+
+00:23:29.567 --> 00:23:32.285
+You might also have to estimate its size.
+
+00:23:32.285 --> 00:23:35.732
+It's only multiplication, but write every step down.
+
+00:23:36.632 --> 00:23:42.418
+Five branches, forty treatments, three hundred and sixty-five days, and three kinds of animal.
+
+00:23:42.418 --> 00:23:45.741
+That's two hundred and nineteen thousand combinations.
+
+00:23:46.641 --> 00:23:49.583
+But most of them won't happen on a given day.
+
+00:23:49.583 --> 00:23:50.824
+Say one in five do.
+
+00:23:50.824 --> 00:23:54.289
+That leaves forty-three thousand, eight hundred rows.
+
+00:23:54.289 --> 00:23:58.929
+Six fields, at four bytes each, and it's about one megabyte for a year.
+
+00:24:01.329 --> 00:24:02.173
+One more here.
+
+00:24:02.173 --> 00:24:04.401
+A branch moves to a different region.
+
+00:24:04.401 --> 00:24:06.449
+What do you do with the old sales?
+
+00:24:07.349 --> 00:24:09.132
+Type one, you overwrite it.
+
+00:24:09.132 --> 00:24:11.377
+Simple, and the past is rewritten.
+
+00:24:11.377 --> 00:24:17.847
+Type two, you add a new row, with a new surrogate key, so old sales still point to the old region.
+
+00:24:17.847 --> 00:24:21.280
+Type three, you add a column for the previous value.
+
+00:24:22.180 --> 00:24:25.551
+When a question says at the time, it's asking for type two.
+
+00:24:27.951 --> 00:24:28.515
+Unit 8.
+
+00:24:28.515 --> 00:24:31.093
+Big data comes with the five Vs.
+
+00:24:31.093 --> 00:24:34.799
+Volume, variety, velocity, veracity and value.
+
+00:24:35.699 --> 00:24:39.816
+For NoSQL, know the four families, and one good example of each.
+
+00:24:40.716 --> 00:24:42.657
+Key-value is like a coat check.
+
+00:24:42.657 --> 00:24:45.537
+You hand in the ticket, and you get your coat.
+
+00:24:45.537 --> 00:24:47.854
+You can't ask for all the blue coats.
+
+00:24:47.854 --> 00:24:50.233
+A document store lets you look inside.
+
+00:24:50.233 --> 00:24:54.929
+A wide-column store is for huge amounts of data, spread over many machines.
+
+00:24:54.929 --> 00:24:58.999
+And a graph is for when the connections are the interesting part.
+
+00:24:59.899 --> 00:25:01.142
+What do you give up?
+
+00:25:01.142 --> 00:25:02.758
+Usually, some consistency.
+
+00:25:02.758 --> 00:25:06.114
+Copies might disagree for a moment, and then catch up.
+
+00:25:06.114 --> 00:25:07.917
+That's fine for a view count.
+
+00:25:07.917 --> 00:25:09.968
+It's not fine for a bank balance.
+
+00:25:10.868 --> 00:25:15.737
+And a sensible answer never says NoSQL replaced relational databases.
+
+00:25:15.737 --> 00:25:20.041
+It says, it depends what you're storing, and what you'll ask.
+
+00:25:22.441 --> 00:25:24.300
+Hadoop has two main parts.
+
+00:25:24.300 --> 00:25:28.090
+HDFS stores the files, in pieces, over many machines.
+
+00:25:28.090 --> 00:25:31.593
+And MapReduce does the work where the pieces are.
+
+00:25:32.493 --> 00:25:36.336
+Say you want the number of visits for each kind of animal.
+
+00:25:36.336 --> 00:25:39.185
+Map reads the records, and writes dog, one.
+
+00:25:39.185 --> 00:25:39.781
+Cat, one.
+
+00:25:39.781 --> 00:25:40.377
+Dog, one.
+
+00:25:40.377 --> 00:25:42.829
+Shuffle brings all the dogs together.
+
+00:25:42.829 --> 00:25:44.419
+And reduce adds them up.
+
+00:25:45.319 --> 00:25:48.104
+It's good for giant jobs that can take a while.
+
+00:25:48.104 --> 00:25:52.252
+It's a poor way to look up one customer who's standing at the counter.
+
+00:25:54.652 --> 00:25:58.044
+There are three kinds of analytics, and a good question for each.
+
+00:25:58.944 --> 00:26:01.174
+How many cats did we see in October?
+
+00:26:01.174 --> 00:26:01.918
+Descriptive.
+
+00:26:01.918 --> 00:26:04.024
+How many will we see next October?
+
+00:26:04.024 --> 00:26:04.705
+Predictive.
+
+00:26:04.705 --> 00:26:06.750
+How many vets should we schedule?
+
+00:26:06.750 --> 00:26:09.909
+That's prescriptive, because it ends in a decision.
+
+00:26:10.809 --> 00:26:13.138
+You'll want two OLAP words as well.
+
+00:26:13.138 --> 00:26:17.396
+Slicing holds one dimension still, like only looking at October.
+
+00:26:17.396 --> 00:26:21.455
+Drilling down goes to finer detail, like from months to days.
+
+00:26:22.355 --> 00:26:27.037
+And if you're asked about ethics, think about privacy, and consent, and bias.
+
+00:26:27.037 --> 00:26:31.720
+A model that's trained on past decisions will repeat them, mistakes included.
+
+00:26:34.120 --> 00:26:35.104
+Last one.
+
+00:26:35.104 --> 00:26:35.869
+Unit 9.
+
+00:26:36.769 --> 00:26:42.105
+The data administrator worries about what the data mean, and who's in charge of them.
+
+00:26:42.105 --> 00:26:46.625
+The database administrator keeps the system running, and fast, and safe.
+
+00:26:47.525 --> 00:26:50.590
+So who settles what counts as an active member?
+
+00:26:50.590 --> 00:26:52.090
+The data administrator.
+
+00:26:52.090 --> 00:26:53.850
+And who fixes a slow query?
+
+00:26:53.850 --> 00:26:55.611
+The database administrator.
+
+00:26:56.511 --> 00:26:59.276
+A data steward usually comes from the business.
+
+00:26:59.276 --> 00:27:01.865
+They know what the data are supposed to say.
+
+00:27:04.265 --> 00:27:07.024
+Then there are the characteristics of good data.
+
+00:27:07.024 --> 00:27:09.151
+The skill is matching one to a story.
+
+00:27:10.051 --> 00:27:11.957
+One patient is in there twice.
+
+00:27:11.957 --> 00:27:13.101
+That's uniqueness.
+
+00:27:13.101 --> 00:27:16.533
+The postal code looks fine, but it's the wrong street.
+
+00:27:16.533 --> 00:27:17.550
+That's accuracy.
+
+00:27:17.550 --> 00:27:21.045
+The numbers are right, but they came after the meeting.
+
+00:27:21.045 --> 00:27:22.189
+That's timeliness.
+
+00:27:23.089 --> 00:27:26.326
+And if they ask how to improve things, fix the cause.
+
+00:27:26.326 --> 00:27:29.869
+Cleaning up the same mistake every night isn't a solution.
+
+00:27:29.869 --> 00:27:32.007
+Checking it when it's typed in, is.
+
+00:27:34.407 --> 00:27:36.891
+Availability is a little arithmetic.
+
+00:27:36.891 --> 00:27:40.823
+A year has eight thousand, seven hundred and sixty hours.
+
+00:27:40.823 --> 00:27:44.135
+One percent of that is about eighty-eight hours.
+
+00:27:44.135 --> 00:27:46.481
+Each extra nine divides it by ten.
+
+00:27:47.381 --> 00:27:51.208
+Then compare what the downtime costs with what it costs to prevent it.
+
+00:27:51.208 --> 00:27:52.629
+That's the whole question.
+
+00:27:55.029 --> 00:27:55.339
+Okay.
+
+00:27:55.339 --> 00:27:57.875
+Ten quick ones, from all over the course.
+
+00:27:57.875 --> 00:28:00.597
+Say your answer out loud before I give mine.
+
+00:28:05.497 --> 00:28:06.948
+Second normal form.
+
+00:28:11.848 --> 00:28:12.595
+Having.
+
+00:28:17.495 --> 00:28:18.561
+After images.
+
+00:28:23.461 --> 00:28:24.485
+The many side.
+
+00:28:29.385 --> 00:28:30.132
+Total.
+
+00:28:36.532 --> 00:28:37.385
+Deadlock.
+
+00:28:42.285 --> 00:28:43.139
+The grain.
+
+00:28:48.039 --> 00:28:50.236
+A left join, with member on the left.
+
+00:28:55.136 --> 00:28:56.203
+Prescriptive.
+
+00:29:01.103 --> 00:29:02.767
+The data administrator.
+
+00:29:03.667 --> 00:29:04.362
+How was that?
+
+00:29:04.362 --> 00:29:06.931
+Any one you missed is worth ten minutes tonight.
+
+00:29:09.331 --> 00:29:11.845
+When you write an answer, try this shape.
+
+00:29:11.845 --> 00:29:12.765
+Say what it is.
+
+00:29:12.765 --> 00:29:14.053
+Say why anyone cares.
+
+00:29:14.053 --> 00:29:19.021
+Give an example, and use the business in the question, not one from the textbook.
+
+00:29:19.021 --> 00:29:22.088
+And if it's a choice, say what you'd be giving up.
+
+00:29:22.988 --> 00:29:27.788
+Four sentences like that will usually beat a whole page of everything you remember.
+
+00:29:30.188 --> 00:29:32.065
+And a few things for the day itself.
+
+00:29:32.965 --> 00:29:35.350
+Look through everything before you start.
+
+00:29:35.350 --> 00:29:39.771
+Then split your time by the marks, so one hard question doesn't eat an hour.
+
+00:29:40.671 --> 00:29:48.927
+If you've been carrying lists in your head, like ACID, or the normal forms, write them down in the first minute, if you're given somewhere to write.
+
+00:29:49.827 --> 00:29:52.456
+When you finish a query, check three things.
+
+00:29:52.456 --> 00:29:53.532
+The group by rule.
+
+00:29:53.532 --> 00:29:55.325
+The number of join conditions.
+
+00:29:55.325 --> 00:29:57.357
+And whether a null could spoil it.
+
+00:29:58.257 --> 00:29:59.538
+And don't leave blanks.
+
+00:29:59.538 --> 00:30:01.543
+Half an answer can still earn marks.
+
+00:30:03.943 --> 00:30:04.701
+So, what now?
+
+00:30:04.701 --> 00:30:07.559
+Go back to anything you paused on and didn't get.
+
+00:30:07.559 --> 00:30:08.551
+That's your list.
+
+00:30:09.451 --> 00:30:11.587
+Do a bit of mixed review each day.
+
+00:30:11.587 --> 00:30:13.095
+Ten questions is plenty.
+
+00:30:13.095 --> 00:30:18.688
+And try that clinic problem again tomorrow, from a blank page, without watching me do it.
+
+00:30:19.588 --> 00:30:23.680
+When that feels okay, sit a full mock exam, with the clock on.
+
+00:30:23.680 --> 00:30:25.924
+And save the sample exam for last.
+
+00:30:26.824 --> 00:30:35.364
+If you can turn a story into a diagram, a diagram into relations, and a question into SQL, you've got the heart of this course.
+
+00:30:35.364 --> 00:30:37.650
+The rest is explaining it clearly.
+
+00:30:37.650 --> 00:30:38.323
+Good luck.
